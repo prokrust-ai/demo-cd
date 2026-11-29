@@ -117,3 +117,7 @@ workflowIntegrity:
 awsAuth:
   stsNetworkCIDRs:
   - 2600:1f70:4000::/56
+
+profiling:
+  enabled: true
+  maxConcurrentCaptures: 1
