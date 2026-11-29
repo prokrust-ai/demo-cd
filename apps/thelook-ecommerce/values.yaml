@@ -105,3 +105,8 @@ workspace:
     ballistaAuth:
       provider: IRSA
       roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-ballista-store
+
+policy:
+  execution:
+    controller:
+      maxPreparedExamples: 4000000

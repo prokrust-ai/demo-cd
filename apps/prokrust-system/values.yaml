@@ -111,6 +111,9 @@ web-api:
     argoUiBaseUrl: https://demo.prokrust.ai/argo
 workflowIntegrity:
   argoControllerUsername: system:serviceaccount:argo:argo
+  trainingLogArchive:
+    namespace: thelook-ecommerce
+    bucket: prokrust-demo-argo-logs-390992144652-us-west-2
 awsAuth:
   stsNetworkCIDRs:
   - 2600:1f70:4000::/56
