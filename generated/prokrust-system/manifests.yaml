@@ -68,6 +68,13 @@ metadata:
   namespace: prokrust-system
 ---
 apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: prokrust-performance-collector
+  namespace: prokrust-system
+---
+apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: prokrust-system-connector-bigquery
@@ -417,6 +424,51 @@ rules:
   - serviceaccounts
   verbs:
   - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-performance-capture-controller
+  namespace: prokrust-system
+rules:
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - delete
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - delete
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-performance-slots
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - update
+  - patch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -1111,6 +1163,20 @@ subjects:
 - kind: ServiceAccount
   name: prokrust-demo-reviewer
   namespace: thelook-ecommerce
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-performance-capture-controller
+  namespace: prokrust-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-performance-capture-controller
+subjects:
+- kind: ServiceAccount
+  name: prokrust-application-controller
+  namespace: prokrust-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -2177,7 +2243,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  performance.json: '{"cpu":false,"cuda":false}'
+  performance.json: '{"cpu":true,"cuda":false}'
 kind: ConfigMap
 metadata:
   name: prokrust-ui-capabilities
@@ -2220,6 +2286,23 @@ spec:
     targetPort: license-webhook
   selector:
     app.kubernetes.io/name: prokrust-application-controller
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prokrust-pyroscope
+  namespace: prokrust-system
+spec:
+  ipFamilies:
+  - IPv6
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    port: 4040
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: prokrust-pyroscope
+  type: ClusterIP
 ---
 apiVersion: v1
 kind: Service
@@ -2292,6 +2375,18 @@ spec:
     app.kubernetes.io/name: prokrust-web-api
   type: ClusterIP
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prokrust-pyroscope
+  namespace: prokrust-system
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 8Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -2327,7 +2422,17 @@ spec:
         - $(RP_POD_NAMESPACE)
         env:
         - name: RP_PROFILING_ENABLED
-          value: "false"
+          value: "true"
+        - name: RP_PROFILING_BACKEND_URL
+          value: http://prokrust-pyroscope.prokrust-system.svc:4040
+        - name: RP_PROFILING_ALLOY_IMAGE
+          value: docker.io/grafana/alloy@sha256:8ab871206bd2d8f89277f53abffee5f452a293980788d52f85fa183a87a505a4
+        - name: RP_PROFILING_NAMESPACE
+          value: prokrust-system
+        - name: RP_PROFILING_MAX_CONCURRENT
+          value: "1"
+        - name: RP_PROFILING_NSYS_PVC
+          value: ""
         - name: PROKRUST_WORKFLOW_INTEGRITY_ENABLED
           value: "true"
         - name: PROKRUST_TRAINING_LOG_ARCHIVE
@@ -2630,6 +2735,116 @@ spec:
         operator: Equal
         value: arm64
       volumes:
+      - emptyDir:
+          sizeLimit: 64Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: prokrust-pyroscope
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-pyroscope
+  namespace: prokrust-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: prokrust-pyroscope
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: prokrust-pyroscope
+        app.kubernetes.io/part-of: prokrust
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -architecture.storage=v2
+        - '-server.http-listen-address=::'
+        - -server.http-listen-port=4040
+        - -query-backend.address=[::1]:9095
+        - -storage.backend=filesystem
+        - -storage.filesystem.dir=/data/shared
+        - -retention-period=24h
+        - -auth.multitenancy-enabled=true
+        - -self-profiling.disable-push=true
+        - -usage-stats.enabled=false
+        - -distributor.ingestion-rate-limit-mb=2
+        - -distributor.ingestion-burst-size-mb=16
+        - -server.http-read-timeout=30s
+        - -server.http-write-timeout=30s
+        - '-server.grpc-listen-address=::'
+        - '-memberlist.bind-addr=::'
+        - -ingester.enable-inet6=true
+        - -distributor.ring.instance-enable-ipv6=true
+        - -store-gateway.sharding-ring.instance-enable-ipv6=true
+        - -compactor.ring.instance-enable-ipv6=true
+        - -overrides-exporter.ring.instance-enable-ipv6=true
+        - -query-scheduler.ring.instance-enable-ipv6=true
+        - -query-frontend.instance-enable-ipv6=true
+        - -segment-writer.enable-inet6=true
+        image: docker.io/grafana/pyroscope@sha256:bf667534cd403320573063894e3faba20a5a5d1bfb92eddaecfabeb2446c502b
+        imagePullPolicy: IfNotPresent
+        name: pyroscope
+        ports:
+        - containerPort: 4040
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: "1"
+            ephemeral-storage: 128Mi
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /ready
+            port: http
+          periodSeconds: 5
+        volumeMounts:
+        - mountPath: /data
+          name: data
+        - mountPath: /tmp
+          name: tmp
+        workingDir: /data
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - effect: NoSchedule
+        key: kubernetes.io/arch
+        operator: Equal
+        value: arm64
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: prokrust-pyroscope
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -5247,6 +5462,116 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+  name: prokrust-system-prokrust-performance-collector
+spec:
+  failurePolicy: Fail
+  matchConditions:
+  - expression: object.metadata.name.startsWith('capture-') || (has(object.metadata.labels)
+      && 'app.kubernetes.io/name' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/name']
+      == 'prokrust-performance-collector') || (has(object.spec.template.spec.serviceAccountName)
+      && object.spec.template.spec.serviceAccountName == 'prokrust-performance-collector')
+    name: capture-job
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - batch
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - jobs
+  validations:
+  - expression: request.userInfo.username == 'system:serviceaccount:prokrust-system:prokrust-application-controller'
+      || variables.garbageCollectorFinalizerRemoval
+    message: Only the profiling controller may manage collectors; the built-in garbage
+      collector may finish deletion without changing the workload.
+  - expression: object.metadata.name.matches('^capture-[a-f0-9]{32}$') && has(object.metadata.labels)
+      && 'prokrust.ai/performance-capture' in object.metadata.labels && object.metadata.labels['prokrust.ai/performance-capture'].matches('^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$')
+      && object.spec.template.metadata.labels['prokrust.ai/performance-capture'] ==
+      object.metadata.labels['prokrust.ai/performance-capture'] && object.spec.template.metadata.labels['app.kubernetes.io/name']
+      == 'prokrust-performance-collector'
+    message: Collector identity must bind one immutable capture.
+  - expression: object.spec.backoffLimit == 0 && object.spec.ttlSecondsAfterFinished
+      == 600 && object.spec.activeDeadlineSeconds >= 65 && object.spec.activeDeadlineSeconds
+      <= 180 && (!has(object.spec.parallelism) || object.spec.parallelism == 1) &&
+      (!has(object.spec.completions) || object.spec.completions == 1) && (!has(object.spec.suspend)
+      || !object.spec.suspend)
+    message: Collectors require a bounded single attempt and cleanup deadline.
+  - expression: variables.pod.serviceAccountName == 'prokrust-performance-collector'
+      && variables.pod.automountServiceAccountToken == false && has(variables.pod.nodeName)
+      && size(variables.pod.nodeName) > 0 && variables.pod.hostPID && (!has(variables.pod.hostNetwork)
+      || !variables.pod.hostNetwork) && (!has(variables.pod.hostIPC) || !variables.pod.hostIPC)
+      && variables.pod.restartPolicy == 'Never' && variables.pod.terminationGracePeriodSeconds
+      == 15 && size(variables.pod.containers) == 1 && (!has(variables.pod.initContainers)
+      || size(variables.pod.initContainers) == 0) && (!has(variables.pod.ephemeralContainers)
+      || size(variables.pod.ephemeralContainers) == 0)
+    message: Collector host access is restricted to its fixed tokenless pod.
+  - expression: variables.pod.securityContext.runAsUser == 0 && variables.pod.securityContext.runAsGroup
+      == 0 && variables.pod.securityContext.seccompProfile.type == 'Unconfined' &&
+      (!has(variables.pod.securityContext.sysctls) || size(variables.pod.securityContext.sysctls)
+      == 0) && (!has(variables.pod.securityContext.supplementalGroups) || size(variables.pod.securityContext.supplementalGroups)
+      == 0)
+    message: Collector process identity must match the reviewed eBPF profile.
+  - expression: variables.collector.name == 'collector' && variables.collector.image
+      == 'docker.io/grafana/alloy@sha256:8ab871206bd2d8f89277f53abffee5f452a293980788d52f85fa183a87a505a4'
+      && variables.collector.imagePullPolicy == 'IfNotPresent'
+    message: Collector image must match the installation's immutable Alloy pin.
+  - expression: variables.collector.command == ["/bin/sh", "-c"] && variables.collector.args
+      == ["timeout --signal=TERM --kill-after=10s \"${CAPTURE_SECONDS}s\" /usr/bin/alloy
+      run --disable-reporting --server.http.listen-addr=127.0.0.1:12345 --storage.path=/var/lib/alloy
+      /etc/alloy/config.alloy; status=$?; test \"$status\" = 0 -o \"$status\" = 124"]
+    message: Collector command must retain its hard timeout and fixed configuration.
+  - expression: size(variables.collector.env) == 1 && variables.collector.env[0].name
+      == 'CAPTURE_SECONDS' && variables.collector.env[0].value.matches('^([5-9]|[1-9][0-9]|1[01][0-9]|120)$')
+      && int(variables.collector.env[0].value) + 60 == object.spec.activeDeadlineSeconds
+      && (!has(variables.collector.envFrom) || size(variables.collector.envFrom) ==
+      0)
+    message: Capture duration must be between five and 120 seconds.
+  - expression: variables.collector.securityContext.privileged == false && variables.collector.securityContext.allowPrivilegeEscalation
+      == false && variables.collector.securityContext.readOnlyRootFilesystem && variables.collector.securityContext.capabilities.drop
+      == ['ALL'] && variables.collector.securityContext.capabilities.add == ['BPF',
+      'PERFMON', 'SYS_PTRACE', 'CHECKPOINT_RESTORE', 'SYS_RESOURCE', 'DAC_READ_SEARCH',
+      'SYSLOG']
+    message: Collector capabilities must equal the reviewed eBPF capability set.
+  - expression: 'variables.collector.resources.limits == {''cpu'': ''1'', ''memory'':
+      ''512Mi'', ''ephemeral-storage'': ''256Mi''} && variables.collector.resources.requests
+      == {''cpu'': ''100m'', ''memory'': ''128Mi'', ''ephemeral-storage'': ''64Mi''}'
+    message: Collector resource usage must retain fixed bounds.
+  - expression: size(variables.pod.volumes) == 4 && variables.pod.volumes.all(v, (v.name
+      == 'config' && has(v.configMap) && v.configMap.name == object.metadata.name)
+      || (v.name in ['state', 'tmp'] && has(v.emptyDir) && v.emptyDir.sizeLimit ==
+      '128Mi' && (!has(v.emptyDir.medium) || v.emptyDir.medium == '')) || (v.name
+      == 'tracing' && has(v.hostPath) && v.hostPath.path == '/sys/kernel/tracing'
+      && v.hostPath.type == 'Directory'))
+    message: Collector volumes are limited to its config, bounded scratch and tracing
+      filesystem.
+  - expression: size(variables.collector.volumeMounts) == 4 && variables.collector.volumeMounts.all(v,
+      (!has(v.subPath) || v.subPath == '') && (!has(v.subPathExpr) || v.subPathExpr
+      == '') && (!has(v.mountPropagation) || v.mountPropagation == 'None') && ((v.name
+      == 'config' && v.mountPath == '/etc/alloy' && v.readOnly) || (v.name == 'state'
+      && v.mountPath == '/var/lib/alloy') || (v.name == 'tmp' && v.mountPath == '/tmp')
+      || (v.name == 'tracing' && v.mountPath == '/sys/kernel/tracing' && v.readOnly)))
+    message: Collector mount paths and host read-only access cannot be widened.
+  variables:
+  - expression: object.spec.template.spec
+    name: pod
+  - expression: variables.pod.containers[0]
+    name: collector
+  - expression: |-
+      request.userInfo.username == 'system:serviceaccount:kube-system:generic-garbage-collector' && request.operation == 'UPDATE' && (!has(request.subResource) || request.subResource == '') && request.resource.group == 'batch' && request.resource.version == 'v1' && request.resource.resource == 'jobs' && object != null && oldObject != null && object.apiVersion == 'batch/v1' && oldObject.apiVersion == 'batch/v1' && object.kind == 'Job' && oldObject.kind == 'Job' && has(oldObject.metadata.deletionTimestamp) && oldObject.metadata.deletionTimestamp != null && has(object.metadata.deletionTimestamp) && object.metadata.deletionTimestamp == oldObject.metadata.deletionTimestamp && object.metadata.uid == oldObject.metadata.uid && object.metadata.uid != '' && object.metadata.resourceVersion == oldObject.metadata.resourceVersion && object.metadata.resourceVersion != '' && object.metadata.name == oldObject.metadata.name && object.metadata.name == request.name && object.metadata.namespace == oldObject.metadata.namespace && object.metadata.namespace == request.namespace && has(oldObject.metadata.finalizers) && oldObject.metadata.finalizers.exists(f, f in ['orphan', 'foregroundDeletion']) && oldObject.metadata.finalizers.all(f, f != '' &&
+
+        oldObject.metadata.finalizers.filter(other, other == f).size() == 1) &&
+      (has(object.metadata.finalizers) ? object.metadata.finalizers : []) ==
+
+        oldObject.metadata.finalizers.filter(f, !(f in ['orphan', 'foregroundDeletion'])) &&
+      has(object.metadata.labels) == has(oldObject.metadata.labels) && (!has(object.metadata.labels) || object.metadata.labels == oldObject.metadata.labels) && has(object.metadata.annotations) == has(oldObject.metadata.annotations) && (!has(object.metadata.annotations) || object.metadata.annotations == oldObject.metadata.annotations) && has(object.metadata.ownerReferences) == has(oldObject.metadata.ownerReferences) && (!has(object.metadata.ownerReferences) || object.metadata.ownerReferences == oldObject.metadata.ownerReferences) && has(object.metadata.generation) == has(oldObject.metadata.generation) && (!has(object.metadata.generation) || object.metadata.generation == oldObject.metadata.generation) && has(object.metadata.creationTimestamp) == has(oldObject.metadata.creationTimestamp) && (!has(object.metadata.creationTimestamp) || object.metadata.creationTimestamp == oldObject.metadata.creationTimestamp) && has(object.metadata.generateName) == has(oldObject.metadata.generateName) && (!has(object.metadata.generateName) || object.metadata.generateName == oldObject.metadata.generateName) && has(object.metadata.deletionGracePeriodSeconds) == has(oldObject.metadata.deletionGracePeriodSeconds) && (!has(object.metadata.deletionGracePeriodSeconds) || object.metadata.deletionGracePeriodSeconds == oldObject.metadata.deletionGracePeriodSeconds) && object.spec == oldObject.spec && has(object.status) == has(oldObject.status) && (!has(object.status) || object.status == oldObject.status)
+    name: garbageCollectorFinalizerRemoval
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
   name: prokrust-system-prokrust-reserved-serving
 spec:
   failurePolicy: Fail
@@ -5678,6 +6003,19 @@ spec:
       matchLabels:
         prokrust.ai/installation: prokrust-system
   policyName: prokrust-system-prokrust-gcp-snapshots
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: prokrust-system-prokrust-performance-collector
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: prokrust-system
+  policyName: prokrust-system-prokrust-performance-collector
   validationActions:
   - Deny
 ---
@@ -6272,6 +6610,67 @@ spec:
       app.kubernetes.io/component: controller
       app.kubernetes.io/name: prokrust-application-controller
   policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-performance-capture-egress
+  namespace: prokrust-system
+spec:
+  egress:
+  - ports:
+    - port: 4040
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-pyroscope
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  podSelector:
+    matchExpressions:
+    - key: app.kubernetes.io/name
+      operator: In
+      values:
+      - prokrust-application-controller
+      - prokrust-performance-collector
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-pyroscope-private
+  namespace: prokrust-system
+spec:
+  egress: []
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-application-controller
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-performance-collector
+    ports:
+    - port: 4040
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prokrust-pyroscope
+  policyTypes:
+  - Ingress
   - Egress
 ---
 apiVersion: networking.k8s.io/v1
