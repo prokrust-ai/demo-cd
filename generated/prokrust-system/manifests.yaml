@@ -1467,17 +1467,17 @@ data:
   ballista.chartVersion: 0.4.1-rc.1
   ballista.version: 0.4.1-rc.1
   batch-predictor.version: 0.12.0-rc.1
-  compositionVersion: 0.34.0-rc.2
+  compositionVersion: 0.34.0-rc.3
   data-job.version: 0.14.0-rc.2
   serving.version: 0.12.0-rc.1
-  trainer.version: 0.14.0-rc.1
+  trainer.version: 0.15.0-rc.1
   web-api.version: 0.32.0-rc.2
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-component-versions
   namespace: prokrust-system
 ---
@@ -2256,7 +2256,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-license-metrics
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-license-metrics
   namespace: prokrust-system
 spec:
@@ -2395,7 +2395,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-application-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-application-controller
   namespace: prokrust-system
 spec:
@@ -2464,7 +2464,7 @@ spec:
         - name: PROKRUST_LICENSE_METRICS_ADDRESS
           value: '[::]:8082'
         - name: RP_PRODUCER_PROVENANCE
-          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor@sha256:ac423747369445a3cb620914c5436fb0e39af0d7f180b7da1d7b4bf453c8ae08"],"version":"0.12.0-rc.1"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:e5071272706986fd5ec73b1cfd05cc97f1da3da0e4d73c22454ec62f5a0a696a"],"version":"0.14.0-rc.2"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:174b12f31d1e722a515540ed0e5ce42ef3655e8284cd2986307954b788690148","ar.prokrust.io/prokrust/trainer@sha256:bf34424befd8a455d42712b11c2ab727c7e46c014d50f91f18d7c0c137f368ed"],"version":"0.14.0-rc.1"}}'
+          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor@sha256:ac423747369445a3cb620914c5436fb0e39af0d7f180b7da1d7b4bf453c8ae08"],"version":"0.12.0-rc.1"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:e5071272706986fd5ec73b1cfd05cc97f1da3da0e4d73c22454ec62f5a0a696a"],"version":"0.14.0-rc.2"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:7a78b08694c8fd4f7e06dc98c0c56acb61cc648edb3a574e1d8da5a751165e05","ar.prokrust.io/prokrust/trainer@sha256:7a2a1cf936a6c96a5c19516286b62e9bb7f0710553ea79c3ce1623e80371bd0c"],"version":"0.15.0-rc.1"}}'
         - name: PROKRUST_ARGO_CONTROLLER_USERNAME
           value: system:serviceaccount:argo:argo
         - name: PROKRUST_WORKFLOW_SCHEDULING_PROFILE
@@ -2623,7 +2623,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-ballista-cluster-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-ballista-cluster-controller
   namespace: prokrust-system
 spec:
@@ -6363,7 +6363,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-aws-auth
   namespace: prokrust-system
 spec:
@@ -6386,7 +6386,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-ballista-controller-egress
   namespace: prokrust-system
 spec:
@@ -6461,7 +6461,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-gcp-control-plane-egress
   namespace: prokrust-system
 spec:
@@ -6574,7 +6574,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: prokrust-operator-egress
   namespace: prokrust-system
 spec:
@@ -6948,7 +6948,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.34.0-rc.2
+    helm.sh/chart: prokrust-system-0.34.0-rc.3
   name: default
   namespace: prokrust-system
 spec:
