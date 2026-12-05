@@ -46,7 +46,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-artifact-store-probe
   namespace: thelook-ecommerce
 ---
@@ -61,7 +61,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-artifact-writer
   namespace: thelook-ecommerce
 ---
@@ -98,7 +98,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-batch-predictor
   namespace: thelook-ecommerce
 ---
@@ -113,7 +113,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-connection-probe
   namespace: thelook-ecommerce
 ---
@@ -192,7 +192,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-graph-materializer
   namespace: thelook-ecommerce
 ---
@@ -207,7 +207,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-prediction-materializer
   namespace: thelook-ecommerce
 ---
@@ -222,7 +222,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-table-materializer
   namespace: thelook-ecommerce
 ---
@@ -237,7 +237,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-table-staging
   namespace: thelook-ecommerce
 ---
@@ -252,7 +252,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-trainer
   namespace: thelook-ecommerce
 ---
@@ -267,7 +267,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-training-materializer
   namespace: thelook-ecommerce
 ---
@@ -1592,20 +1592,20 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-ballista-images
   namespace: thelook-ecommerce
 ---
 apiVersion: v1
 data:
-  batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:ac423747369445a3cb620914c5436fb0e39af0d7f180b7da1d7b4bf453c8ae08
-  componentVersion: 0.12.0-rc.1
+  batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:75c3043ce1bb7a495786a7aca26f472a227ea10c2c2d40f2c83824ae34f884fe
+  componentVersion: 0.12.0-rc.2
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-batch-predictor-images
   namespace: thelook-ecommerce
 ---
@@ -1622,14 +1622,14 @@ metadata:
 ---
 apiVersion: v1
 data:
-  componentVersion: 0.14.0-rc.2
-  dataJob: ar.prokrust.io/prokrust/data-job@sha256:e5071272706986fd5ec73b1cfd05cc97f1da3da0e4d73c22454ec62f5a0a696a
+  componentVersion: 0.14.0-rc.3
+  dataJob: ar.prokrust.io/prokrust/data-job@sha256:0d45fbb5d41638af6fdb5335a4e5e8885667d6a84f11e5855039aa517f0d11ee
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-data-job-images
   namespace: thelook-ecommerce
 ---
@@ -1646,15 +1646,15 @@ metadata:
 ---
 apiVersion: v1
 data:
-  componentVersion: 0.16.0-rc.3
-  trainer: ar.prokrust.io/prokrust/trainer@sha256:0144df6e22c5c04a810acb1b8510d7a2be02c05ceb583c26268f92819186f39b
-  trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:4fde80bccefbe64107798b348dc255770523eb84292a446cfabb68336ad5635e
+  componentVersion: 0.17.0-rc.1
+  trainer: ar.prokrust.io/prokrust/trainer@sha256:be2a6337ad41189ddd238c3ad3ccc6055c690c55d97d3954ae79311062670569
+  trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:3a1f36c8187f1cd315181d5069183b7063883cf50b376522bb41ca97b9e9a9cb
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-trainer-images
   namespace: thelook-ecommerce
 ---
@@ -1805,7 +1805,7 @@ spec:
         - name: WORKSPACE_RELEASE
           value: thelook-ecommerce
         - name: SUPPORTED_SYSTEM_VERSION
-          value: 0.34.0-rc.6
+          value: 0.35.0-rc.1
         - name: CHECK_DEFAULTS
           value: "true"
         - name: CHECK_BALLISTA_ACCOUNTS
@@ -1893,7 +1893,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-aws-auth
   namespace: thelook-ecommerce
 spec:
@@ -1940,7 +1940,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-ballista-gcp-auth-egress
   namespace: thelook-ecommerce
 spec:
@@ -1965,7 +1965,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-ballista-peers
   namespace: thelook-ecommerce
 spec:
@@ -2048,7 +2048,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-gcp-serving-egress
   namespace: thelook-ecommerce
 spec:
@@ -2076,7 +2076,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-gcp-workers-egress
   namespace: thelook-ecommerce
 spec:
@@ -2150,7 +2150,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-workflow-egress
   namespace: thelook-ecommerce
 spec:
@@ -2204,7 +2204,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: prokrust-workflow-to-ballista
   namespace: thelook-ecommerce
 spec:
@@ -2235,7 +2235,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: default
   namespace: thelook-ecommerce
 spec:
@@ -2273,7 +2273,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: default
   namespace: thelook-ecommerce
 spec:
@@ -2353,7 +2353,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.27.0-rc.6
+    helm.sh/chart: prokrust-workspace-0.28.0-rc.1
   name: default
   namespace: thelook-ecommerce
 spec:
@@ -2543,12 +2543,12 @@ spec:
     images:
       ballistaExecutor: ar.prokrust.io/prokrust/ballista-executor@sha256:92c1305f64c11fce542532f043b6130502be23f8f3adee74d54e2dbc20b551ad
       ballistaScheduler: ar.prokrust.io/prokrust/ballista-scheduler@sha256:ba6156f21716b24f6ae4b34c93a21a7f0ac7bca14c952d3a255db655dab81aed
-      batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:ac423747369445a3cb620914c5436fb0e39af0d7f180b7da1d7b4bf453c8ae08
-      dataJob: ar.prokrust.io/prokrust/data-job@sha256:e5071272706986fd5ec73b1cfd05cc97f1da3da0e4d73c22454ec62f5a0a696a
-      modelServer: ar.prokrust.io/prokrust/model-server@sha256:a2f2b3cae9eb70dd454b4eac5858492bb5c6b0dcb8ee5c7c6dbbe9c901c7f563
-      operator: ar.prokrust.io/prokrust/operator@sha256:cbbc2f3edfdc91b01657df3b2b551d638219e6ca7ead3bc9d4057bfb46036183
-      trainer: ar.prokrust.io/prokrust/trainer@sha256:0144df6e22c5c04a810acb1b8510d7a2be02c05ceb583c26268f92819186f39b
-      trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:4fde80bccefbe64107798b348dc255770523eb84292a446cfabb68336ad5635e
+      batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:75c3043ce1bb7a495786a7aca26f472a227ea10c2c2d40f2c83824ae34f884fe
+      dataJob: ar.prokrust.io/prokrust/data-job@sha256:0d45fbb5d41638af6fdb5335a4e5e8885667d6a84f11e5855039aa517f0d11ee
+      modelServer: ar.prokrust.io/prokrust/model-server@sha256:bef2f1673f2c395c64b85be284953186d19c1c5f68ec2fae33ccad89e1da732f
+      operator: ar.prokrust.io/prokrust/operator@sha256:13bf4af603386540567e902398a69b694e2ca8504d78c8162b3df7462757c52b
+      trainer: ar.prokrust.io/prokrust/trainer@sha256:be2a6337ad41189ddd238c3ad3ccc6055c690c55d97d3954ae79311062670569
+      trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:3a1f36c8187f1cd315181d5069183b7063883cf50b376522bb41ca97b9e9a9cb
     placementDefaults:
       trainer:
         name: cpu-training
@@ -2588,14 +2588,14 @@ spec:
         version: "4"
     release:
       lock:
-        digest: sha256:11bc9ea8cd25933c442dd2e6e7e2191a1bf30efd383816e19a6c88534f9ec7cd
-        uri: oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:a724bf421eb4984b0683e9fd3224864ed4510a395ee83b0924756e40772c1a11
+        digest: sha256:67e6b1cae8f673346040f84324e7aa1c9f73f38ac32a38d4f790ed020b4c81b0
+        uri: oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:19f62db25f6a06d862d63710a570ebc88d12ab7c8061051486c53c7c41640a1a
       mode: Qualification
     serving:
       autoscalerClass: HPA
       clusterLocal: true
       deploymentMode: Standard
       runtime:
-        name: prokrust-serving-v1-53f64db26978
-        specDigest: sha256:53f64db269782bcb2d2fcf52f629cc7f5ad16f58f78ffa4293785ebba0b5472e
+        name: prokrust-serving-v1-6935fed5ddfe
+        specDigest: sha256:6935fed5ddfe802ed5e0477843413ea888163a6e7e3baae1797c52904c4f8270
       storageHelperDisabled: true
