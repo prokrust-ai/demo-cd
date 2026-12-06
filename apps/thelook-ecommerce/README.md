@@ -27,11 +27,32 @@ the configured Google workload identity audience. BigQuery also uses its dedicat
 
 The workspace declares the BigQuery artifact binding under `connectors.artifactAccess.bigquery`. The service account and its IRSA annotation are managed in `connector-runtime-accounts.yaml`. The BigQuery controller owns the network policy for each connection, so `connectors.artifactNetworkPolicy.enabled` is false.
 
+## TheLook definitions
+
+The [definitions](definitions/) directory belongs to this Application. Edit the
+source YAML there and render the workspace through the repository workflow.
+
+| Sync wave | Resources |
+| --- | --- |
+| 1 | Seven [tables](definitions/tables/) using the existing `thelook-bigquery` connection |
+| 2 | The [thelook-main graph](definitions/graphs/thelook-main.yaml) and its nine relations |
+| 3 | [90-day](definitions/queries/personal-recommendations-90d.yaml) and [14-day](definitions/queries/post-order-recommendations-14d.yaml) recommendation queries |
+
+The BigQuery connection must exist in the workspace. Sync waves order submission.
+After a manual sync, check that all ten resources report `Ready` at their current
+generation. Syncing these definitions does not launch training or prediction jobs.
+
+For an existing workspace, compare the live specs before syncing. Server-side
+apply can adopt matching objects in place. Deleting and recreating them assigns
+new UIDs, so snapshots and other records pinned to the old objects can lose
+their link to the current definitions.
+
 ## Before syncing
 
 - Apply the Demo-managed `prokrust` AppProject update. It authorizes Argo CD to
-  target `thelook-ecommerce` and deploy `LimitRange`, `ResourceQuota` and
-  `ProkrustAccessBinding` resources from this repository.
+  target `thelook-ecommerce` and deploy `LimitRange`, `ResourceQuota`,
+  `ProkrustAccessBinding`, `Table`, `Graph` and `PredictionQuery` resources.
+  Run the [live AppProject preflight](../../README.md) before syncing.
 - Sync `prokrust-system` before this workspace when changing connector identities or token admission.
 - Sync the private registry application and wait for the workspace's
   `harbor-reader` ExternalSecret to report Ready.

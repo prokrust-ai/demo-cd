@@ -5,6 +5,7 @@ resources:
 - argo-oidc-viewer.yaml
 - ballista-accounts.yaml
 - connector-runtime-accounts.yaml
+- definitions
 helmCharts:
 - name: prokrust-workspace
   repo: oci://ar.prokrust.io/charts

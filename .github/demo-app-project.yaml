@@ -35,6 +35,9 @@ spec:
   - {group: batch, kind: Job}
   - {group: cert-manager.io, kind: Certificate}
   - {group: cert-manager.io, kind: Issuer}
+  - {group: data.prokrust.ai, kind: Graph}
+  - {group: data.prokrust.ai, kind: Table}
+  - {group: ml.prokrust.ai, kind: PredictionQuery}
   - {group: networking.k8s.io, kind: NetworkPolicy}
   - {group: platform.prokrust.ai, kind: ArtifactStore}
   - {group: platform.prokrust.ai, kind: BallistaCluster}
