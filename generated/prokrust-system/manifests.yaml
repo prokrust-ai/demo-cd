@@ -121,7 +121,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.34.0-rc.1
+    helm.sh/chart: web-api-0.35.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 ---
@@ -1007,6 +1007,12 @@ rules:
   - subjectaccessreviews
   verbs:
   - create
+- apiGroups:
+  - ""
+  resources:
+  - nodes
+  verbs:
+  - get
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -1467,17 +1473,17 @@ data:
   ballista.chartVersion: 0.4.1-rc.1
   ballista.version: 0.4.1-rc.1
   batch-predictor.version: 0.12.0-rc.2
-  compositionVersion: 0.35.0-rc.1
-  data-job.version: 0.14.0-rc.3
-  serving.version: 0.12.0-rc.2
+  compositionVersion: 0.36.0-rc.1
+  data-job.version: 0.14.0-rc.4
+  serving.version: 0.12.0-rc.3
   trainer.version: 0.17.0-rc.1
-  web-api.version: 0.34.0-rc.1
+  web-api.version: 0.35.0-rc.1
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-component-versions
   namespace: prokrust-system
 ---
@@ -2256,7 +2262,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-license-metrics
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-license-metrics
   namespace: prokrust-system
 spec:
@@ -2360,7 +2366,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.34.0-rc.1
+    helm.sh/chart: web-api-0.35.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -2395,7 +2401,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-application-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-application-controller
   namespace: prokrust-system
 spec:
@@ -2450,7 +2456,7 @@ spec:
             fieldRef:
               fieldPath: metadata.namespace
         - name: PROKRUST_SERVING_ENABLED
-          value: "false"
+          value: "true"
         - name: PROKRUST_SERVING_WORKLOAD_PLACEMENT_PROFILE
           value: inherit
         - name: PROKRUST_NETWORK_FAMILY
@@ -2464,7 +2470,7 @@ spec:
         - name: PROKRUST_LICENSE_METRICS_ADDRESS
           value: '[::]:8082'
         - name: RP_PRODUCER_PROVENANCE
-          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor@sha256:75c3043ce1bb7a495786a7aca26f472a227ea10c2c2d40f2c83824ae34f884fe"],"version":"0.12.0-rc.2"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:0d45fbb5d41638af6fdb5335a4e5e8885667d6a84f11e5855039aa517f0d11ee"],"version":"0.14.0-rc.3"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:3a1f36c8187f1cd315181d5069183b7063883cf50b376522bb41ca97b9e9a9cb","ar.prokrust.io/prokrust/trainer@sha256:be2a6337ad41189ddd238c3ad3ccc6055c690c55d97d3954ae79311062670569"],"version":"0.17.0-rc.1"}}'
+          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor@sha256:75c3043ce1bb7a495786a7aca26f472a227ea10c2c2d40f2c83824ae34f884fe"],"version":"0.12.0-rc.2"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:b22ce7413eb59cdcd17b9c87eb600a802ba36ff75749d9ab4e3a9995c8df98e8"],"version":"0.14.0-rc.4"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:3a1f36c8187f1cd315181d5069183b7063883cf50b376522bb41ca97b9e9a9cb","ar.prokrust.io/prokrust/trainer@sha256:be2a6337ad41189ddd238c3ad3ccc6055c690c55d97d3954ae79311062670569"],"version":"0.17.0-rc.1"}}'
         - name: PROKRUST_ARGO_CONTROLLER_USERNAME
           value: system:serviceaccount:argo:argo
         - name: PROKRUST_WORKFLOW_SCHEDULING_PROFILE
@@ -2497,7 +2503,7 @@ spec:
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
         - name: RP_ARTIFACT_AUTH_MODE
           value: workload-identity
-        image: ar.prokrust.io/prokrust/operator@sha256:13bf4af603386540567e902398a69b694e2ca8504d78c8162b3df7462757c52b
+        image: ar.prokrust.io/prokrust/operator@sha256:870e6cd409f63dee81fd9ce411b2a89c9cfa413eb167d6e841ef95a6d74b5838
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2623,7 +2629,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-ballista-cluster-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-ballista-cluster-controller
   namespace: prokrust-system
 spec:
@@ -2683,7 +2689,7 @@ spec:
           value: irsa
         - name: RP_ARTIFACT_AWS_ROLE_ARN
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
-        image: ar.prokrust.io/prokrust/operator@sha256:13bf4af603386540567e902398a69b694e2ca8504d78c8162b3df7462757c52b
+        image: ar.prokrust.io/prokrust/operator@sha256:870e6cd409f63dee81fd9ce411b2a89c9cfa413eb167d6e841ef95a6d74b5838
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -3259,7 +3265,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-web-api
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.34.0-rc.1
+    helm.sh/chart: web-api-0.35.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -3312,7 +3318,7 @@ spec:
           value: irsa
         - name: RP_ARTIFACT_AWS_ROLE_ARN
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
-        image: ar.prokrust.io/prokrust/web-api@sha256:546e99e45c48d02b028721c438ff1b97f58a860032d6e9ef502c9c2aa3a78453
+        image: ar.prokrust.io/prokrust/web-api@sha256:19109362d479dc1c2dd675b5e05d3f961ad210e117671a63e454ff564f2e6722
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -6112,7 +6118,7 @@ spec:
         - name: HOME
           value: /tmp
         - name: CRD_BUNDLE_SHA256
-          value: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+          value: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
         image: docker.io/alpine/kubectl:1.36.4@sha256:a2cd8ee034cbe04d651e565b3373299b31921de5c2af86490559e21b3e197808
         name: bootstrap
         resources:
@@ -6189,7 +6195,7 @@ spec:
           value: argocd
         - name: PROKRUST_UNINSTALL_ARGO_APPLICATION
           value: prokrust-system
-        image: ar.prokrust.io/prokrust/operator@sha256:13bf4af603386540567e902398a69b694e2ca8504d78c8162b3df7462757c52b
+        image: ar.prokrust.io/prokrust/operator@sha256:870e6cd409f63dee81fd9ce411b2a89c9cfa413eb167d6e841ef95a6d74b5838
         imagePullPolicy: IfNotPresent
         name: deactivate
         resources:
@@ -6363,7 +6369,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-aws-auth
   namespace: prokrust-system
 spec:
@@ -6386,7 +6392,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-ballista-controller-egress
   namespace: prokrust-system
 spec:
@@ -6461,7 +6467,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-gcp-control-plane-egress
   namespace: prokrust-system
 spec:
@@ -6574,7 +6580,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: prokrust-operator-egress
   namespace: prokrust-system
 spec:
@@ -6844,7 +6850,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.34.0-rc.1
+    helm.sh/chart: web-api-0.35.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -6904,7 +6910,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.34.0-rc.1
+    helm.sh/chart: web-api-0.35.0-rc.1
   name: prokrust-web-api-aws-auth
   namespace: prokrust-system
 spec:
@@ -6948,7 +6954,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.35.0-rc.1
+    helm.sh/chart: prokrust-system-0.36.0-rc.1
   name: default
   namespace: prokrust-system
 spec:
@@ -6982,7 +6988,8 @@ webhooks:
       '/usr/local/bin/prokrust-serve']) || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:',
       'ar.prokrust.io/prokrust/trainer@', 'ar.prokrust.io/prokrust/trainer-cuda:',
       'ar.prokrust.io/prokrust/trainer-cuda@', 'ar.prokrust.io/prokrust/batch-predictor:',
-      'ar.prokrust.io/prokrust/batch-predictor@', 'ar.prokrust.io/prokrust/serving:',
+      'ar.prokrust.io/prokrust/batch-predictor@', 'ar.prokrust.io/prokrust/batch-predictor-cuda:',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda@', 'ar.prokrust.io/prokrust/serving:',
       'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix))))
       || (has(object.spec.initContainers) && object.spec.initContainers.exists(c,
@@ -6991,6 +6998,7 @@ webhooks:
       || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:', 'ar.prokrust.io/prokrust/trainer@',
       'ar.prokrust.io/prokrust/trainer-cuda:', 'ar.prokrust.io/prokrust/trainer-cuda@',
       'ar.prokrust.io/prokrust/batch-predictor:', 'ar.prokrust.io/prokrust/batch-predictor@',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda:', 'ar.prokrust.io/prokrust/batch-predictor-cuda@',
       'ar.prokrust.io/prokrust/serving:', 'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix)))))
       || (has(object.spec.ephemeralContainers) && object.spec.ephemeralContainers.exists(c,
@@ -6999,6 +7007,7 @@ webhooks:
       || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:', 'ar.prokrust.io/prokrust/trainer@',
       'ar.prokrust.io/prokrust/trainer-cuda:', 'ar.prokrust.io/prokrust/trainer-cuda@',
       'ar.prokrust.io/prokrust/batch-predictor:', 'ar.prokrust.io/prokrust/batch-predictor@',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda:', 'ar.prokrust.io/prokrust/batch-predictor-cuda@',
       'ar.prokrust.io/prokrust/serving:', 'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix)))))
       || (has(object.spec.serviceAccountName) && object.spec.serviceAccountName in
@@ -7171,7 +7180,8 @@ webhooks:
       '/usr/local/bin/prokrust-serve']) || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:',
       'ar.prokrust.io/prokrust/trainer@', 'ar.prokrust.io/prokrust/trainer-cuda:',
       'ar.prokrust.io/prokrust/trainer-cuda@', 'ar.prokrust.io/prokrust/batch-predictor:',
-      'ar.prokrust.io/prokrust/batch-predictor@', 'ar.prokrust.io/prokrust/serving:',
+      'ar.prokrust.io/prokrust/batch-predictor@', 'ar.prokrust.io/prokrust/batch-predictor-cuda:',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda@', 'ar.prokrust.io/prokrust/serving:',
       'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix))))
       || (has(object.spec.initContainers) && object.spec.initContainers.exists(c,
@@ -7180,6 +7190,7 @@ webhooks:
       || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:', 'ar.prokrust.io/prokrust/trainer@',
       'ar.prokrust.io/prokrust/trainer-cuda:', 'ar.prokrust.io/prokrust/trainer-cuda@',
       'ar.prokrust.io/prokrust/batch-predictor:', 'ar.prokrust.io/prokrust/batch-predictor@',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda:', 'ar.prokrust.io/prokrust/batch-predictor-cuda@',
       'ar.prokrust.io/prokrust/serving:', 'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix)))))
       || (has(object.spec.ephemeralContainers) && object.spec.ephemeralContainers.exists(c,
@@ -7188,6 +7199,7 @@ webhooks:
       || (has(c.image) && ['ar.prokrust.io/prokrust/trainer:', 'ar.prokrust.io/prokrust/trainer@',
       'ar.prokrust.io/prokrust/trainer-cuda:', 'ar.prokrust.io/prokrust/trainer-cuda@',
       'ar.prokrust.io/prokrust/batch-predictor:', 'ar.prokrust.io/prokrust/batch-predictor@',
+      'ar.prokrust.io/prokrust/batch-predictor-cuda:', 'ar.prokrust.io/prokrust/batch-predictor-cuda@',
       'ar.prokrust.io/prokrust/serving:', 'ar.prokrust.io/prokrust/serving@', 'ar.prokrust.io/prokrust/model-server:',
       'ar.prokrust.io/prokrust/model-server@'].exists(prefix, c.image.startsWith(prefix)))))
       || (has(object.spec.serviceAccountName) && object.spec.serviceAccountName in

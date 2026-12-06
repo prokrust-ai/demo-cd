@@ -4,7 +4,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -872,7 +872,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -1916,7 +1916,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2330,7 +2330,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3324,7 +3324,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4267,7 +4267,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4469,7 +4469,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5185,7 +5185,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5587,7 +5587,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6033,7 +6033,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6435,8 +6435,10 @@ spec:
                 type: string
               predictorResources:
                 description: |-
-                  Set Kubernetes resource quantities for the batch predictor. Size them for this workload
-                  and the namespace quota.
+                  Override resources for scoring only. For exact link prediction with Last sampling,
+                  set nvidia.com/gpu to "1" in both requests and limits to select the workspace’s
+                  CUDA predictor. Keep spec.resources CPU-only for materialization. Omit this override
+                  to use spec.resources for scoring.
                 maxProperties: 1024
                 nullable: true
                 properties:
@@ -7635,7 +7637,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7727,7 +7729,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -9062,10 +9064,16 @@ spec:
                         maxLength: 16384
                         type: string
                       batchPredictor:
-                        description: |-
-                          Select the release image for the batch prediction worker. Update the image reference
-                          when adopting a compatible build for that workload.
+                        description: Select the CPU batch prediction worker from the
+                          installed release.
                         maxLength: 16384
+                        type: string
+                      batchPredictorCuda:
+                        description: |-
+                          Pin the CUDA batch prediction image by digest from the same release. Omit this
+                          reference to disable GPU PredictionRuns in this workspace.
+                        maxLength: 16384
+                        nullable: true
                         type: string
                       dataJob:
                         description: |-
@@ -11222,7 +11230,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -12213,7 +12221,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13492,7 +13500,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13657,7 +13665,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14672,7 +14680,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15481,7 +15489,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -17099,7 +17107,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 2e83b1cc775d90e64b8cb2e19b02cd605c75f099423d85f9b64b571cdc978ca0
+    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
