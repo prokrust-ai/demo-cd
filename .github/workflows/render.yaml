@@ -45,7 +45,12 @@ jobs:
               > "$scratch/generated/$app/manifests.yaml"
           done
 
-          # Replace outputs only after every app renders successfully.
+          python3 -m venv "$scratch/preflight"
+          "$scratch/preflight/bin/python" -m pip install PyYAML==6.0.3
+          "$scratch/preflight/bin/python" -m unittest discover -s tests
+          "$scratch/preflight/bin/python" scripts/check_app_project.py --generated "$scratch/generated"
+
+          # Replace outputs only after render and project validation succeed.
           rm -rf generated
           mv "$scratch/generated" generated
 
