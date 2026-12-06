@@ -10,6 +10,11 @@ working-store IRSA role. The two Ballista accounts use the separate Ballista rol
 The ephemeral-storage quota is 128 GiB requested and 256 GiB limited. Guest and
 admin OIDC bindings use the system's `sso` provider and its role claim.
 
+Online inference uses the cluster-local KServe runtime. Both System and Workspace
+set `serving.enabled: true`. The chart installs the runtime, network policies
+and `prokrust-kserve-runtime` service account. A model starts serving only when
+an InferenceEndpoint selects it.
+
 The workspace enables connector discovery for the six providers in the system chart.
 Each provider grants its controller access to this namespace through its system
 chart value `workspaceRbacBindings`.

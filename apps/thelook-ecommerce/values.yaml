@@ -110,3 +110,6 @@ policy:
   execution:
     controller:
       maxPreparedExamples: 4000000
+
+serving:
+  enabled: true
