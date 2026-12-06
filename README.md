@@ -8,3 +8,18 @@ Each pull request renders every app with Kustomize 5.8.1 and Helm 3.19.0,
 using `--enable-helm --helm-kube-version 1.35.0`. Generated changes are committed
 to the same branch. Fork and Dependabot PRs must include generated changes because
 their workflow tokens are read-only.
+
+The render check validates resource kinds and destinations against the Demo
+AppProject policy in `.github/demo-app-project.yaml`. Update that file when the
+Demo infrastructure project approves a permission change.
+
+Before syncing a chart, check the candidate rendered manifests against the
+effective AppProject in the Demo cluster. Use PyYAML 6.0.3 and the exact checked
+out rollout revision.
+
+```sh
+kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
+  | python3 scripts/check_app_project.py --project -
+```
+
+Start chart sync only after the check passes.
