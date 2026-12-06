@@ -121,3 +121,6 @@ awsAuth:
 profiling:
   enabled: true
   maxConcurrentCaptures: 1
+
+serving:
+  enabled: true
