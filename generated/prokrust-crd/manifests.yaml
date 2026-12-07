@@ -4,7 +4,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -872,7 +872,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -1916,7 +1916,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2330,7 +2330,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3324,7 +3324,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3559,6 +3559,73 @@ spec:
                 - min
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
+              requestContext:
+                description: |-
+                  Allow request-local facts for a temporal model other than a forecast. Link models
+                  require HistoricalOnly. Omit to serve only observations from the pinned graph.
+                maxProperties: 1024
+                nullable: true
+                properties:
+                  excludeContextCandidates:
+                    description: |-
+                      For temporal links, exclude candidates referenced by submitted rows on the target
+                      relation before selecting the top K. Omit or set false to allow repeat purchases.
+                    nullable: true
+                    type: boolean
+                  maxBytes:
+                    description: Limit the total UTF-8 bytes of serialized context
+                      across all examples in one request.
+                    format: uint32
+                    maximum: 1048576
+                    minimum: 1
+                    type: integer
+                  maxStalenessSeconds:
+                    description: |-
+                      Permit this many seconds of missing base history after the graph's coverage end.
+                      Omit or set zero to require complete coverage through the observation.
+                    format: uint32
+                    maximum: 2592000
+                    minimum: 0
+                    nullable: true
+                    type: integer
+                  tables:
+                    description: Allow only these model-approved tables. List each
+                      alias once.
+                    items:
+                      description: Limit the request-local facts an inference client
+                        can supply for one table.
+                      maxProperties: 1024
+                      properties:
+                        alias:
+                          description: Graph table alias permitted by the selected
+                            model's input contract.
+                          maxLength: 63
+                          minLength: 1
+                          pattern: ^[a-z0-9_-]+$
+                          type: string
+                        maxRows:
+                          description: Maximum rows from this table for one example.
+                            Use a smaller limit for sparse events.
+                          format: uint32
+                          maximum: 1024
+                          minimum: 1
+                          type: integer
+                      required:
+                      - alias
+                      - maxRows
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                    maxItems: 16
+                    minItems: 1
+                    type: array
+                required:
+                - maxBytes
+                - tables
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+                x-kubernetes-validations:
+                - rule: self.tables.all(t, self.tables.filter(u, u.alias == t.alias).size()
+                    == 1)
               resources:
                 description: |-
                   Set Kubernetes resource quantities for each serving replica. Size them for this workload
@@ -4267,7 +4334,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4469,7 +4536,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5185,7 +5252,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5587,7 +5654,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6033,7 +6100,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7637,7 +7704,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7729,7 +7796,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -11230,7 +11297,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -12221,7 +12288,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13500,7 +13567,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13665,7 +13732,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14680,7 +14747,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15489,7 +15556,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15534,27 +15601,57 @@ spec:
                 properties:
                   end:
                     description: |-
-                      Set the exclusive end of the anchor period. Keep each target window within the available
-                      source coverage.
+                      Exclusive end of the observation range. Keep each future target window within
+                      complete source coverage.
                     maxLength: 16384
                     type: string
+                  event:
+                    description: Select one observation per distinct entity and event
+                      time instead of using a step.
+                    maxProperties: 1024
+                    nullable: true
+                    properties:
+                      entityRelation:
+                        description: Name of the forward Graph relation from the event
+                          table to the query's root table.
+                        maxLength: 63
+                        minLength: 1
+                        pattern: ^[a-z0-9_-]+$
+                        type: string
+                      table:
+                        description: Alias in the query Graph of a table with a primary
+                          key and row event time.
+                        maxLength: 63
+                        minLength: 1
+                        pattern: ^[a-z0-9_-]+$
+                        type: string
+                    required:
+                    - entityRelation
+                    - table
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                    x-kubernetes-validations:
+                    - rule: '!self.entityRelation.endsWith(''__reverse'')'
                   start:
-                    description: Set the first anchor time. Choose a later start if
-                      earlier source history is incomplete.
+                    description: Inclusive beginning of the observation range as an
+                      RFC 3339 timestamp.
                     maxLength: 16384
                     type: string
                   step:
                     description: |-
-                      Set the interval between anchors. A shorter interval gives more observation times in the
-                      same period.
+                      Use a positive interval in minutes, hours, days or months, such as 30d.
+                      Omit when selecting observations from events.
                     maxLength: 16384
+                    nullable: true
+                    pattern: ^0*[1-9][0-9]*(m|h|d|mo)$
                     type: string
                 required:
                 - end
                 - start
-                - step
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
+                x-kubernetes-validations:
+                - rule: has(self.step) != has(self.event)
               cpuWorkers:
                 description: |-
                   Size CPU training for the CPUs available to the pod. Omission uses one worker. For CUDA
@@ -15736,8 +15833,10 @@ spec:
                     format: int32
                     type: integer
                   family:
-                    description: Set HeteroCountTimeV2 explicitly for both CPU and
-                      CUDA training.
+                    default: HeteroCountTimeV2
+                    description: |-
+                      Omit to use HeteroCountTimeV2 for CPU or CUDA training. Existing manifests may
+                      specify the same family explicitly.
                     enum:
                     - HeteroCountTimeV2
                     maxLength: 16384
@@ -15803,6 +15902,25 @@ spec:
                       performance still improves.
                     format: int32
                     type: integer
+                  relationVisibility:
+                    description: Control access to earlier links on the target relation.
+                      Omit to keep it masked.
+                    maxProperties: 1024
+                    nullable: true
+                    properties:
+                      targetRelation:
+                        description: |-
+                          Masked excludes the predicted relation. HistoricalOnly permits links known by
+                          the observation time for temporal link prediction with a strictly future target.
+                        enum:
+                        - Masked
+                        - HistoricalOnly
+                        maxLength: 16384
+                        type: string
+                    required:
+                    - targetRelation
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
                   reportRankingMetrics:
                     description: |-
                       Compute full ranking metrics at every validation check for category ranking or
@@ -15847,7 +15965,6 @@ spec:
                 - batchSize
                 - dropout
                 - earlyStoppingPatience
-                - family
                 - fanout
                 - hiddenDimension
                 - layers
@@ -15989,6 +16106,8 @@ spec:
                 (self.forecast.forecastLength >= 1 && self.forecast.forecastLength
                 <= 10000)) && (!has(self.forecast.lagTimesteps) || self.forecast.lagTimesteps
                 >= 1))'
+            - rule: '!has(self.model.relationVisibility) || self.model.relationVisibility.targetRelation
+                == ''Masked'' || has(self.anchors)'
           status:
             maxProperties: 1024
             nullable: true
@@ -17107,7 +17226,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: a44bb9a10dcdf2439720b5d4eaa48bb6654a6bf9d18dbf3751e50d3537168405
+    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -17405,27 +17524,57 @@ spec:
                     properties:
                       end:
                         description: |-
-                          Set the exclusive end of the anchor period. Keep each target window within the available
-                          source coverage.
+                          Exclusive end of the observation range. Keep each future target window within
+                          complete source coverage.
                         maxLength: 16384
                         type: string
+                      event:
+                        description: Select one observation per distinct entity and
+                          event time instead of using a step.
+                        maxProperties: 1024
+                        nullable: true
+                        properties:
+                          entityRelation:
+                            description: Name of the forward Graph relation from the
+                              event table to the query's root table.
+                            maxLength: 63
+                            minLength: 1
+                            pattern: ^[a-z0-9_-]+$
+                            type: string
+                          table:
+                            description: Alias in the query Graph of a table with
+                              a primary key and row event time.
+                            maxLength: 63
+                            minLength: 1
+                            pattern: ^[a-z0-9_-]+$
+                            type: string
+                        required:
+                        - entityRelation
+                        - table
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
+                        x-kubernetes-validations:
+                        - rule: '!self.entityRelation.endsWith(''__reverse'')'
                       start:
-                        description: Set the first anchor time. Choose a later start
-                          if earlier source history is incomplete.
+                        description: Inclusive beginning of the observation range
+                          as an RFC 3339 timestamp.
                         maxLength: 16384
                         type: string
                       step:
                         description: |-
-                          Set the interval between anchors. A shorter interval gives more observation times in the
-                          same period.
+                          Use a positive interval in minutes, hours, days or months, such as 30d.
+                          Omit when selecting observations from events.
                         maxLength: 16384
+                        nullable: true
+                        pattern: ^0*[1-9][0-9]*(m|h|d|mo)$
                         type: string
                     required:
                     - end
                     - start
-                    - step
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
+                    x-kubernetes-validations:
+                    - rule: has(self.step) != has(self.event)
                   cpuWorkers:
                     description: |-
                       Size CPU training for the CPUs available to the pod. Omission uses one worker. For CUDA
@@ -17597,8 +17746,10 @@ spec:
                         format: int32
                         type: integer
                       family:
-                        description: Set HeteroCountTimeV2 explicitly for both CPU
-                          and CUDA training.
+                        default: HeteroCountTimeV2
+                        description: |-
+                          Omit to use HeteroCountTimeV2 for CPU or CUDA training. Existing manifests may
+                          specify the same family explicitly.
                         enum:
                         - HeteroCountTimeV2
                         maxLength: 16384
@@ -17664,6 +17815,25 @@ spec:
                           performance still improves.
                         format: int32
                         type: integer
+                      relationVisibility:
+                        description: Control access to earlier links on the target
+                          relation. Omit to keep it masked.
+                        maxProperties: 1024
+                        nullable: true
+                        properties:
+                          targetRelation:
+                            description: |-
+                              Masked excludes the predicted relation. HistoricalOnly permits links known by
+                              the observation time for temporal link prediction with a strictly future target.
+                            enum:
+                            - Masked
+                            - HistoricalOnly
+                            maxLength: 16384
+                            type: string
+                        required:
+                        - targetRelation
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
                       reportRankingMetrics:
                         description: |-
                           Compute full ranking metrics at every validation check for category ranking or
@@ -17708,7 +17878,6 @@ spec:
                     - batchSize
                     - dropout
                     - earlyStoppingPatience
-                    - family
                     - fanout
                     - hiddenDimension
                     - layers
@@ -17836,6 +18005,10 @@ spec:
                     || (self.forecast.forecastLength >= 1 && self.forecast.forecastLength
                     <= 10000)) && (!has(self.forecast.lagTimesteps) || self.forecast.lagTimesteps
                     >= 1))'
+                - rule: '!has(self.model.relationVisibility) || self.model.relationVisibility.targetRelation
+                    == ''Masked'' || has(self.anchors)'
+                - rule: (has(self.anchors) && self.split.type == 'TemporalRatio')
+                    || (!has(self.anchors) && self.split.type == 'HashRatio')
             required:
             - grid
             - maxTrials

@@ -4,7 +4,7 @@ kind: Kustomization
 helmCharts:
   - name: prokrust-crds
     repo: oci://ar.prokrust.io/charts
-    version: 0.26.0-rc.1
+    version: 0.27.0-rc.1
     releaseName: prokrust-crd
     includeCRDs: true
     valuesFile: values.yaml
