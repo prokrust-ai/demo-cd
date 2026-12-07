@@ -2584,7 +2584,6 @@ spec:
       dropout: 0
       earlyStoppingMinDelta: 0
       earlyStoppingPatience: 24
-      family: HeteroCountTimeV2
       fanout:
       - 16
       - 4

@@ -49,6 +49,10 @@ for their outputs. Check current-generation readiness for the connection, tables
 graph and queries, then verify the preparation reaches Ready and the study and
 prediction succeed. The 14-day query has no scheduled workload here.
 
+The study omits `spec.template.model.family`. The training CRDs must default
+this field and `TrainingRun.spec.model.family` to `HeteroCountTimeV2` before
+syncing the workload. Existing manifests may still specify this value.
+
 The preparation covers November 1, 2020 through November 1, 2026 UTC. Training
 anchors end by August 1, 2026, leaving the full 90-day outcome window. Two
 sequential GPU trials compare learning rates 0.001 and 0.0003 with seed 44.
