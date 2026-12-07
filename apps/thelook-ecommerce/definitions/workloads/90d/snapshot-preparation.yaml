@@ -1,0 +1,32 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: SnapshotPreparation
+metadata:
+  name: thelook-20201101-20261101
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '4'
+spec:
+  graphRef:
+    name: thelook-main
+  coverage:
+    completeFrom: '2020-11-01T00:00:00Z'
+    completeThrough: '2026-11-01T00:00:00Z'
+  tables:
+    distribution_centers:
+      snapshotTemplate: {}
+    events:
+      snapshotTemplate: {}
+    inventory_items:
+      snapshotTemplate: {}
+    order_items:
+      snapshotTemplate: {}
+    orders:
+      snapshotTemplate: {}
+    products:
+      snapshotTemplate: {}
+    users:
+      snapshotTemplate: {}
+  execution:
+    maxConcurrentTableBuilds: 4
+    retryPolicy:
+      maxAttempts: 3

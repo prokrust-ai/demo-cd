@@ -1,0 +1,58 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: products
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: products
+      schemaVersion: v1
+  primaryKey: id
+  featureTimePolicy: Static
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: cost
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: category
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: name
+    feature: false
+    physicalType: Utf8
+    semanticType: Text
+  - name: brand
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: retail_price
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: department
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: sku
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: distribution_center_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id

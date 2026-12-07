@@ -10,8 +10,9 @@ to the same branch. Fork and Dependabot PRs must include generated changes becau
 their workflow tokens are read-only.
 
 The render check validates resource kinds and destinations against the Demo
-AppProject policy in `.github/demo-app-project.yaml`. Update that file when the
-Demo infrastructure project approves a permission change.
+offline policy in `.github/demo-app-project.yaml`. GitHub Actions reads this file
+without cluster access. Only the private Demo infrastructure repository deploys
+the `prokrust` AppProject. Keep this copy aligned with its permissions.
 
 Before syncing a chart, check the candidate rendered manifests against the
 effective AppProject in the Demo cluster. Use PyYAML 6.0.3 and the exact checked

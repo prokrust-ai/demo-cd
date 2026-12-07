@@ -1,0 +1,59 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: orders
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: orders
+      schemaVersion: v1
+  primaryKey: order_id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  columns:
+  - name: order_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: user_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: status
+    feature: false
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: gender
+    feature: false
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: created_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: returned_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: shipped_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: delivered_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: num_of_item
+    feature: true
+    physicalType: Int64
+    semanticType: Numerical

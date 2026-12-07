@@ -1,0 +1,75 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: events
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: events
+      schemaVersion: v1
+  primaryKey: id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: user_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: sequence_number
+    feature: true
+    physicalType: Int64
+    semanticType: Numerical
+  - name: session_id
+    feature: false
+    physicalType: Utf8
+    semanticType: Id
+  - name: created_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: ip_address
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: city
+    feature: false
+    physicalType: Utf8
+    semanticType: Text
+  - name: state
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: postal_code
+    feature: false
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: browser
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: traffic_source
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: uri
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: event_type
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical

@@ -1881,6 +1881,739 @@ spec:
           sizeLimit: 16Mi
         name: tmp
 ---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Graph
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  name: thelook-main
+  namespace: thelook-ecommerce
+spec:
+  relations:
+  - destination:
+      column: id
+      table: users
+    missingDestination: Error
+    name: orders-user_id-users
+    source:
+      column: user_id
+      table: orders
+  - destination:
+      column: id
+      table: users
+    missingDestination: Error
+    name: events-user_id-users
+    source:
+      column: user_id
+      table: events
+  - destination:
+      column: order_id
+      table: orders
+    missingDestination: Error
+    name: order_items-order_id-orders
+    source:
+      column: order_id
+      table: order_items
+  - destination:
+      column: id
+      table: users
+    missingDestination: Error
+    name: order_items-user_id-users
+    source:
+      column: user_id
+      table: order_items
+  - destination:
+      column: id
+      table: products
+    missingDestination: Error
+    name: order_items-product_id-products
+    source:
+      column: product_id
+      table: order_items
+  - destination:
+      column: id
+      table: inventory_items
+    missingDestination: Error
+    name: order_items-inventory_item_id-inventory_items
+    source:
+      column: inventory_item_id
+      table: order_items
+  - destination:
+      column: id
+      table: distribution_centers
+    missingDestination: Error
+    name: products-distribution_center_id-distribution_centers
+    source:
+      column: distribution_center_id
+      table: products
+  - destination:
+      column: id
+      table: products
+    missingDestination: Error
+    name: inventory_items-product_id-products
+    source:
+      column: product_id
+      table: inventory_items
+  - destination:
+      column: id
+      table: distribution_centers
+    missingDestination: Error
+    name: inventory_items-product_distribution_center_id-distribu
+    source:
+      column: product_distribution_center_id
+      table: inventory_items
+  tables:
+    distribution_centers:
+      tableRef:
+        name: distribution-centers
+    events:
+      tableRef:
+        name: events
+    inventory_items:
+      tableRef:
+        name: inventory-items
+    order_items:
+      tableRef:
+        name: order-items
+    orders:
+      tableRef:
+        name: orders
+    products:
+      tableRef:
+        name: products
+    users:
+      tableRef:
+        name: users
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: SnapshotPreparation
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+  name: thelook-20201101-20261101
+  namespace: thelook-ecommerce
+spec:
+  coverage:
+    completeFrom: "2020-11-01T00:00:00Z"
+    completeThrough: "2026-11-01T00:00:00Z"
+  execution:
+    maxConcurrentTableBuilds: 4
+    retryPolicy:
+      maxAttempts: 3
+  graphRef:
+    name: thelook-main
+  tables:
+    distribution_centers:
+      snapshotTemplate: {}
+    events:
+      snapshotTemplate: {}
+    inventory_items:
+      snapshotTemplate: {}
+    order_items:
+      snapshotTemplate: {}
+    orders:
+      snapshotTemplate: {}
+    products:
+      snapshotTemplate: {}
+    users:
+      snapshotTemplate: {}
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: distribution-centers
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: name
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: latitude
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: longitude
+    physicalType: Float64
+    semanticType: Numerical
+  featureTimePolicy: Static
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: distribution_centers
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: events
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: user_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: true
+    name: sequence_number
+    physicalType: Int64
+    semanticType: Numerical
+  - feature: false
+    name: session_id
+    physicalType: Utf8
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: ip_address
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: city
+    physicalType: Utf8
+    semanticType: Text
+  - feature: true
+    name: state
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: postal_code
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: browser
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: traffic_source
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: uri
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: true
+    name: event_type
+    physicalType: Utf8
+    semanticType: Categorical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: events
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: inventory-items
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: product_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: sold_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: cost
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: product_category
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: product_name
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: true
+    name: product_brand
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: product_retail_price
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: product_department
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: product_sku
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: product_distribution_center_id
+    physicalType: Int64
+    semanticType: Id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: inventory_items
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: order-items
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: order_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: user_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: product_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: inventory_item_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: status
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: shipped_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: delivered_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: returned_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: sale_price
+    physicalType: Float64
+    semanticType: Numerical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: order_items
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: orders
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: order_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: user_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: status
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: gender
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: returned_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: shipped_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: delivered_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: num_of_item
+    physicalType: Int64
+    semanticType: Numerical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: order_id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: orders
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: products
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: true
+    name: cost
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: category
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: name
+    physicalType: Utf8
+    semanticType: Text
+  - feature: true
+    name: brand
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: retail_price
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: department
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: sku
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: distribution_center_id
+    physicalType: Int64
+    semanticType: Id
+  featureTimePolicy: Static
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: products
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: users
+  namespace: thelook-ecommerce
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: first_name
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: last_name
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: email
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: true
+    name: age
+    physicalType: Int64
+    semanticType: Numerical
+  - feature: true
+    name: gender
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: state
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: street_address
+    physicalType: Utf8
+    semanticType: Ignored
+  - feature: false
+    name: postal_code
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: city
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: country
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: latitude
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: longitude
+    physicalType: Float64
+    semanticType: Numerical
+  - feature: true
+    name: traffic_source
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: false
+    name: user_geom
+    physicalType: Utf8
+    semanticType: Ignored
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: users
+      schemaVersion: v1
+---
+apiVersion: google.sources.prokrust.ai/v1beta1
+kind: BigQueryConnection
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  name: thelook-bigquery
+  namespace: thelook-ecommerce
+spec:
+  authMode: federation
+  billingProject: prokrust-test
+  datasets:
+  - thelook_ecommerce
+  expectedServiceAccountEmail: prokrust-demo-bigquery@prokrust-test.iam.gserviceaccount.com
+  federationAudience: //iam.googleapis.com/projects/544249942092/locations/global/workloadIdentityPools/prokrust-demo-eks/providers/demo-eks
+  location: us
+  project: bigquery-public-data
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  name: personal-recommendations-90d
+  namespace: thelook-ecommerce
+spec:
+  graphRef:
+    name: thelook-main
+  pql: |-
+    PREDICT LIST_DISTINCT(order_items.product_id, 0, 90, days)
+    RANK TOP 10
+    FOR EACH users.id
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  name: post-order-recommendations-14d
+  namespace: thelook-ecommerce
+spec:
+  graphRef:
+    name: thelook-main
+  pql: |-
+    PREDICT LIST_DISTINCT(order_items.product_id, 0, 14, days)
+    RANK TOP 10
+    FOR EACH users.id
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionRun
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "6"
+  name: personal-recommendations-90d-batch-20261101
+  namespace: thelook-ecommerce
+spec:
+  anchorTime: "2026-11-01T00:00:00Z"
+  graphSnapshotSource:
+    kind: SnapshotPreparation
+    name: thelook-20201101-20261101
+  modelSource:
+    kind: TrainingStudy
+    name: personal-recommendations-90d-study-20261101
+  output:
+    format: Parquet
+    partitionCount: 1
+  resources:
+    limits:
+      cpu: "4"
+      memory: 8Gi
+    requests:
+      cpu: "2"
+      memory: 4Gi
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+  name: personal-recommendations-90d-study-20261101
+  namespace: thelook-ecommerce
+spec:
+  grid:
+    learningRates:
+    - 0.001
+    - 0.0003
+  maxConcurrentTrials: 1
+  maxTrials: 2
+  objective: ValidationNdcgAtK
+  seeds:
+  - "44"
+  template:
+    anchors:
+      end: "2026-08-01T00:00:00.000Z"
+      start: "2020-11-01T00:00:00.000Z"
+      step: 30d
+    cpuWorkers: 1
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: thelook-20201101-20261101
+    model:
+      batchSize: 512
+      dropout: 0
+      earlyStoppingMinDelta: 0
+      earlyStoppingPatience: 24
+      fanout:
+      - 16
+      - 4
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      maxEpochs: 50
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationIntervalSteps: 500
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: gpu-training
+    queryRef:
+      name: personal-recommendations-90d
+    resources:
+      limits:
+        cpu: "8"
+        memory: 15Gi
+        nvidia.com/gpu: "1"
+      requests:
+        cpu: "6"
+        memory: 8Gi
+        nvidia.com/gpu: "1"
+    split:
+      test: 0.15
+      train: 0.7
+      type: TemporalRatio
+      validation: 0.15
+---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

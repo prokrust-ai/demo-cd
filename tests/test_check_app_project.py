@@ -20,6 +20,14 @@ class ProjectPreflightTest(unittest.TestCase):
     def errors(self, resource):
         return check(self.project, [self.application], {"generated/thelook-ecommerce": [resource]})
 
+    def test_permitted_training_run(self):
+        run = {
+            "apiVersion": "ml.prokrust.ai/v1beta1",
+            "kind": "TrainingRun",
+            "metadata": {"name": "trial", "namespace": "thelook-ecommerce"},
+        }
+        self.assertEqual(self.errors(run), [])
+
     def test_permitted_serving_runtime(self):
         self.assertEqual(self.errors(self.runtime), [])
 

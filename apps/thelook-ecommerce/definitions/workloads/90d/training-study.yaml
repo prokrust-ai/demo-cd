@@ -1,0 +1,60 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  name: personal-recommendations-90d-study-20261101
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '5'
+spec:
+  template:
+    queryRef:
+      name: personal-recommendations-90d
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: thelook-20201101-20261101
+    anchors:
+      end: '2026-08-01T00:00:00.000Z'
+      start: '2020-11-01T00:00:00.000Z'
+      step: 30d
+    split:
+      test: 0.15
+      train: 0.7
+      type: TemporalRatio
+      validation: 0.15
+    model:
+      batchSize: 512
+      dropout: 0
+      earlyStoppingMinDelta: 0
+      earlyStoppingPatience: 24
+      fanout:
+      - 16
+      - 4
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      maxEpochs: 50
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationIntervalSteps: 500
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: gpu-training
+    cpuWorkers: 1
+    resources:
+      limits:
+        cpu: '8'
+        memory: 15Gi
+        nvidia.com/gpu: '1'
+      requests:
+        cpu: '6'
+        memory: 8Gi
+        nvidia.com/gpu: '1'
+  objective: ValidationNdcgAtK
+  grid:
+    learningRates:
+    - 0.001
+    - 0.0003
+  seeds:
+  - '44'
+  maxTrials: 2
+  maxConcurrentTrials: 1

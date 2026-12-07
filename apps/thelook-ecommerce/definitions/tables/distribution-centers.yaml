@@ -1,0 +1,38 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: distribution-centers
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: distribution_centers
+      schemaVersion: v1
+  primaryKey: id
+  featureTimePolicy: Static
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: name
+    feature: false
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: latitude
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: longitude
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical

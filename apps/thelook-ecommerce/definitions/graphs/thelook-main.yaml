@@ -1,0 +1,103 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Graph
+metadata:
+  name: thelook-main
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  tables:
+    distribution_centers:
+      tableRef:
+        name: distribution-centers
+    events:
+      tableRef:
+        name: events
+    inventory_items:
+      tableRef:
+        name: inventory-items
+    order_items:
+      tableRef:
+        name: order-items
+    orders:
+      tableRef:
+        name: orders
+    products:
+      tableRef:
+        name: products
+    users:
+      tableRef:
+        name: users
+  relations:
+  - name: orders-user_id-users
+    source:
+      column: user_id
+      table: orders
+    destination:
+      column: id
+      table: users
+    missingDestination: Error
+  - name: events-user_id-users
+    source:
+      column: user_id
+      table: events
+    destination:
+      column: id
+      table: users
+    missingDestination: Error
+  - name: order_items-order_id-orders
+    source:
+      column: order_id
+      table: order_items
+    destination:
+      column: order_id
+      table: orders
+    missingDestination: Error
+  - name: order_items-user_id-users
+    source:
+      column: user_id
+      table: order_items
+    destination:
+      column: id
+      table: users
+    missingDestination: Error
+  - name: order_items-product_id-products
+    source:
+      column: product_id
+      table: order_items
+    destination:
+      column: id
+      table: products
+    missingDestination: Error
+  - name: order_items-inventory_item_id-inventory_items
+    source:
+      column: inventory_item_id
+      table: order_items
+    destination:
+      column: id
+      table: inventory_items
+    missingDestination: Error
+  - name: products-distribution_center_id-distribution_centers
+    source:
+      column: distribution_center_id
+      table: products
+    destination:
+      column: id
+      table: distribution_centers
+    missingDestination: Error
+  - name: inventory_items-product_id-products
+    source:
+      column: product_id
+      table: inventory_items
+    destination:
+      column: id
+      table: products
+    missingDestination: Error
+  - name: inventory_items-product_distribution_center_id-distribu
+    source:
+      column: product_distribution_center_id
+      table: inventory_items
+    destination:
+      column: id
+      table: distribution_centers
+    missingDestination: Error

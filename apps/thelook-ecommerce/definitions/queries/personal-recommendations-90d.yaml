@@ -1,0 +1,14 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  name: personal-recommendations-90d
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '3'
+spec:
+  graphRef:
+    name: thelook-main
+  pql: |-
+    PREDICT LIST_DISTINCT(order_items.product_id, 0, 90, days)
+    RANK TOP 10
+    FOR EACH users.id

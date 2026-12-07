@@ -1,0 +1,87 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: users
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: users
+      schemaVersion: v1
+  primaryKey: id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: first_name
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: last_name
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: email
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: age
+    feature: true
+    physicalType: Int64
+    semanticType: Numerical
+  - name: gender
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: state
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: street_address
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: postal_code
+    feature: false
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: city
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: country
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: latitude
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: longitude
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: traffic_source
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: created_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: user_geom
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored

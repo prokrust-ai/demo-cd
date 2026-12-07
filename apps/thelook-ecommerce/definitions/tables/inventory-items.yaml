@@ -1,0 +1,71 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: inventory-items
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: google.sources.prokrust.ai/v1beta1
+      kind: BigQueryConnection
+      name: thelook-bigquery
+    selector:
+      config:
+        dataset: thelook_ecommerce
+        kind: table
+        table: inventory_items
+      schemaVersion: v1
+  primaryKey: id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: product_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: created_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: sold_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: cost
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: product_category
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: product_name
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: product_brand
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: product_retail_price
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical
+  - name: product_department
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: product_sku
+    feature: false
+    physicalType: Utf8
+    semanticType: Ignored
+  - name: product_distribution_center_id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
