@@ -1,0 +1,16 @@
+apiVersion: google.sources.prokrust.ai/v1beta1
+kind: BigQueryConnection
+metadata:
+  name: thelook-bigquery
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '0'
+spec:
+  project: bigquery-public-data
+  billingProject: prokrust-test
+  location: us
+  datasets:
+  - thelook_ecommerce
+  authMode: federation
+  federationAudience: //iam.googleapis.com/projects/544249942092/locations/global/workloadIdentityPools/prokrust-demo-eks/providers/demo-eks
+  expectedServiceAccountEmail: prokrust-demo-bigquery@prokrust-test.iam.gserviceaccount.com

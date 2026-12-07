@@ -1986,6 +1986,39 @@ spec:
         name: users
 ---
 apiVersion: data.prokrust.ai/v1beta1
+kind: SnapshotPreparation
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+  name: thelook-20201101-20261101
+  namespace: thelook-ecommerce
+spec:
+  coverage:
+    completeFrom: "2020-11-01T00:00:00Z"
+    completeThrough: "2026-11-01T00:00:00Z"
+  execution:
+    maxConcurrentTableBuilds: 4
+    retryPolicy:
+      maxAttempts: 3
+  graphRef:
+    name: thelook-main
+  tables:
+    distribution_centers:
+      snapshotTemplate: {}
+    events:
+      snapshotTemplate: {}
+    inventory_items:
+      snapshotTemplate: {}
+    order_items:
+      snapshotTemplate: {}
+    orders:
+      snapshotTemplate: {}
+    products:
+      snapshotTemplate: {}
+    users:
+      snapshotTemplate: {}
+---
+apiVersion: data.prokrust.ai/v1beta1
 kind: Table
 metadata:
   annotations:
@@ -2447,6 +2480,23 @@ spec:
         table: users
       schemaVersion: v1
 ---
+apiVersion: google.sources.prokrust.ai/v1beta1
+kind: BigQueryConnection
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  name: thelook-bigquery
+  namespace: thelook-ecommerce
+spec:
+  authMode: federation
+  billingProject: prokrust-test
+  datasets:
+  - thelook_ecommerce
+  expectedServiceAccountEmail: prokrust-demo-bigquery@prokrust-test.iam.gserviceaccount.com
+  federationAudience: //iam.googleapis.com/projects/544249942092/locations/global/workloadIdentityPools/prokrust-demo-eks/providers/demo-eks
+  location: us
+  project: bigquery-public-data
+---
 apiVersion: ml.prokrust.ai/v1beta1
 kind: PredictionQuery
 metadata:
@@ -2476,6 +2526,94 @@ spec:
     PREDICT LIST_DISTINCT(order_items.product_id, 0, 14, days)
     RANK TOP 10
     FOR EACH users.id
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionRun
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "6"
+  name: personal-recommendations-90d-batch-20261101
+  namespace: thelook-ecommerce
+spec:
+  anchorTime: "2026-11-01T00:00:00Z"
+  graphSnapshotSource:
+    kind: SnapshotPreparation
+    name: thelook-20201101-20261101
+  modelSource:
+    kind: TrainingStudy
+    name: personal-recommendations-90d-study-20261101
+  output:
+    format: Parquet
+    partitionCount: 1
+  resources:
+    limits:
+      cpu: "4"
+      memory: 8Gi
+    requests:
+      cpu: "2"
+      memory: 4Gi
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+  name: personal-recommendations-90d-study-20261101
+  namespace: thelook-ecommerce
+spec:
+  grid:
+    learningRates:
+    - 0.001
+    - 0.0003
+  maxConcurrentTrials: 1
+  maxTrials: 2
+  objective: ValidationNdcgAtK
+  seeds:
+  - "44"
+  template:
+    anchors:
+      end: "2026-08-01T00:00:00.000Z"
+      start: "2020-11-01T00:00:00.000Z"
+      step: 30d
+    cpuWorkers: 1
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: thelook-20201101-20261101
+    model:
+      batchSize: 512
+      dropout: 0
+      earlyStoppingMinDelta: 0
+      earlyStoppingPatience: 24
+      family: HeteroCountTimeV2
+      fanout:
+      - 16
+      - 4
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      maxEpochs: 50
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationIntervalSteps: 500
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: gpu-training
+    queryRef:
+      name: personal-recommendations-90d
+    resources:
+      limits:
+        cpu: "8"
+        memory: 15Gi
+        nvidia.com/gpu: "1"
+      requests:
+        cpu: "6"
+        memory: 8Gi
+        nvidia.com/gpu: "1"
+    split:
+      test: 0.15
+      train: 0.7
+      type: TemporalRatio
+      validation: 0.15
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

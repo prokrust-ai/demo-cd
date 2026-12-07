@@ -1,0 +1,25 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionRun
+metadata:
+  name: personal-recommendations-90d-batch-20261101
+  namespace: thelook-ecommerce
+  annotations:
+    argocd.argoproj.io/sync-wave: '6'
+spec:
+  modelSource:
+    kind: TrainingStudy
+    name: personal-recommendations-90d-study-20261101
+  graphSnapshotSource:
+    kind: SnapshotPreparation
+    name: thelook-20201101-20261101
+  anchorTime: '2026-11-01T00:00:00Z'
+  output:
+    format: Parquet
+    partitionCount: 1
+  resources:
+    limits:
+      cpu: '4'
+      memory: 8Gi
+    requests:
+      cpu: '2'
+      memory: 4Gi
