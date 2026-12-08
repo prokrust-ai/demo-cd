@@ -24,3 +24,5 @@ kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
 ```
 
 Start chart sync only after the check passes.
+
+[UCI Online Retail II](apps/uci-retail/) shows how to use versioned Parquet objects through an S3Connection.

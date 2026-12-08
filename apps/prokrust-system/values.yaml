@@ -51,7 +51,7 @@ global:
       podIdentityAgentEnabled: false
   oidc:
     enabled: true
-    revision: 6
+    revision: 7
     sessionSecret: prokrust-browser-sessions
     providerEgressCIDRs:
     - 35.254.118.132/32
@@ -82,6 +82,12 @@ global:
       serviceAccount: prokrust-ui-admin
       installationReports: false
       installationActivation: true
+    - namespace: uci-retail
+      serviceAccount: prokrust-demo-reviewer
+      installationReports: false
+    - namespace: uci-retail
+      serviceAccount: prokrust-ui-admin
+      installationReports: false
     redis:
       image: docker.io/library/redis:8.8-alpine@sha256:ab669f1420eaa05360a417b24f3bd210c9272e2c79a4bb35d3e50b4bfd50dbee
       storage: 2Gi

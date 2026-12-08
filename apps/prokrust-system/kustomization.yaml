@@ -53,8 +53,7 @@ helmCharts:
     namespace: prokrust-system
     additionalValuesFiles:
       - connectors/common.yaml
-    valuesInline:
-      runtimeServiceAccountName: prokrust-connector-runtime-s3
+      - connectors/s3.yaml
   - name: connector-synthetic
     repo: oci://ar.prokrust.io/charts
     version: 1.5.0-rc.2

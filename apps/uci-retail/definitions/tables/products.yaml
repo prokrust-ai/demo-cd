@@ -1,0 +1,42 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  name: products
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  source:
+    connectionRef:
+      apiVersion: aws.sources.prokrust.ai/v1beta1
+      kind: S3Connection
+      name: uci-retail-s3
+    selector:
+      schemaVersion: v1
+      config:
+        kind: object
+        path: datasets/uci-retail/v1/products.parquet
+  primaryKey: id
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  columns:
+  - name: id
+    feature: false
+    physicalType: Int64
+    semanticType: Id
+  - name: created_at
+    feature: false
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - name: stock_code
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: stock_family
+    feature: true
+    physicalType: Utf8
+    semanticType: Categorical
+  - name: first_price
+    feature: true
+    physicalType: Float64
+    semanticType: Numerical

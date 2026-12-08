@@ -1,0 +1,54 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: Graph
+metadata:
+  name: uci-retail
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  tables:
+    customers:
+      tableRef:
+        name: customers
+    products:
+      tableRef:
+        name: products
+    invoices:
+      tableRef:
+        name: invoices
+    invoice_lines:
+      tableRef:
+        name: invoice-lines
+  relations:
+  - name: line-customer
+    source:
+      table: invoice_lines
+      column: customer_id
+    destination:
+      table: customers
+      column: id
+    missingDestination: Error
+  - name: line-product
+    source:
+      table: invoice_lines
+      column: product_id
+    destination:
+      table: products
+      column: id
+    missingDestination: Error
+  - name: line-invoice
+    source:
+      table: invoice_lines
+      column: invoice_id
+    destination:
+      table: invoices
+      column: id
+    missingDestination: Error
+  - name: invoice-customer
+    source:
+      table: invoices
+      column: customer_id
+    destination:
+      table: customers
+      column: id
+    missingDestination: Error

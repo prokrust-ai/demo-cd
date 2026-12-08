@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prokrust-connector-runtime-s3
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-s3-staging
+    eks.amazonaws.com/sts-regional-endpoints: "true"
+  namespace: uci-retail
+automountServiceAccountToken: false
+imagePullSecrets:
+  - name: harbor-reader
