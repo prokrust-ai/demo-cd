@@ -540,6 +540,37 @@ rules:
   verbs:
   - create
   - patch
+- apiGroups:
+  - serving.kserve.io
+  resources:
+  - inferenceservices
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - google.sources.prokrust.ai
+  resources:
+  - bigqueryconnections
+  - gcsconnections
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - apache.sources.prokrust.ai
+  resources:
+  - icebergconnections
+  - paimonconnections
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - syntheticconnections
+  verbs:
+  - get
+  - list
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role

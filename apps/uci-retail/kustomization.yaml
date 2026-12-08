@@ -12,3 +12,35 @@ helmCharts:
   releaseName: uci-retail
   namespace: uci-retail
   valuesFile: values.yaml
+patches:
+# The installation watches KServe and discovers all installed connector kinds
+# before the namespace becomes Ready, including workspaces with serving off.
+- target:
+    group: rbac.authorization.k8s.io
+    kind: Role
+    name: prokrust-application-controller
+  patch: |-
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [serving.kserve.io]
+        resources: [inferenceservices]
+        verbs: [get, list, watch]
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [google.sources.prokrust.ai]
+        resources: [bigqueryconnections, gcsconnections]
+        verbs: [get, list]
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [apache.sources.prokrust.ai]
+        resources: [icebergconnections, paimonconnections]
+        verbs: [get, list]
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [sources.prokrust.ai]
+        resources: [syntheticconnections]
+        verbs: [get, list]
