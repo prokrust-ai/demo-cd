@@ -11,6 +11,25 @@ DEFINITIONS = ROOT / "definitions"
 
 
 class UciWorkspaceTest(unittest.TestCase):
+    def test_controller_can_discover_installed_resources_without_serving_writes(self):
+        manifests = Path("generated/uci-retail/manifests.yaml")
+        role = next(o for o in yaml.safe_load_all(manifests.read_text())
+                    if o and o["kind"] == "Role" and
+                    o["metadata"]["name"] == "prokrust-application-controller")
+        self.assertEqual(role["metadata"]["namespace"], "uci-retail")
+        expected = {
+            ("serving.kserve.io", "inferenceservices"): {"get", "list", "watch"},
+            ("google.sources.prokrust.ai", "bigqueryconnections"): {"get", "list"},
+            ("google.sources.prokrust.ai", "gcsconnections"): {"get", "list"},
+            ("apache.sources.prokrust.ai", "icebergconnections"): {"get", "list"},
+            ("apache.sources.prokrust.ai", "paimonconnections"): {"get", "list"},
+            ("sources.prokrust.ai", "syntheticconnections"): {"get", "list"},
+        }
+        for (group, resource), verbs in expected.items():
+            actual = {verb for r in role["rules"] if group in r["apiGroups"]
+                      and resource in r["resources"] for verb in r["verbs"]}
+            self.assertEqual(actual, verbs, resource)
+
     def test_temporal_graph_and_sources(self):
         paths = yaml.safe_load((DEFINITIONS / "kustomization.yaml").read_text())["resources"]
         objects = [yaml.safe_load((DEFINITIONS / path).read_text()) for path in paths]

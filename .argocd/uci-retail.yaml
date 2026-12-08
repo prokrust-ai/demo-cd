@@ -17,6 +17,14 @@ spec:
     server: https://kubernetes.default.svc
     namespace: uci-retail
   syncPolicy:
+    # The enrollment hook assigns the namespace. Admission waits for the
+    # controller to finish starting its watches and checking permissions.
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
     syncOptions:
     - ServerSideApply=true
     - FailOnSharedResource=true
