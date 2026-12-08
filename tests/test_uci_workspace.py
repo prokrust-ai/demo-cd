@@ -18,6 +18,7 @@ class UciWorkspaceTest(unittest.TestCase):
                     o["metadata"]["name"] == "prokrust-application-controller")
         self.assertEqual(role["metadata"]["namespace"], "uci-retail")
         expected = {
+            ("serving.kserve.io", "servingruntimes"): {"get"},
             ("serving.kserve.io", "inferenceservices"): {"get", "list", "watch"},
             ("google.sources.prokrust.ai", "bigqueryconnections"): {"get", "list"},
             ("google.sources.prokrust.ai", "gcsconnections"): {"get", "list"},
@@ -29,6 +30,12 @@ class UciWorkspaceTest(unittest.TestCase):
             actual = {verb for r in role["rules"] if group in r["apiGroups"]
                       and resource in r["resources"] for verb in r["verbs"]}
             self.assertEqual(actual, verbs, resource)
+        rendered = [o for o in yaml.safe_load_all(manifests.read_text()) if o]
+        policy = next(o for o in rendered if o["kind"] == "ProkrustPolicy")
+        runtime = next(o for o in rendered if o["kind"] == "ServingRuntime")
+        self.assertEqual(policy["spec"]["execution"]["serving"]["runtime"]["name"],
+                         runtime["metadata"]["name"])
+        self.assertFalse(any(o["kind"] == "InferenceService" for o in rendered))
 
     def test_temporal_graph_and_sources(self):
         paths = yaml.safe_load((DEFINITIONS / "kustomization.yaml").read_text())["resources"]
