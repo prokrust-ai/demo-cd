@@ -20,6 +20,9 @@ egress:
       - {protocol: UDP, port: 53}
       - {protocol: TCP, port: 53}
   - to:
+      # GetCallerIdentity uses the IPv4-only regional STS hostname.
+      # This AWS regional block also contains other endpoints.
+      - ipBlock: {cidr: '44.248.100.0/23'}
       - ipBlock: {cidr: '2600:1f70:4000::/56'}
       - ipBlock: {cidr: '2600:1f13:db0:ae10::41fe/128'}
       - ipBlock: {cidr: '2600:1f13:db0:ae20::beb5/128'}
