@@ -1,0 +1,2516 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: namespace-bounds
+  namespace: uci-retail
+spec:
+  hard:
+    limits.cpu: "32"
+    limits.ephemeral-storage: 256Gi
+    limits.memory: 64Gi
+    pods: "50"
+    requests.cpu: "16"
+    requests.ephemeral-storage: 128Gi
+    requests.memory: 32Gi
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-artifact-store-probe
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-artifact-writer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+  name: prokrust-ballista-executor
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+  name: prokrust-ballista-scheduler
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-batch-predictor
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-connection-probe
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-s3-staging
+    eks.amazonaws.com/sts-regional-endpoints: "true"
+  name: prokrust-connector-runtime-s3
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: prokrust-demo-reviewer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-graph-materializer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-prediction-materializer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-table-materializer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-table-staging
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-trainer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-training-materializer
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: prokrust-ui-admin
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-workflow-executor
+  namespace: uci-retail
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49-composition
+  namespace: prokrust-system
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-component-versions
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-application-controller
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - prokrustpolicies
+  - artifactstores
+  - ballistaclusters
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tables
+  - graphs
+  - tablesnapshots
+  - snapshotbuilds
+  - snapshotpreparations
+  - graphsnapshots
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - predictionqueries
+  - trainingruns
+  - trainingstudies
+  - predictionruns
+  - inferenceendpoints
+  - models
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tableprofiles
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+  - delete
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - performancecaptures
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+  - delete
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tableprofiles/status
+  - snapshotbuilds/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - performancecaptures/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - limitranges
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - rolebindings
+  verbs:
+  - create
+  - get
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resourceNames:
+  - prokrust-workflow-executor
+  resources:
+  - roles
+  verbs:
+  - bind
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tablesnapshots
+  - snapshotbuilds
+  - snapshotpreparations
+  - graphsnapshots
+  verbs:
+  - patch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - trainingruns
+  - trainingstudies
+  - predictionruns
+  - inferenceendpoints
+  verbs:
+  - patch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - inferenceendpoints
+  - predictionruns
+  verbs:
+  - delete
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - prokrustpolicies/status
+  - artifactstores/status
+  verbs:
+  - patch
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tables/status
+  - graphs/status
+  - tablesnapshots/status
+  - snapshotbuilds/status
+  - snapshotpreparations/status
+  - graphsnapshots/status
+  verbs:
+  - patch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - predictionqueries/status
+  - trainingruns/status
+  - trainingstudies/status
+  - predictionruns/status
+  - inferenceendpoints/status
+  - models/status
+  verbs:
+  - patch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - trainingruns
+  verbs:
+  - create
+  - delete
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - models
+  verbs:
+  - create
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tablesnapshots
+  - graphsnapshots
+  - snapshotbuilds
+  verbs:
+  - create
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflows
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+  - delete
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-producer-semaphore
+  - prokrust-conversion-semaphore
+  resources:
+  - configmaps
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - patch
+  - delete
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - create
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-ballista-capacity
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - update
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-runtime-startup-ca
+  - prokrust-license-usage
+  resources:
+  - configmaps
+  verbs:
+  - update
+  - delete
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-conversion-semaphore
+  resources:
+  - configmaps
+  verbs:
+  - update
+- apiGroups:
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-ballista-cluster-controller
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - create
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-ballista-capacity
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - update
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - prokrustpolicies
+  - artifactstores
+  - ballistaclusters
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - snapshotbuilds
+  - tableprofiles
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - trainingruns
+  - predictionruns
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - ballistaclusters/status
+  verbs:
+  - patch
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflows
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - apps
+  resourceNames:
+  - ballista-scheduler
+  - ballista-executor
+  resources:
+  - deployments
+  verbs:
+  - get
+  - patch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - create
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resourceNames:
+  - ballista-scheduler
+  resources:
+  - services
+  verbs:
+  - get
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - services
+  verbs:
+  - create
+  - list
+  - watch
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-producer-semaphore
+  resources:
+  - configmaps
+  verbs:
+  - get
+- apiGroups:
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-connector-provisioning
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - aws.sources.prokrust.ai
+  resources:
+  - s3connections
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - create
+  - update
+  - delete
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - services
+  verbs:
+  - get
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - networkpolicies
+  verbs:
+  - get
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-connector-web-runtime
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-connector-planner-tls
+  resources:
+  - secrets
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - services
+  - pods
+  verbs:
+  - get
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-demo-reviewer
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - artifactstores
+  - ballistaclusters
+  - prokrustpolicies
+  - performancecaptures
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - graphs
+  - graphsnapshots
+  - snapshotbuilds
+  - snapshotpreparations
+  - tables
+  - tablesnapshots
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - inferenceendpoints
+  - models
+  - predictionqueries
+  - predictionruns
+  - trainingruns
+  - trainingstudies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - aws.sources.prokrust.ai
+  resources:
+  - s3connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflows
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods/log
+  verbs:
+  - get
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - platform.prokrust.ai
+  resourceNames:
+  - default
+  resources:
+  - prokrustpolicies
+  - artifactstores
+  - ballistaclusters
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-profile-broker
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tableprofiles
+  verbs:
+  - get
+  - list
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-ui-admin
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - artifactstores
+  - performancecaptures
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - tables
+  - tablesnapshots
+  - graphs
+  - graphsnapshots
+  - snapshotbuilds
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ml.prokrust.ai
+  resources:
+  - predictionqueries
+  - trainingruns
+  - trainingstudies
+  - models
+  - predictionruns
+  - inferenceendpoints
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - data.prokrust.ai
+  resources:
+  - snapshotpreparations
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - aws.sources.prokrust.ai
+  resources:
+  - s3connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - platform.prokrust.ai
+  resourceNames:
+  - default
+  resources:
+  - ballistaclusters
+  verbs:
+  - get
+- apiGroups:
+  - platform.prokrust.ai
+  resourceNames:
+  - default
+  resources:
+  - prokrustpolicies
+  verbs:
+  - get
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflows
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods/log
+  verbs:
+  - get
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-web-api-broker
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - platform.prokrust.ai
+  resources:
+  - prokrustaccessbindings
+  verbs:
+  - list
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-demo-reviewer
+  - prokrust-ui-admin
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+  - impersonate
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-workflow-executor
+  namespace: uci-retail
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflowtaskresults
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - uci-retail
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prokrust-system-prokrust-web-ns-b88158a926dd0b49
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-system
+  - uci-retail
+  resources:
+  - namespaces
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49-composition
+  namespace: prokrust-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-enroll-b88158a926dd0b49-composition
+subjects:
+- kind: ServiceAccount
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-application-controller
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-application-controller
+subjects:
+- kind: ServiceAccount
+  name: prokrust-application-controller
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-ballista-cluster-controller
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-ballista-cluster-controller
+subjects:
+- kind: ServiceAccount
+  name: prokrust-ballista-cluster-controller
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-connector-provisioning
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-connector-provisioning
+subjects:
+- kind: ServiceAccount
+  name: prokrust-application-controller
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-connector-web-runtime
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-connector-web-runtime
+subjects:
+- kind: ServiceAccount
+  name: prokrust-web-api
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-demo-reviewer
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-demo-reviewer
+subjects:
+- kind: ServiceAccount
+  name: prokrust-demo-reviewer
+  namespace: uci-retail
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-enroll-b88158a926dd0b49
+subjects:
+- kind: ServiceAccount
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-profile-broker
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-profile-broker
+subjects:
+- kind: ServiceAccount
+  name: prokrust-web-api
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-ui-admin
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-ui-admin
+subjects:
+- kind: ServiceAccount
+  name: prokrust-ui-admin
+  namespace: uci-retail
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-web-api-broker
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-web-api-broker
+subjects:
+- kind: ServiceAccount
+  name: prokrust-web-api
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-workflow-executor
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-workflow-executor
+subjects:
+- kind: ServiceAccount
+  name: prokrust-workflow-executor
+- kind: ServiceAccount
+  name: prokrust-table-staging
+- kind: ServiceAccount
+  name: prokrust-table-materializer
+- kind: ServiceAccount
+  name: prokrust-graph-materializer
+- kind: ServiceAccount
+  name: prokrust-training-materializer
+- kind: ServiceAccount
+  name: prokrust-prediction-materializer
+- kind: ServiceAccount
+  name: prokrust-artifact-writer
+- kind: ServiceAccount
+  name: prokrust-trainer
+- kind: ServiceAccount
+  name: prokrust-batch-predictor
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prokrust-enroll-b88158a926dd0b49
+subjects:
+- kind: ServiceAccount
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: prokrust-system-prokrust-web-ns-b88158a926dd0b49
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prokrust-system-prokrust-web-ns-b88158a926dd0b49
+subjects:
+- kind: ServiceAccount
+  name: prokrust-web-api
+  namespace: prokrust-system
+---
+apiVersion: v1
+data:
+  ballistaExecutor: ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099
+  ballistaScheduler: ar.prokrust.io/prokrust/ballista-scheduler@sha256:f73d01638bd64e12af75f1ab904b3c26f2f5a8223885472d0056c3bde33e0ca8
+  componentVersion: 0.4.1-rc.2
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-ballista-images
+  namespace: uci-retail
+---
+apiVersion: v1
+data:
+  batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:39ea5dfdc4b1fdc15a7c3e87be6df10c4c349b9cb8e4d60aef1055eb83092ba0
+  batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:7cb8b8527bffc066b651e402e437ab697ec5533ef96620d7aa69275178aadc9f
+  componentVersion: 0.13.0-rc.2
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-batch-predictor-images
+  namespace: uci-retail
+---
+apiVersion: v1
+data:
+  limit: "16"
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-conversion-semaphore
+  namespace: uci-retail
+---
+apiVersion: v1
+data:
+  componentVersion: 0.14.0-rc.6
+  dataJob: ar.prokrust.io/prokrust/data-job@sha256:ab0ec909af01fbafa7e6c3a21de00c9cef1240b1ccbbaaefdbb6b58fcd1fa4d5
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-data-job-images
+  namespace: uci-retail
+---
+apiVersion: v1
+data:
+  limit: "1"
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: prokrust-producer-semaphore
+  namespace: uci-retail
+---
+apiVersion: v1
+data:
+  componentVersion: 0.17.0-rc.2
+  trainer: ar.prokrust.io/prokrust/trainer@sha256:a9f0452dde8779ff181c8335ed56cf996aa639aef8eedca595f0167dbc7ccd6d
+  trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:1f53169e0492e32bde8562b1b937205ce5b9d90e45925096f8f64f499e149b65
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-trainer-images
+  namespace: uci-retail
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: container-defaults
+  namespace: uci-retail
+spec:
+  limits:
+  - default:
+      cpu: "2"
+      ephemeral-storage: 8Gi
+      memory: 2Gi
+    defaultRequest:
+      cpu: 100m
+      ephemeral-storage: 1Gi
+      memory: 128Mi
+    type: Container
+---
+apiVersion: aws.sources.prokrust.ai/v1beta1
+kind: S3Connection
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  name: uci-retail-s3
+  namespace: uci-retail
+spec:
+  bucket: prokrust-demo-working-390992144652-us-west-2-an
+  bucketOwner: "390992144652"
+  credentialsSecretRef:
+    name: uci-retail-source
+  expectedPrincipalArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-source-reader
+  prefix: datasets/uci-retail/v1/
+  region: us-west-2
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/sync-wave: "-1"
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+spec:
+  activeDeadlineSeconds: 150
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: prokrust-enroll-b88158a926dd0b49
+    spec:
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - |
+          set -eu
+
+          # kubectl with a request timeout can skip in-cluster discovery.
+          api_host="${KUBERNETES_SERVICE_HOST:?Kubernetes Service host is required}"
+          api_port="${KUBERNETES_SERVICE_PORT:?Kubernetes Service port is required}"
+          case "$api_host" in *:*) api_host="[$api_host]";; esac
+          umask 077
+          export KUBECONFIG="$HOME/prokrust-hook-kubeconfig"
+          cat > "$KUBECONFIG" <<EOF
+          apiVersion: v1
+          kind: Config
+          current-context: incluster
+          clusters:
+          - name: local
+            cluster:
+              server: "https://$api_host:$api_port"
+              certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          contexts:
+          - name: incluster
+            context:
+              cluster: local
+              user: hook
+          users:
+          - name: hook
+            user:
+              tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+          EOF
+
+          read_namespace() {
+            kubectl --request-timeout=10s get namespace "$WORKSPACE" -o "$1"
+          }
+
+          installed="$(kubectl --request-timeout=10s -n "$INSTALLATION" get configmap prokrust-component-versions \
+            -o 'jsonpath={.data.compositionVersion}')" || {
+            echo "Cannot read the product release from installation $INSTALLATION. Install the system chart first and check enrollment API access." >&2
+            exit 1
+          }
+          if [ -z "$installed" ]; then
+            echo "Installation $INSTALLATION has no recorded system release." >&2
+            exit 1
+          fi
+
+          # Argo applies opt-in default resources after this Sync hook. Helm also checks
+          # existing ownership during server-side rendering and its own install checks.
+          if [ "$CHECK_DEFAULTS" = true ]; then
+            for kind in prokrustpolicy artifactstore ballistacluster; do
+              found="$(kubectl --request-timeout=10s -n "$WORKSPACE" get "$kind" default --ignore-not-found \
+                -o 'jsonpath={.metadata.name}{"|"}{.metadata.annotations.prokrust\.ai/workspace-chart}')"
+              if [ -n "$found" ] && [ "$found" != "default|$WORKSPACE_RELEASE" ]; then
+                echo "Refusing to adopt existing $kind/default in $WORKSPACE. Disable tenantDefaults or use the existing resource owner." >&2
+                exit 1
+              fi
+            done
+          fi
+
+          if [ "${CHECK_BALLISTA_ACCOUNTS:-false}" = true ]; then
+            for name in prokrust-ballista-scheduler prokrust-ballista-executor; do
+              found="$(kubectl --request-timeout=10s -n "$WORKSPACE" get serviceaccount "$name" --ignore-not-found \
+                -o 'jsonpath={.metadata.name}{"|"}{.metadata.annotations.prokrust\.ai/workspace-chart}')"
+              if [ -n "$found" ] && [ "$found" != "$name|$WORKSPACE_RELEASE" ]; then
+                echo "External ServiceAccount/$name exists. Select workspace.ballistaAccounts=external to preserve its ownership." >&2
+                exit 1
+              fi
+            done
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            state="$(read_namespace 'jsonpath={.metadata.resourceVersion}{"|"}{.metadata.labels.prokrust\.ai/installation}{"|"}{.metadata.deletionTimestamp}')" || {
+              echo "Cannot read workspace Namespace $WORKSPACE. Provision the namespace and check enrollment RBAC and API egress." >&2
+              exit 1
+            }
+            version="${state%%|*}"
+            assignment="${state#*|}"
+            if [ -z "$version" ] || [ -n "${assignment#*|}" ]; then
+              echo "Workspace Namespace $WORKSPACE is terminating or has no resourceVersion." >&2
+              exit 1
+            fi
+            assignment="${assignment%%|*}"
+            if [ "$assignment" = "$INSTALLATION" ]; then
+              exit 0
+            fi
+            if [ -n "$assignment" ]; then
+              echo "Workspace $WORKSPACE is assigned to $assignment. Drain and release it before installing for $INSTALLATION." >&2
+              exit 1
+            fi
+            if kubectl --request-timeout=10s label namespace "$WORKSPACE" \
+              "prokrust.ai/installation=$INSTALLATION" --resource-version="$version"; then
+              exit 0
+            fi
+            sleep "$attempt"
+          done
+          echo "Cannot assign $WORKSPACE to $INSTALLATION. Check the Namespace label, enrollment admission, RBAC, and API connectivity." >&2
+          exit 1
+        command:
+        - /bin/sh
+        - -c
+        env:
+        - name: WORKSPACE
+          value: uci-retail
+        - name: INSTALLATION
+          value: prokrust-system
+        - name: WORKSPACE_RELEASE
+          value: uci-retail
+        - name: SUPPORTED_SYSTEM_VERSION
+          value: 0.37.0-rc.1
+        - name: CHECK_DEFAULTS
+          value: "true"
+        - name: CHECK_BALLISTA_ACCOUNTS
+          value: "false"
+        - name: HOME
+          value: /tmp
+        image: docker.io/alpine/kubectl:1.36.4@sha256:a2cd8ee034cbe04d651e565b3373299b31921de5c2af86490559e21b3e197808
+        name: enroll
+        resources:
+          limits:
+            cpu: 250m
+            memory: 64Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      restartPolicy: Never
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: prokrust-enroll-b88158a926dd0b49
+      tolerations:
+      - effect: NoSchedule
+        key: kubernetes.io/arch
+        operator: Equal
+        value: arm64
+      volumes:
+      - emptyDir:
+          sizeLimit: 16Mi
+        name: tmp
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Graph
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  name: uci-retail
+  namespace: uci-retail
+spec:
+  relations:
+  - destination:
+      column: id
+      table: customers
+    missingDestination: Error
+    name: line-customer
+    source:
+      column: customer_id
+      table: invoice_lines
+  - destination:
+      column: id
+      table: products
+    missingDestination: Error
+    name: line-product
+    source:
+      column: product_id
+      table: invoice_lines
+  - destination:
+      column: id
+      table: invoices
+    missingDestination: Error
+    name: line-invoice
+    source:
+      column: invoice_id
+      table: invoice_lines
+  - destination:
+      column: id
+      table: customers
+    missingDestination: Error
+    name: invoice-customer
+    source:
+      column: customer_id
+      table: invoices
+  tables:
+    customers:
+      tableRef:
+        name: customers
+    invoice_lines:
+      tableRef:
+        name: invoice-lines
+    invoices:
+      tableRef:
+        name: invoices
+    products:
+      tableRef:
+        name: products
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: SnapshotPreparation
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+  name: uci-retail-v1
+  namespace: uci-retail
+spec:
+  coverage:
+    completeFrom: "2009-12-01T07:45:00Z"
+    completeThrough: "2011-12-09T12:50:00Z"
+  execution:
+    maxConcurrentTableBuilds: 2
+    retryPolicy:
+      maxAttempts: 3
+  graphRef:
+    name: uci-retail
+  tables:
+    customers:
+      snapshotTemplate: {}
+    invoice_lines:
+      snapshotTemplate: {}
+    invoices:
+      snapshotTemplate: {}
+    products:
+      snapshotTemplate: {}
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: customers
+  namespace: uci-retail
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: country
+    physicalType: Utf8
+    semanticType: Categorical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: aws.sources.prokrust.ai/v1beta1
+      kind: S3Connection
+      name: uci-retail-s3
+    selector:
+      config:
+        kind: object
+        path: datasets/uci-retail/v1/customers.parquet
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: invoice-lines
+  namespace: uci-retail
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: invoice_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: customer_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: product_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: quantity
+    physicalType: Int64
+    semanticType: Numerical
+  - feature: true
+    name: unit_price
+    physicalType: Float64
+    semanticType: Numerical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: aws.sources.prokrust.ai/v1beta1
+      kind: S3Connection
+      name: uci-retail-s3
+    selector:
+      config:
+        kind: object
+        path: datasets/uci-retail/v1/invoice_lines.parquet
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: invoices
+  namespace: uci-retail
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: customer_id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: line_count
+    physicalType: Int64
+    semanticType: Numerical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: aws.sources.prokrust.ai/v1beta1
+      kind: S3Connection
+      name: uci-retail-s3
+    selector:
+      config:
+        kind: object
+        path: datasets/uci-retail/v1/invoices.parquet
+      schemaVersion: v1
+---
+apiVersion: data.prokrust.ai/v1beta1
+kind: Table
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  name: products
+  namespace: uci-retail
+spec:
+  columns:
+  - feature: false
+    name: id
+    physicalType: Int64
+    semanticType: Id
+  - feature: false
+    name: created_at
+    physicalType: TimestampNanosecondUtc
+    semanticType: Timestamp
+  - feature: true
+    name: stock_code
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: stock_family
+    physicalType: Utf8
+    semanticType: Categorical
+  - feature: true
+    name: first_price
+    physicalType: Float64
+    semanticType: Numerical
+  eventTime: created_at
+  featureTimePolicy: RowEventTime
+  primaryKey: id
+  source:
+    connectionRef:
+      apiVersion: aws.sources.prokrust.ai/v1beta1
+      kind: S3Connection
+      name: uci-retail-s3
+    selector:
+      config:
+        kind: object
+        path: datasets/uci-retail/v1/products.parquet
+      schemaVersion: v1
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  name: next-products-90d
+  namespace: uci-retail
+spec:
+  graphRef:
+    name: uci-retail
+  pql: PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 90, days) RANK TOP 10 FOR
+    EACH customers.id
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  name: prokrust-enroll-b88158a926dd0b49
+  namespace: prokrust-system
+spec:
+  egress:
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: fd8e:1cf8:6673::1/128
+  ingress: []
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prokrust-enroll-b88158a926dd0b49
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+  name: default-deny
+  namespace: uci-retail
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-aws-auth
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 2600:1f70:4000::/56
+  podSelector:
+    matchLabels:
+      prokrust.ai/aws-auth: "true"
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-ballista-capacity-inventory
+  namespace: uci-retail
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prokrust-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-ballista-cluster-controller
+    ports:
+    - port: 50050
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: scheduler
+      app.kubernetes.io/name: ballista-gate
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-ballista-peers
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 50050
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 50052
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: ballista-gate
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae10::41fe/128
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae20::beb5/128
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: ballista-gate
+    ports:
+    - port: 50050
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 50052
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ballista-gate
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-connector-executor-egress
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 8443
+      protocol: TCP
+    to:
+    - podSelector:
+        matchExpressions:
+        - key: prokrust.ai/connector-uid
+          operator: Exists
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: executor
+      app.kubernetes.io/name: ballista-gate
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-runtime-startup-egress
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 8444
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prokrust-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-application-controller
+  podSelector:
+    matchLabels:
+      prokrust.ai/workload: product
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-serving-startup-egress
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 8444
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prokrust-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prokrust-application-controller
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: model-serving
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-workflow-egress
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: fd8e:1cf8:6673::1/128
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae10::41fe/128
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae20::beb5/128
+  - ports:
+    - port: 50050
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 50052
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: ballista-gate
+  podSelector:
+    matchLabels:
+      prokrust.ai/workload: product
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-workflow-to-ballista
+  namespace: uci-retail
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          prokrust.ai/workload: product
+    ports:
+    - port: 50050
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 50052
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ballista-gate
+  policyTypes:
+  - Ingress
+---
+apiVersion: platform.prokrust.ai/v1beta1
+kind: ArtifactStore
+metadata:
+  annotations:
+    prokrust.ai/configuration-owner: chart
+    prokrust.ai/workspace-chart: uci-retail
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: default
+  namespace: uci-retail
+spec:
+  ballistaAuth:
+    backend: S3
+    s3:
+      type: WorkloadIdentity
+      workloadIdentity:
+        provider: IRSA
+        roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+  publication: ManifestLast
+  retentionPolicy: Retain
+  storage:
+    backend: S3
+    s3:
+      auth:
+        type: WorkloadIdentity
+        workloadIdentity:
+          provider: IRSA
+          roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+      bucket: prokrust-demo-working-390992144652-us-west-2-an
+      forcePathStyle: false
+      prefix: artifacts/uci-retail/
+      region: us-west-2
+      serviceAccountName: prokrust-artifact-store-probe
+      tls:
+        verify: true
+---
+apiVersion: platform.prokrust.ai/v1beta1
+kind: BallistaCluster
+metadata:
+  annotations:
+    prokrust.ai/configuration-owner: chart
+    prokrust.ai/workspace-chart: uci-retail
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: default
+  namespace: uci-retail
+spec:
+  artifactStoreRef:
+    name: default
+  capacity:
+    idleTimeoutSeconds: 180
+    mode: OnDemand
+  executor:
+    memoryPool: 4GiB
+    resources:
+      limits:
+        cpu: "3"
+        ephemeral-storage: 20Gi
+        memory: 8Gi
+      requests:
+        cpu: "2"
+        ephemeral-storage: 10Gi
+        memory: 6Gi
+    vcores: 2
+  executorImage: ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099
+  executorReplicas: 1
+  maxConcurrentProducers: 1
+  probeResources:
+    limits:
+      cpu: 250m
+      ephemeral-storage: 512Mi
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      ephemeral-storage: 128Mi
+      memory: 128Mi
+  release: 54.1.0
+  schedulerImage: ar.prokrust.io/prokrust/ballista-scheduler@sha256:f73d01638bd64e12af75f1ab904b3c26f2f5a8223885472d0056c3bde33e0ca8
+  schedulerResources:
+    limits:
+      cpu: "1"
+      ephemeral-storage: 4Gi
+      memory: 2Gi
+    requests:
+      cpu: 500m
+      ephemeral-storage: 1Gi
+      memory: 1Gi
+  targetPartitions: 16
+---
+apiVersion: platform.prokrust.ai/v1beta1
+kind: ProkrustAccessBinding
+metadata:
+  name: demo-admin
+  namespace: uci-retail
+spec:
+  displayName: Demo admin
+  providerRef: sso
+  rule: claims['prokrust.ai/role'] == 'admin'
+  serviceAccountRef:
+    name: prokrust-ui-admin
+---
+apiVersion: platform.prokrust.ai/v1beta1
+kind: ProkrustAccessBinding
+metadata:
+  name: demo-guest
+  namespace: uci-retail
+spec:
+  displayName: Demo guest
+  providerRef: sso
+  rule: claims['prokrust.ai/role'] == 'guest'
+  serviceAccountRef:
+    name: prokrust-demo-reviewer
+---
+apiVersion: platform.prokrust.ai/v1beta1
+kind: ProkrustPolicy
+metadata:
+  annotations:
+    prokrust.ai/configuration-owner: chart
+    prokrust.ai/max-prepared-examples: "4000000"
+    prokrust.ai/workspace-chart: uci-retail
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: default
+  namespace: uci-retail
+spec:
+  admission:
+    graph:
+      edgesMax: 10000000
+      nodesMax: 4000000
+      shards:
+        arrowBufferBytesMax: 536870912
+        destinationNodesMax: 1000000
+        edgesMax: 10000000
+        nodeRowsMax: 1000000
+        objectBytesMax: 1073741824
+    prediction:
+      outputPartitionsMax: 32
+      outputPartitionsMin: 1
+    serving:
+      maxBatchSize: 32
+      maxReplicas: 1
+      maxTimeoutSeconds: 30
+      minReplicas: 1
+    training:
+      maxNullLabelRatio: 0.05
+      model:
+        batchSizeMax: 65536
+        batchSizeMin: 1
+        dropoutMaxExclusive: 1
+        dropoutMin: 0
+        earlyStoppingPatienceMax: 100
+        earlyStoppingPatienceMin: 0
+        fanoutPerLayerMax: 1024
+        fanoutPerLayerMin: 0
+        hiddenDimensionMax: 1024
+        hiddenDimensionMin: 1
+        layersMax: 2
+        layersMin: 1
+        learningRateMax: 1
+        learningRateMinExclusive: 0
+        maxEpochsMax: 1000
+        maxEpochsMin: 1
+  authorization:
+    connectionProfile: aws
+    connections:
+      rules:
+      - allowedPrefixes:
+        - artifacts/uci-retail/
+        auth:
+          secretRefs: []
+          serviceAccounts:
+          - prokrust-connection-probe
+          - prokrust-artifact-store-probe
+          - prokrust-table-staging
+          - prokrust-table-materializer
+          - prokrust-graph-materializer
+          - prokrust-training-materializer
+          - prokrust-prediction-materializer
+          - prokrust-artifact-writer
+          - prokrust-trainer
+          - prokrust-batch-predictor
+          - prokrust-workflow-executor
+          - prokrust-ballista-scheduler
+          - prokrust-ballista-executor
+          workloadIdentityBindings:
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-connection-probe
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-artifact-store-probe
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-table-staging
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-table-materializer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-graph-materializer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-training-materializer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-prediction-materializer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-artifact-writer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-trainer
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-batch-predictor
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-workflow-executor
+          - namespace: prokrust-system
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-application-controller
+          - namespace: prokrust-system
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-web-api
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+            serviceAccount: prokrust-ballista-scheduler
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+            serviceAccount: prokrust-ballista-executor
+        bucket: prokrust-demo-working-390992144652-us-west-2-an
+        connectionName: default
+        endpoint:
+          allowRedirects: false
+          allowedResolvedCidrs:
+          - 2600:1f13:db0:ae10::41fe/128
+          - 2600:1f13:db0:ae20::beb5/128
+          denyCidrs:
+          - 0.0.0.0/8
+          - 127.0.0.0/8
+          - 169.254.0.0/16
+          - 224.0.0.0/4
+          - ::/128
+          - ::1/128
+          - fe80::/10
+          origin: https://s3.dualstack.us-west-2.amazonaws.com
+        forcePathStyle: false
+        purpose: Artifact
+  execution:
+    ballista:
+      clusterName: default
+      configurationDigest: sha256:2fcce44eb24b6180712dda506ff8c62522e7865a6d33792277eed5ee3fa1f5c2
+      crateVersions:
+        arrow: 58.3.0
+        ballista: 54.1.0
+        datafusion: 54.1.0
+        objectStore: 0.13.2
+        parquet: 58.3.0
+      maxConcurrentProducers: 1
+      ports:
+        executorFlight: 50051
+        executorShuffle: 50052
+        workflowGrpc: 50050
+        workflowRest: 50050
+      release: 54.1.0
+      serviceAccounts:
+        executor: prokrust-ballista-executor
+        scheduler: prokrust-ballista-scheduler
+      upstreamCommit: f4e66525b1c8329e497b1ff920031cefa997906a
+    contractVersion: prokrust.policy/v3
+    controller:
+      artifactStoreProbeTtlSeconds: 300
+      cancellationGraceSeconds: 30
+      connectionProbeTtlSeconds: 300
+      conversionParallelism: 16
+      workflowRecoveryLimit: 1
+      workflowTtlAfterTerminalSeconds: 86400
+    identities:
+      artifactStoreProbe: prokrust-artifact-store-probe
+      artifactWriter: prokrust-artifact-writer
+      ballistaClusterController: prokrust-ballista-cluster-controller
+      ballistaHealthProbe: prokrust-workflow-executor
+      batchPredictor: prokrust-batch-predictor
+      connectionProbe: prokrust-connection-probe
+      controllerManager: prokrust-application-controller
+      graphMaterializer: prokrust-graph-materializer
+      kserveRuntime: prokrust-kserve-runtime
+      predictionMaterializer: prokrust-prediction-materializer
+      tableMaterializer: prokrust-table-materializer
+      tableStaging: prokrust-table-staging
+      trainer: prokrust-trainer
+      trainingMaterializer: prokrust-training-materializer
+      workflowExecutor: prokrust-workflow-executor
+    images:
+      ballistaExecutor: ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099
+      ballistaScheduler: ar.prokrust.io/prokrust/ballista-scheduler@sha256:f73d01638bd64e12af75f1ab904b3c26f2f5a8223885472d0056c3bde33e0ca8
+      batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:39ea5dfdc4b1fdc15a7c3e87be6df10c4c349b9cb8e4d60aef1055eb83092ba0
+      batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:7cb8b8527bffc066b651e402e437ab697ec5533ef96620d7aa69275178aadc9f
+      dataJob: ar.prokrust.io/prokrust/data-job@sha256:ab0ec909af01fbafa7e6c3a21de00c9cef1240b1ccbbaaefdbb6b58fcd1fa4d5
+      modelServer: ar.prokrust.io/prokrust/model-server@sha256:f075507d416b4bcc660af9959645d9e2e1731d3522231aa53d1805623872988f
+      operator: ar.prokrust.io/prokrust/operator@sha256:6d2a488192542fda2c6689235a4a1c2f4bf20a79a8afd83d9704e44421cc48d5
+      trainer: ar.prokrust.io/prokrust/trainer@sha256:a9f0452dde8779ff181c8335ed56cf996aa639aef8eedca595f0167dbc7ccd6d
+      trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:1f53169e0492e32bde8562b1b937205ce5b9d90e45925096f8f64f499e149b65
+    placementDefaults:
+      trainer:
+        name: cpu-training
+    placementTemplates:
+      cpu-training:
+        allowedRoles:
+        - trainer
+        nodeSelector:
+          kubernetes.io/arch: arm64
+        tolerations:
+        - effect: NoSchedule
+          key: kubernetes.io/arch
+          operator: Equal
+          value: arm64
+      gpu-training:
+        allowedRoles:
+        - trainer
+        nodeSelector:
+          karpenter.sh/nodepool: performance-qualification-gpu
+          kubernetes.io/arch: amd64
+        tolerations:
+        - effect: NoSchedule
+          key: nvidia.com/gpu
+          operator: Exists
+    programs:
+      graphSnapshot:
+        programId: prokrust.graph-snapshot
+        version: "4"
+      predictionRun:
+        programId: prokrust.prediction-run
+        version: "4"
+      tableSnapshot:
+        programId: prokrust.table-snapshot
+        version: "5"
+      trainingRun:
+        programId: prokrust.training-run
+        version: "4"
+    release:
+      lock:
+        digest: sha256:a66c5a059d922791b7f1e166d7fdb70cf327f8e4ff4f9b6e0cc57f8ca787b5cf
+        uri: oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:60afd2645f645ef0e61eca311af9c798975d808ee188308de76c1ce8a4bb86b6
+      mode: Qualification
+    serving:
+      autoscalerClass: HPA
+      clusterLocal: true
+      deploymentMode: Standard
+      runtime:
+        name: prokrust-serving-v1-40ef4cc4291a
+        specDigest: sha256:40ef4cc4291af78dcd18c9546bab0fad855743c311c14846f2d2c6ce360dd3e0
+      storageHelperDisabled: true

@@ -11,6 +11,7 @@ spec:
   - {server: https://kubernetes.default.svc, namespace: argocd}
   - {server: https://kubernetes.default.svc, namespace: prokrust-system}
   - {server: https://kubernetes.default.svc, namespace: thelook-ecommerce}
+  - {server: https://kubernetes.default.svc, namespace: uci-retail}
   clusterResourceWhitelist:
   - {group: '', kind: Namespace}
   - {group: apiextensions.k8s.io, kind: CustomResourceDefinition}
@@ -38,6 +39,7 @@ spec:
   - {group: data.prokrust.ai, kind: Graph}
   - {group: data.prokrust.ai, kind: SnapshotPreparation}
   - {group: data.prokrust.ai, kind: Table}
+  - {group: aws.sources.prokrust.ai, kind: S3Connection}
   - {group: google.sources.prokrust.ai, kind: BigQueryConnection}
   - {group: ml.prokrust.ai, kind: PredictionQuery}
   - {group: ml.prokrust.ai, kind: PredictionRun}

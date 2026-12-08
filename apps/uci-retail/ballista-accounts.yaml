@@ -1,0 +1,21 @@
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+  name: prokrust-ballista-executor
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+  name: prokrust-ballista-scheduler
+  namespace: uci-retail

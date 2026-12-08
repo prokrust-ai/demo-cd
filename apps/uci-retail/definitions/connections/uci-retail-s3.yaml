@@ -1,0 +1,15 @@
+apiVersion: aws.sources.prokrust.ai/v1beta1
+kind: S3Connection
+metadata:
+  name: uci-retail-s3
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '0'
+spec:
+  bucket: prokrust-demo-working-390992144652-us-west-2-an
+  region: us-west-2
+  prefix: datasets/uci-retail/v1/
+  bucketOwner: '390992144652'
+  expectedPrincipalArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-source-reader
+  credentialsSecretRef:
+    name: uci-retail-source

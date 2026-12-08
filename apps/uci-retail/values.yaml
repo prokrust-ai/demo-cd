@@ -1,0 +1,104 @@
+installation:
+  namespace: prokrust-system
+connectors:
+  enabled: true
+  artifactAccess:
+    s3:
+      serviceAccount:
+        name: prokrust-connector-runtime-s3
+        create: false
+      auth:
+        provider: IRSA
+        roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-s3-staging
+  artifactNetworkPolicy:
+    enabled: false
+  connectionResources:
+  - {apiGroup: aws.sources.prokrust.ai, resource: s3connections}
+global:
+  awsRegion: us-west-2
+  networkFamily: IPv6
+  workloadPlacementProfile: arm64
+  imagePullSecrets:
+  - name: harbor-reader
+  networkPolicy:
+    apiServerEndpoints:
+    - cidr: fd8e:1cf8:6673::1/128
+      port: 443
+    artifactStore:
+      cidrs:
+      - 2600:1f13:db0:ae10::41fe/128
+      - 2600:1f13:db0:ae20::beb5/128
+      podSelector: {}
+      port: 443
+    awsAuth:
+      enabled: true
+      stsCIDRs: []
+      podIdentityAgentEnabled: false
+awsAuth:
+  stsNetworkCIDRs:
+  - 2600:1f70:4000::/56
+namespaceResources:
+  resourceQuota:
+    limits.ephemeral-storage: 256Gi
+    requests.ephemeral-storage: 128Gi
+access:
+  serviceAccounts:
+  - prokrust-demo-reviewer
+  - prokrust-ui-admin
+  bindings:
+    demo-guest:
+      providerRef: sso
+      serviceAccountRef:
+        name: prokrust-demo-reviewer
+      rule: claims['prokrust.ai/role'] == 'guest'
+      displayName: Demo guest
+    demo-admin:
+      providerRef: sso
+      serviceAccountRef:
+        name: prokrust-ui-admin
+      rule: claims['prokrust.ai/role'] == 'admin'
+      displayName: Demo admin
+
+workspace:
+  placementTemplates:
+    cpu-training:
+      allowedRoles: [trainer]
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+      - key: kubernetes.io/arch
+        operator: Equal
+        value: arm64
+        effect: NoSchedule
+    gpu-training:
+      allowedRoles: [trainer]
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        karpenter.sh/nodepool: performance-qualification-gpu
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+  placementDefaults:
+    trainer:
+      name: cpu-training
+  ballistaAccounts: external
+  storage:
+    backend: S3
+    bucket: prokrust-demo-working-390992144652-us-west-2-an
+    prefix: artifacts/uci-retail/
+    region: us-west-2
+    auth:
+      provider: IRSA
+      roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+    ballistaAuth:
+      provider: IRSA
+      roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
+
+policy:
+  execution:
+    controller:
+      maxPreparedExamples: 4000000
+
+serving:
+  enabled: false

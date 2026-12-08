@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- browser-access.yaml
+- ballista-accounts.yaml
+- s3-runtime.yaml
+- definitions
+helmCharts:
+- name: prokrust-workspace
+  repo: oci://ar.prokrust.io/charts
+  version: 0.30.0-rc.1
+  releaseName: uci-retail
+  namespace: uci-retail
+  valuesFile: values.yaml

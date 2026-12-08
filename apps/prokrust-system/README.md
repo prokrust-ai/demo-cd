@@ -26,3 +26,5 @@ Workflow links use the existing `/argo` endpoint.
 Register `https://demo.prokrust.ai/auth/callback/sso` as the OIDC client's redirect URI.
 
 See the [chart configuration](https://github.com/prokrust-ai/helm-charts/tree/main/charts/prokrust-system).
+
+The S3 connector grants the UCI workspace access through `connectors/s3.yaml`. Its runtime uses separate identities for source reads and artifact staging.

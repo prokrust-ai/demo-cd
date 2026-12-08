@@ -1,0 +1,11 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  name: next-products-90d
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '3'
+spec:
+  graphRef:
+    name: uci-retail
+  pql: PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 90, days) RANK TOP 10 FOR EACH customers.id

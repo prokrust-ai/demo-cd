@@ -390,6 +390,21 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
+  name: prokrust-oidc-reader-7c0d4086fdb5b58e
+  namespace: prokrust-system
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-web-api
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
   name: prokrust-oidc-reader-7dce348e5449e57d
   namespace: prokrust-system
 rules:
@@ -401,6 +416,21 @@ rules:
   - licenseactivations
   verbs:
   - get
+- apiGroups:
+  - ""
+  resourceNames:
+  - prokrust-web-api
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prokrust-oidc-reader-ba029e82252d839a
+  namespace: prokrust-system
+rules:
 - apiGroups:
   - ""
   resourceNames:
@@ -985,6 +1015,7 @@ rules:
   - ""
   resourceNames:
   - thelook-ecommerce
+  - uci-retail
   resources:
   - namespaces
   verbs:
@@ -1145,6 +1176,20 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
+  name: prokrust-oidc-reader-7c0d4086fdb5b58e
+  namespace: prokrust-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-oidc-reader-7c0d4086fdb5b58e
+subjects:
+- kind: ServiceAccount
+  name: prokrust-ui-admin
+  namespace: uci-retail
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
   name: prokrust-oidc-reader-7dce348e5449e57d
   namespace: prokrust-system
 roleRef:
@@ -1155,6 +1200,20 @@ subjects:
 - kind: ServiceAccount
   name: prokrust-ui-admin
   namespace: thelook-ecommerce
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-oidc-reader-ba029e82252d839a
+  namespace: prokrust-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prokrust-oidc-reader-ba029e82252d839a
+subjects:
+- kind: ServiceAccount
+  name: prokrust-demo-reviewer
+  namespace: uci-retail
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -1294,6 +1353,20 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: prokrust-system-connector-synthetic
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prokrust-system-connector-s3-workspace
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prokrust-system-connector-s3-workspace
+subjects:
+- kind: ServiceAccount
+  name: prokrust-system-connector-s3
   namespace: prokrust-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -2169,7 +2242,7 @@ metadata:
 apiVersion: v1
 data:
   auth.toml: |
-    revision = 6
+    revision = 7
     installationNamespace = "prokrust-system"
     redisUrlFile = "/var/run/prokrust/browser/redis-url"
     artifactHost = { namespace = "prokrust-system", serviceAccount = "prokrust-web-api" }
@@ -2182,6 +2255,14 @@ data:
     serviceAccount = "prokrust-ui-admin"
     installationReports = false
     installationActivation = true
+    [[targets]]
+    namespace = "uci-retail"
+    serviceAccount = "prokrust-demo-reviewer"
+    installationReports = false
+    [[targets]]
+    namespace = "uci-retail"
+    serviceAccount = "prokrust-ui-admin"
+    installationReports = false
     [[installationGrants]]
     providerRef = "sso"
     rule = "claims['prokrust.ai/role'] == 'admin'"
@@ -2196,7 +2277,7 @@ data:
 immutable: true
 kind: ConfigMap
 metadata:
-  name: prokrust-oidc-6
+  name: prokrust-oidc-7
   namespace: prokrust-system
 ---
 apiVersion: v1
@@ -2233,7 +2314,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:1b98bcdbca737b03737d1880320b8c3222fba887ad041c2d390c5fb680e315e1","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.5.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-s3@sha256:e7ebb93fe2cf91d4ea7e0eb9a04def04f5840315872ef640a36984154ba96a9e","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-s3","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:1b98bcdbca737b03737d1880320b8c3222fba887ad041c2d390c5fb680e315e1","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.5.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-s3@sha256:e7ebb93fe2cf91d4ea7e0eb9a04def04f5840315872ef640a36984154ba96a9e","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-s3","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-s3-settings
@@ -3138,7 +3219,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: e508664c1a2d558a79fa6e1b25d55ec1f67c2f0918ef1b42c9abcfd063cb7443
+        prokrust.ai/settings-digest: a46e4a0affa649a522518a54a33df75660c2910d9c523c1d4632ae6da0a2a7d7
       labels:
         app.kubernetes.io/name: prokrust-system-connector-s3
     spec:
@@ -3276,7 +3357,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/auth-revision: "6"
+        prokrust.ai/auth-revision: "7"
       labels:
         app.kubernetes.io/component: api
         app.kubernetes.io/name: prokrust-web-api
@@ -3425,7 +3506,7 @@ spec:
           optional: true
         name: connector-5
       - configMap:
-          name: prokrust-oidc-6
+          name: prokrust-oidc-7
         name: oidc-config
       - name: oidc-secrets
         projected:
@@ -3459,7 +3540,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/auth-revision: "6"
+        prokrust.ai/auth-revision: "7"
       labels:
         app.kubernetes.io/name: prokrust-session-redis
     spec:
@@ -4915,7 +4996,7 @@ spec:
         request.userInfo.username != 'system:node:' &&
         object != null && has(object.spec) && has(object.spec.audiences) &&
         size(object.spec.audiences) > 0 &&
-        object.spec.audiences.all(audience, audience in [])
+        object.spec.audiences.all(audience, audience in ["sts.amazonaws.com"])
       ) || (
 
         request.operation == 'DELETE' &&
@@ -4964,7 +5045,7 @@ spec:
       )
     message: Connector runtime infrastructure is managed by the installation
   variables:
-  - expression: '{"thelook-ecommerce":["system:serviceaccount:argocd:argocd-application-controller"]}'
+  - expression: '{"thelook-ecommerce":["system:serviceaccount:argocd:argocd-application-controller"],"uci-retail":["system:serviceaccount:argocd:argocd-application-controller"]}'
     name: runtimeServiceAccountManagers
 ---
 apiVersion: admissionregistration.k8s.io/v1

@@ -1,0 +1,26 @@
+apiVersion: data.prokrust.ai/v1beta1
+kind: SnapshotPreparation
+metadata:
+  name: uci-retail-v1
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '4'
+spec:
+  graphRef:
+    name: uci-retail
+  coverage:
+    completeFrom: '2009-12-01T07:45:00Z'
+    completeThrough: '2011-12-09T12:50:00Z'
+  tables:
+    customers:
+      snapshotTemplate: {}
+    products:
+      snapshotTemplate: {}
+    invoices:
+      snapshotTemplate: {}
+    invoice_lines:
+      snapshotTemplate: {}
+  execution:
+    maxConcurrentTableBuilds: 2
+    retryPolicy:
+      maxAttempts: 3
