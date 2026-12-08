@@ -101,4 +101,4 @@ policy:
       maxPreparedExamples: 4000000
 
 serving:
-  enabled: false
+  enabled: true

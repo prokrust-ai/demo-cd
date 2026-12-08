@@ -153,6 +153,21 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
     helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-kserve-runtime
+  namespace: uci-retail
+---
+apiVersion: v1
+automountServiceAccountToken: false
+imagePullSecrets:
+- name: harbor-reader
+kind: ServiceAccount
+metadata:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
   name: prokrust-prediction-materializer
   namespace: uci-retail
 ---
@@ -454,6 +469,20 @@ rules:
   verbs:
   - get
 - apiGroups:
+  - serving.kserve.io
+  resources:
+  - servingruntimes
+  verbs:
+  - get
+- apiGroups:
+  - serving.kserve.io
+  resources:
+  - inferenceservices
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
   - ""
   resources:
   - serviceaccounts
@@ -540,14 +569,6 @@ rules:
   verbs:
   - create
   - patch
-- apiGroups:
-  - serving.kserve.io
-  resources:
-  - inferenceservices
-  verbs:
-  - get
-  - list
-  - watch
 - apiGroups:
   - google.sources.prokrust.ai
   resources:
@@ -2069,6 +2090,67 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-serving-egress
+  namespace: uci-retail
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae10::41fe/128
+    - ipBlock:
+        cidr: 2600:1f13:db0:ae20::beb5/128
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: model-serving
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+  name: prokrust-serving-ingress
+  namespace: uci-retail
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          prokrust.ai/inference-client: "true"
+    ports:
+    - port: 8080
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: model-serving
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: prokrust-serving-startup-egress
   namespace: uci-retail
 spec:
@@ -2358,6 +2440,7 @@ spec:
           - prokrust-artifact-writer
           - prokrust-trainer
           - prokrust-batch-predictor
+          - prokrust-kserve-runtime
           - prokrust-workflow-executor
           - prokrust-ballista-scheduler
           - prokrust-ballista-executor
@@ -2402,6 +2485,10 @@ spec:
             provider: IRSA
             roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
             serviceAccount: prokrust-batch-predictor
+          - namespace: uci-retail
+            provider: IRSA
+            roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
+            serviceAccount: prokrust-kserve-runtime
           - namespace: uci-retail
             provider: IRSA
             roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
@@ -2545,3 +2632,83 @@ spec:
         name: prokrust-serving-v1-40ef4cc4291a
         specDigest: sha256:40ef4cc4291af78dcd18c9546bab0fad855743c311c14846f2d2c6ce360dd3e0
       storageHelperDisabled: true
+---
+apiVersion: serving.kserve.io/v1alpha1
+kind: ServingRuntime
+metadata:
+  annotations:
+    prokrust.ai/content-digest: sha256:40ef4cc4291af78dcd18c9546bab0fad855743c311c14846f2d2c6ce360dd3e0
+    prokrust.ai/immutable: "true"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: prokrust
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    prokrust.ai/contract: kserve-v2-v1
+  name: prokrust-serving-v1-40ef4cc4291a
+  namespace: uci-retail
+spec:
+  containers:
+  - image: ar.prokrust.io/prokrust/model-server@sha256:f075507d416b4bcc660af9959645d9e2e1731d3522231aa53d1805623872988f
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /v2/health/live
+        port: 8080
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+    name: kserve-container
+    ports:
+    - containerPort: 8080
+      name: h2c
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /v2/health/ready
+        port: 8080
+        scheme: HTTP
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 2
+    resources:
+      limits:
+        cpu: "2"
+        ephemeral-storage: 20Gi
+        memory: 4Gi
+      requests:
+        cpu: "1"
+        ephemeral-storage: 10Gi
+        memory: 2Gi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 65532
+      runAsNonRoot: true
+      runAsUser: 65532
+      seccompProfile:
+        type: RuntimeDefault
+    startupProbe:
+      failureThreshold: 120
+      httpGet:
+        path: /v2/health/ready
+        port: 8080
+        scheme: HTTP
+      periodSeconds: 5
+      timeoutSeconds: 2
+  disabled: false
+  multiModel: false
+  protocolVersions:
+  - v2
+  storageHelper:
+    disabled: true
+  supportedModelFormats:
+  - autoSelect: false
+    name: prokrust
+    version: "1"

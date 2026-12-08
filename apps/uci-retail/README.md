@@ -64,4 +64,6 @@ The workspace enrollment hook runs before the connection. Sync waves then
 create the tables, graph, query and [snapshot](definitions/snapshot.yaml).
 The snapshot verifies all four source reads and materializes the graph.
 A full sync can incur CPU and storage costs. It does not start training,
-predictions or an inference endpoint.
+predictions or an inference endpoint. Demo validates a pinned ServingRuntime
+for every workspace. The controller can read this template and watch
+InferenceServices here, with no permission to create or patch them.

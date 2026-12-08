@@ -13,19 +13,20 @@ helmCharts:
   namespace: uci-retail
   valuesFile: values.yaml
 patches:
-# The installation watches KServe and discovers all installed connector kinds
-# before the namespace becomes Ready, including workspaces with serving off.
+# The installation requires a ServingRuntime and watches InferenceServices.
+# Keep the watch read-only. The pinned chart emits that rule at index 22.
+# The controller also discovers all installed connector kinds.
 - target:
     group: rbac.authorization.k8s.io
     kind: Role
     name: prokrust-application-controller
   patch: |-
-    - op: add
-      path: /rules/-
-      value:
-        apiGroups: [serving.kserve.io]
-        resources: [inferenceservices]
-        verbs: [get, list, watch]
+    - op: test
+      path: /rules/22/resources
+      value: [inferenceservices]
+    - op: replace
+      path: /rules/22/verbs
+      value: [get, list, watch]
     - op: add
       path: /rules/-
       value:
