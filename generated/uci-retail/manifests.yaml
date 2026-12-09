@@ -36,7 +36,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-artifact-store-probe
   namespace: uci-retail
 ---
@@ -51,7 +51,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-artifact-writer
   namespace: uci-retail
 ---
@@ -88,7 +88,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-batch-predictor
   namespace: uci-retail
 ---
@@ -103,7 +103,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-connection-probe
   namespace: uci-retail
 ---
@@ -137,7 +137,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-graph-materializer
   namespace: uci-retail
 ---
@@ -152,7 +152,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-kserve-runtime
   namespace: uci-retail
 ---
@@ -167,7 +167,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-prediction-materializer
   namespace: uci-retail
 ---
@@ -182,7 +182,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-table-materializer
   namespace: uci-retail
 ---
@@ -197,7 +197,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-table-staging
   namespace: uci-retail
 ---
@@ -212,7 +212,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-trainer
   namespace: uci-retail
 ---
@@ -227,7 +227,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-training-materializer
   namespace: uci-retail
 ---
@@ -1359,21 +1359,21 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-ballista-images
   namespace: uci-retail
 ---
 apiVersion: v1
 data:
-  batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:39ea5dfdc4b1fdc15a7c3e87be6df10c4c349b9cb8e4d60aef1055eb83092ba0
-  batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:7cb8b8527bffc066b651e402e437ab697ec5533ef96620d7aa69275178aadc9f
-  componentVersion: 0.13.0-rc.2
+  batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:c4fc15437028d25cd2ee0d673739ab7db51111f011ddccb22a8760c062636476
+  batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:ad0e806904ef25e7341420581b3ccfc78685c514d22ec7c46768cff027b37cb7
+  componentVersion: 0.14.0-rc.1
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-batch-predictor-images
   namespace: uci-retail
 ---
@@ -1390,14 +1390,14 @@ metadata:
 ---
 apiVersion: v1
 data:
-  componentVersion: 0.14.0-rc.6
-  dataJob: ar.prokrust.io/prokrust/data-job@sha256:ab0ec909af01fbafa7e6c3a21de00c9cef1240b1ccbbaaefdbb6b58fcd1fa4d5
+  componentVersion: 0.15.0-rc.1
+  dataJob: ar.prokrust.io/prokrust/data-job@sha256:92b0704ae46073f26b5be132709a240034bd9064f7119b06d839dcd1bd95b55b
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-data-job-images
   namespace: uci-retail
 ---
@@ -1414,15 +1414,15 @@ metadata:
 ---
 apiVersion: v1
 data:
-  componentVersion: 0.17.0-rc.2
-  trainer: ar.prokrust.io/prokrust/trainer@sha256:a9f0452dde8779ff181c8335ed56cf996aa639aef8eedca595f0167dbc7ccd6d
-  trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:1f53169e0492e32bde8562b1b937205ce5b9d90e45925096f8f64f499e149b65
+  componentVersion: 0.18.0-rc.1
+  trainer: ar.prokrust.io/prokrust/trainer@sha256:ef14050cb400e325dece92ea35712b258c34978fb4a69b4849923565ffc0d529
+  trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:6906a0f74d9f7e0f741278759be6b0a81786d3b25af64668f8c75905306c2cf9
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-trainer-images
   namespace: uci-retail
 ---
@@ -1589,7 +1589,7 @@ spec:
         - name: WORKSPACE_RELEASE
           value: uci-retail
         - name: SUPPORTED_SYSTEM_VERSION
-          value: 0.37.0-rc.1
+          value: 0.38.0-rc.1
         - name: CHECK_DEFAULTS
           value: "true"
         - name: CHECK_BALLISTA_ACCOUNTS
@@ -1940,7 +1940,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-aws-auth
   namespace: uci-retail
 spec:
@@ -1987,7 +1987,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-ballista-peers
   namespace: uci-retail
 spec:
@@ -2093,7 +2093,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-serving-egress
   namespace: uci-retail
 spec:
@@ -2130,7 +2130,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-serving-ingress
   namespace: uci-retail
 spec:
@@ -2177,7 +2177,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-workflow-egress
   namespace: uci-retail
 spec:
@@ -2231,7 +2231,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: prokrust-workflow-to-ballista
   namespace: uci-retail
 spec:
@@ -2262,7 +2262,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: default
   namespace: uci-retail
 spec:
@@ -2300,7 +2300,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: default
   namespace: uci-retail
 spec:
@@ -2380,7 +2380,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
   name: default
   namespace: uci-retail
 spec:
@@ -2575,13 +2575,13 @@ spec:
     images:
       ballistaExecutor: ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099
       ballistaScheduler: ar.prokrust.io/prokrust/ballista-scheduler@sha256:f73d01638bd64e12af75f1ab904b3c26f2f5a8223885472d0056c3bde33e0ca8
-      batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:39ea5dfdc4b1fdc15a7c3e87be6df10c4c349b9cb8e4d60aef1055eb83092ba0
-      batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:7cb8b8527bffc066b651e402e437ab697ec5533ef96620d7aa69275178aadc9f
-      dataJob: ar.prokrust.io/prokrust/data-job@sha256:ab0ec909af01fbafa7e6c3a21de00c9cef1240b1ccbbaaefdbb6b58fcd1fa4d5
-      modelServer: ar.prokrust.io/prokrust/model-server@sha256:f075507d416b4bcc660af9959645d9e2e1731d3522231aa53d1805623872988f
-      operator: ar.prokrust.io/prokrust/operator@sha256:6d2a488192542fda2c6689235a4a1c2f4bf20a79a8afd83d9704e44421cc48d5
-      trainer: ar.prokrust.io/prokrust/trainer@sha256:a9f0452dde8779ff181c8335ed56cf996aa639aef8eedca595f0167dbc7ccd6d
-      trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:1f53169e0492e32bde8562b1b937205ce5b9d90e45925096f8f64f499e149b65
+      batchPredictor: ar.prokrust.io/prokrust/batch-predictor@sha256:c4fc15437028d25cd2ee0d673739ab7db51111f011ddccb22a8760c062636476
+      batchPredictorCuda: ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:ad0e806904ef25e7341420581b3ccfc78685c514d22ec7c46768cff027b37cb7
+      dataJob: ar.prokrust.io/prokrust/data-job@sha256:92b0704ae46073f26b5be132709a240034bd9064f7119b06d839dcd1bd95b55b
+      modelServer: ar.prokrust.io/prokrust/model-server@sha256:493e0f2f660caf5265cd0bba9f007d5864b960a527e216e0b477abb32a184f49
+      operator: ar.prokrust.io/prokrust/operator@sha256:985bafbcd99b4b42f041d6ae562fdd807047dbdd1fe6501a946bd07095209f94
+      trainer: ar.prokrust.io/prokrust/trainer@sha256:ef14050cb400e325dece92ea35712b258c34978fb4a69b4849923565ffc0d529
+      trainerCuda: ar.prokrust.io/prokrust/trainer-cuda@sha256:6906a0f74d9f7e0f741278759be6b0a81786d3b25af64668f8c75905306c2cf9
     placementDefaults:
       trainer:
         name: cpu-training
@@ -2621,35 +2621,35 @@ spec:
         version: "4"
     release:
       lock:
-        digest: sha256:a66c5a059d922791b7f1e166d7fdb70cf327f8e4ff4f9b6e0cc57f8ca787b5cf
-        uri: oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:60afd2645f645ef0e61eca311af9c798975d808ee188308de76c1ce8a4bb86b6
+        digest: sha256:c2a08c62dd17939f639688dd0067adf466e81970ee6c0d731f441d2cc795c793
+        uri: oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:9ed6077b3d32aa8bf84fcc83da8e200642eb6c2b70c3e353fc156a9c497db2c8
       mode: Qualification
     serving:
       autoscalerClass: HPA
       clusterLocal: true
       deploymentMode: Standard
       runtime:
-        name: prokrust-serving-v1-40ef4cc4291a
-        specDigest: sha256:40ef4cc4291af78dcd18c9546bab0fad855743c311c14846f2d2c6ce360dd3e0
+        name: prokrust-serving-v1-f6bbbb29b7f7
+        specDigest: sha256:f6bbbb29b7f750e5eedfbaf0b06714ae4523ce56fb0cef8eff8b2b27b647da41
       storageHelperDisabled: true
 ---
 apiVersion: serving.kserve.io/v1alpha1
 kind: ServingRuntime
 metadata:
   annotations:
-    prokrust.ai/content-digest: sha256:40ef4cc4291af78dcd18c9546bab0fad855743c311c14846f2d2c6ce360dd3e0
+    prokrust.ai/content-digest: sha256:f6bbbb29b7f750e5eedfbaf0b06714ae4523ce56fb0cef8eff8b2b27b647da41
     prokrust.ai/immutable: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-workspace-0.30.0-rc.1
+    helm.sh/chart: prokrust-workspace-0.31.0-rc.1
     prokrust.ai/contract: kserve-v2-v1
-  name: prokrust-serving-v1-40ef4cc4291a
+  name: prokrust-serving-v1-f6bbbb29b7f7
   namespace: uci-retail
 spec:
   containers:
-  - image: ar.prokrust.io/prokrust/model-server@sha256:f075507d416b4bcc660af9959645d9e2e1731d3522231aa53d1805623872988f
+  - image: ar.prokrust.io/prokrust/model-server@sha256:493e0f2f660caf5265cd0bba9f007d5864b960a527e216e0b477abb32a184f49
     imagePullPolicy: IfNotPresent
     livenessProbe:
       failureThreshold: 3

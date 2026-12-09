@@ -4,7 +4,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -872,7 +872,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -1916,7 +1916,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2330,7 +2330,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3324,7 +3324,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4334,7 +4334,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4536,7 +4536,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5252,7 +5252,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5654,7 +5654,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6100,7 +6100,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6143,6 +6143,42 @@ spec:
                 maxLength: 16384
                 nullable: true
                 type: string
+              expertOverrides:
+                description: |-
+                  Adjust trained expert strengths for this prediction. Omit to keep the model's
+                  strengths. Each supplied value must be between zero and one. Requires a temporal
+                  mixture model and cannot re-enable a signal trained at zero.
+                maxProperties: 1024
+                properties:
+                  discovery:
+                    description: |-
+                      Multiply the learned odds of first-time links relative to previously linked pairs.
+                      Zero restricts results to previously linked pairs.
+                    format: double
+                    maximum: 1
+                    minimum: 0
+                    type: number
+                  repeat:
+                    description: |-
+                      Multiply the learned odds of previously linked pairs relative to first-time links.
+                      Zero restricts results to first-time links.
+                    format: double
+                    maximum: 1
+                    minimum: 0
+                    type: number
+                  seasonality:
+                    description: Scale the learned share of the seasonal score. Zero
+                      disables the seasonal signal.
+                    format: double
+                    maximum: 1
+                    minimum: 0
+                    type: number
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+                x-kubernetes-validations:
+                - rule: has(self.repeat) || has(self.discovery) || has(self.seasonality)
+                - rule: '!has(self.repeat) || !has(self.discovery) || self.repeat
+                    > 0.0 || self.discovery > 0.0'
               graphSnapshotSource:
                 description: |-
                   Select the graph snapshot for this workload. Use a producer resource to consume its
@@ -6589,6 +6625,7 @@ spec:
             x-kubernetes-preserve-unknown-fields: true
             x-kubernetes-validations:
             - rule: self.output.partitionCount > 0
+            - rule: '!has(self.expertOverrides) || has(self.anchorTime)'
           status:
             maxProperties: 1024
             nullable: true
@@ -7704,7 +7741,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7796,7 +7833,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -11297,7 +11334,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -12288,7 +12325,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13567,7 +13604,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -13732,7 +13769,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14747,7 +14784,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15556,7 +15593,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15835,10 +15872,13 @@ spec:
                   family:
                     default: HeteroCountTimeV2
                     description: |-
-                      Omit to use HeteroCountTimeV2 for CPU or CUDA training. Existing manifests may
-                      specify the same family explicitly.
+                      Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
+                      to fit separate experts on CPU for temporal links. Set HistoricalOnly, at
+                      least one expert strength, and NdcgAtK. Omit validationIntervalSteps,
+                      pairwise loss and hard-negative mining. Validation runs after the full fit.
                     enum:
                     - HeteroCountTimeV2
+                    - IndependentTemporalV1
                     maxLength: 16384
                     type: string
                   fanout:
@@ -15896,6 +15936,163 @@ spec:
                       training updates are unstable.
                     format: double
                     type: number
+                  linkTraining:
+                    description: |-
+                      Configure temporal link prediction with scheduled or event anchors.
+                      Omit to preserve the default uniform sampling and binary cross-entropy.
+                    maxProperties: 1024
+                    nullable: true
+                    properties:
+                      excludeSeen:
+                        description: |-
+                          Legacy first-time-only filter for a graph or HistoryV1 model. Exclude previously
+                          linked pairs from training, evaluation and predictions. Requires HistoricalOnly
+                          with Uniform (default) or UniformEligible. Use UniformEligible for HistoryV1.
+                          For the temporal mixture, set experts.repeat to zero and omit this filter.
+                        type: boolean
+                      experts:
+                        description: |-
+                          Set repeat, discovery or seasonality from zero to one to enable temporal experts.
+                          Use HistoricalOnly and omit the sampler for uniform eligible sampling. Profiles
+                          with only integer feature scales retain the earlier HistoryV1 behavior.
+                        maxProperties: 1024
+                        nullable: true
+                        properties:
+                          contextWeight:
+                            default: 1000
+                            description: Scale the source's historical propensity
+                              for new links and its recent change.
+                            format: uint32
+                            maximum: 4000
+                            minimum: 0
+                            type: integer
+                          discovery:
+                            description: |-
+                              Multiply the learned odds of first-time links relative to previously linked pairs.
+                              Zero restricts results to previously linked pairs.
+                            format: double
+                            maximum: 1
+                            minimum: 0
+                            type: number
+                          discoveryWeight:
+                            default: 1000
+                            description: Scale all expert features for unseen pairs.
+                              Zero disables that adjustment.
+                            format: uint32
+                            maximum: 4000
+                            minimum: 0
+                            type: integer
+                          peerWeight:
+                            default: 1000
+                            description: Scale affinity and new-link propensity from
+                              similar sources. Zero removes both peer signals.
+                            format: uint32
+                            maximum: 4000
+                            minimum: 0
+                            type: integer
+                          recencyScale:
+                            default: 1000
+                            description: Scale the recency timescale relative to the
+                              forecast horizon. Use larger values for longer memory.
+                            format: uint32
+                            maximum: 4000
+                            minimum: 1
+                            type: integer
+                          repeat:
+                            description: |-
+                              Multiply the learned odds of previously linked pairs relative to first-time links.
+                              Zero restricts results to first-time links.
+                            format: double
+                            maximum: 1
+                            minimum: 0
+                            type: number
+                          repeatWeight:
+                            default: 1000
+                            description: Scale all expert features for previously
+                              observed pairs. Zero disables that adjustment.
+                            format: uint32
+                            maximum: 4000
+                            minimum: 0
+                            type: integer
+                          seasonality:
+                            description: Scale the learned share of the seasonal score.
+                              Zero disables the seasonal signal.
+                            format: double
+                            maximum: 1
+                            minimum: 0
+                            type: number
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
+                        x-kubernetes-validations:
+                        - rule: '!has(self.repeatWeight) || !has(self.discoveryWeight)
+                            || self.repeatWeight > 0 || self.discoveryWeight > 0'
+                        - rule: '!has(self.repeat) || !has(self.discovery) || self.repeat
+                            > 0.0 || self.discovery > 0.0'
+                      hardPoolSize:
+                        description: |-
+                          Number of eligible candidates to consider for each hard negative, from 2 through 32.
+                          Supply only with MixedHard. Larger pools require more scoring work.
+                        format: uint32
+                        maximum: 32
+                        minimum: 2
+                        nullable: true
+                        type: integer
+                      loss:
+                        description: |-
+                          Omit to train with BinaryCrossEntropyWithLogits. BprWithBce adds a pairwise
+                          ranking loss for positive and negative candidates at the same observation.
+                          It requires NdcgAtK or RecallAtK for checkpoint selection.
+                        enum:
+                        - BinaryCrossEntropyWithLogits
+                        - BprWithBce
+                        - null
+                        maxLength: 16384
+                        nullable: true
+                        type: string
+                      negativeSampling:
+                        description: |-
+                          Uniform (default) excludes prior links except for the temporal mixture, where it
+                          behaves as UniformEligible. MixedHard uses the previous checkpoint after warmup
+                          to mine about half the negatives on nonempty rows. UniformEligible samples all
+                          non-targets that pass the model's eligibility restrictions.
+                          Stratified balances previously linked and
+                          unseen non-targets. Both latter options require HistoricalOnly and a fully
+                          observed future window in which links can recur.
+                        enum:
+                        - Uniform
+                        - MixedHard
+                        - UniformEligible
+                        - Stratified
+                        - null
+                        maxLength: 16384
+                        nullable: true
+                        type: string
+                      pairFeatures:
+                        description: |-
+                          HistoryV1 adds the count and recency of facts available for the source and
+                          candidate by each cutoff. Use UniformEligible or Stratified without a mixture.
+                          Temporal mixtures already include history and can omit this setting.
+                        enum:
+                        - HistoryV1
+                        - null
+                        maxLength: 16384
+                        nullable: true
+                        type: string
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                    x-kubernetes-validations:
+                    - rule: (has(self.negativeSampling) && self.negativeSampling ==
+                        'MixedHard') == has(self.hardPoolSize)
+                    - rule: '!has(self.pairFeatures) || (has(self.negativeSampling)
+                        && self.negativeSampling in [''UniformEligible'', ''Stratified''])
+                        || (has(self.experts) && (has(self.experts.repeat) || has(self.experts.discovery)
+                        || has(self.experts.seasonality)))'
+                    - rule: '!has(self.experts) || ((has(self.experts.repeat) || has(self.experts.discovery)
+                        || has(self.experts.seasonality)) ? ((!has(self.excludeSeen)
+                        || !self.excludeSeen) && (!has(self.negativeSampling) || self.negativeSampling
+                        in [''Uniform'',''UniformEligible''])) : has(self.pairFeatures))'
+                    - rule: '!has(self.excludeSeen) || !self.excludeSeen || !has(self.negativeSampling)
+                        || self.negativeSampling in [''Uniform'', ''UniformEligible'']'
                   maxEpochs:
                     description: |-
                       Limit the number of passes over the training data. Raise the limit if validation
@@ -15973,6 +16170,23 @@ spec:
                 - temporalStrategy
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
+                x-kubernetes-validations:
+                - rule: '!has(self.linkTraining) || !has(self.linkTraining.negativeSampling)
+                    || !(self.linkTraining.negativeSampling in [''UniformEligible'',
+                    ''Stratified'']) || (has(self.relationVisibility) && self.relationVisibility.targetRelation
+                    == ''HistoricalOnly'')'
+                - rule: '!has(self.linkTraining) || !has(self.linkTraining.excludeSeen)
+                    || !self.linkTraining.excludeSeen || (has(self.relationVisibility)
+                    && self.relationVisibility.targetRelation == ''HistoricalOnly'')'
+                - rule: '!has(self.linkTraining) || !has(self.linkTraining.experts)
+                    || (has(self.relationVisibility) && self.relationVisibility.targetRelation
+                    == ''HistoricalOnly'')'
+                - rule: '!has(self.family) || self.family != ''IndependentTemporalV1''
+                    || (has(self.linkTraining) && has(self.linkTraining.experts) &&
+                    (has(self.linkTraining.experts.repeat) || has(self.linkTraining.experts.discovery)
+                    || has(self.linkTraining.experts.seasonality)) && (!has(self.linkTraining.loss)
+                    || self.linkTraining.loss != ''BprWithBce'') && has(self.validationMetric)
+                    && self.validationMetric == ''NdcgAtK'' && !has(self.validationIntervalSteps))'
               placementTemplateRef:
                 description: |-
                   Selects an approved trainer template for training Pods. Use it when the run needs a
@@ -16108,6 +16322,13 @@ spec:
                 >= 1))'
             - rule: '!has(self.model.relationVisibility) || self.model.relationVisibility.targetRelation
                 == ''Masked'' || has(self.anchors)'
+            - rule: '!has(self.model.linkTraining) || has(self.anchors)'
+            - rule: '!has(self.model.linkTraining) || !has(self.model.linkTraining.loss)
+                || self.model.linkTraining.loss != ''BprWithBce'' || (has(self.model.validationMetric)
+                && self.model.validationMetric in [''NdcgAtK'', ''RecallAtK''])'
+            - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
+                || (!(''nvidia.com/gpu'' in self.resources.requests) && (!has(self.resources.limits)
+                || !(''nvidia.com/gpu'' in self.resources.limits)))'
           status:
             maxProperties: 1024
             nullable: true
@@ -17226,7 +17447,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 3eb5b6b404129a80d4dc3f15892bf4aa54f7b8afd7479eb0972965b14327d3af
+    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -17356,6 +17577,94 @@ spec:
                     items:
                       format: int32
                       type: integer
+                    maxItems: 16
+                    type: array
+                  expertPlans:
+                    description: |-
+                      Compare temporal link expert profiles against the template, retaining the template as
+                      a candidate. Each profile replaces the entire experts object. Omitted strengths use
+                      one for the mixture and omitted feature scales use 1000. Keep repeat and discovery
+                      eligibility identical across profiles. Budget one trial per distinct
+                      combination of model settings and seed, including the template.
+                    items:
+                      description: |-
+                        Supply at least one fractional strength to select the temporal mixture. Other
+                        strengths default to one. Positive repeat and discovery strengths change the
+                        odds between groups while preserving each specialist's score. The independent
+                        advanced feature scales use thousandths.
+                        Without any strengths the existing HistoryV1 profile stays in effect.
+                      maxProperties: 1024
+                      properties:
+                        contextWeight:
+                          default: 1000
+                          description: Scale the source's historical propensity for
+                            new links and its recent change.
+                          format: uint32
+                          maximum: 4000
+                          minimum: 0
+                          type: integer
+                        discovery:
+                          description: |-
+                            Multiply the learned odds of first-time links relative to previously linked pairs.
+                            Zero restricts results to previously linked pairs.
+                          format: double
+                          maximum: 1
+                          minimum: 0
+                          type: number
+                        discoveryWeight:
+                          default: 1000
+                          description: Scale all expert features for unseen pairs.
+                            Zero disables that adjustment.
+                          format: uint32
+                          maximum: 4000
+                          minimum: 0
+                          type: integer
+                        peerWeight:
+                          default: 1000
+                          description: Scale affinity and new-link propensity from
+                            similar sources. Zero removes both peer signals.
+                          format: uint32
+                          maximum: 4000
+                          minimum: 0
+                          type: integer
+                        recencyScale:
+                          default: 1000
+                          description: Scale the recency timescale relative to the
+                            forecast horizon. Use larger values for longer memory.
+                          format: uint32
+                          maximum: 4000
+                          minimum: 1
+                          type: integer
+                        repeat:
+                          description: |-
+                            Multiply the learned odds of previously linked pairs relative to first-time links.
+                            Zero restricts results to first-time links.
+                          format: double
+                          maximum: 1
+                          minimum: 0
+                          type: number
+                        repeatWeight:
+                          default: 1000
+                          description: Scale all expert features for previously observed
+                            pairs. Zero disables that adjustment.
+                          format: uint32
+                          maximum: 4000
+                          minimum: 0
+                          type: integer
+                        seasonality:
+                          description: Scale the learned share of the seasonal score.
+                            Zero disables the seasonal signal.
+                          format: double
+                          maximum: 1
+                          minimum: 0
+                          type: number
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                      x-kubernetes-validations:
+                      - rule: '!has(self.repeatWeight) || !has(self.discoveryWeight)
+                          || self.repeatWeight > 0 || self.discoveryWeight > 0'
+                      - rule: '!has(self.repeat) || !has(self.discovery) || self.repeat
+                          > 0.0 || self.discovery > 0.0'
                     maxItems: 16
                     type: array
                   hiddenDimensions:
@@ -17748,10 +18057,13 @@ spec:
                       family:
                         default: HeteroCountTimeV2
                         description: |-
-                          Omit to use HeteroCountTimeV2 for CPU or CUDA training. Existing manifests may
-                          specify the same family explicitly.
+                          Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
+                          to fit separate experts on CPU for temporal links. Set HistoricalOnly, at
+                          least one expert strength, and NdcgAtK. Omit validationIntervalSteps,
+                          pairwise loss and hard-negative mining. Validation runs after the full fit.
                         enum:
                         - HeteroCountTimeV2
+                        - IndependentTemporalV1
                         maxLength: 16384
                         type: string
                       fanout:
@@ -17809,6 +18121,166 @@ spec:
                           if training updates are unstable.
                         format: double
                         type: number
+                      linkTraining:
+                        description: |-
+                          Configure temporal link prediction with scheduled or event anchors.
+                          Omit to preserve the default uniform sampling and binary cross-entropy.
+                        maxProperties: 1024
+                        nullable: true
+                        properties:
+                          excludeSeen:
+                            description: |-
+                              Legacy first-time-only filter for a graph or HistoryV1 model. Exclude previously
+                              linked pairs from training, evaluation and predictions. Requires HistoricalOnly
+                              with Uniform (default) or UniformEligible. Use UniformEligible for HistoryV1.
+                              For the temporal mixture, set experts.repeat to zero and omit this filter.
+                            type: boolean
+                          experts:
+                            description: |-
+                              Set repeat, discovery or seasonality from zero to one to enable temporal experts.
+                              Use HistoricalOnly and omit the sampler for uniform eligible sampling. Profiles
+                              with only integer feature scales retain the earlier HistoryV1 behavior.
+                            maxProperties: 1024
+                            nullable: true
+                            properties:
+                              contextWeight:
+                                default: 1000
+                                description: Scale the source's historical propensity
+                                  for new links and its recent change.
+                                format: uint32
+                                maximum: 4000
+                                minimum: 0
+                                type: integer
+                              discovery:
+                                description: |-
+                                  Multiply the learned odds of first-time links relative to previously linked pairs.
+                                  Zero restricts results to previously linked pairs.
+                                format: double
+                                maximum: 1
+                                minimum: 0
+                                type: number
+                              discoveryWeight:
+                                default: 1000
+                                description: Scale all expert features for unseen
+                                  pairs. Zero disables that adjustment.
+                                format: uint32
+                                maximum: 4000
+                                minimum: 0
+                                type: integer
+                              peerWeight:
+                                default: 1000
+                                description: Scale affinity and new-link propensity
+                                  from similar sources. Zero removes both peer signals.
+                                format: uint32
+                                maximum: 4000
+                                minimum: 0
+                                type: integer
+                              recencyScale:
+                                default: 1000
+                                description: Scale the recency timescale relative
+                                  to the forecast horizon. Use larger values for longer
+                                  memory.
+                                format: uint32
+                                maximum: 4000
+                                minimum: 1
+                                type: integer
+                              repeat:
+                                description: |-
+                                  Multiply the learned odds of previously linked pairs relative to first-time links.
+                                  Zero restricts results to first-time links.
+                                format: double
+                                maximum: 1
+                                minimum: 0
+                                type: number
+                              repeatWeight:
+                                default: 1000
+                                description: Scale all expert features for previously
+                                  observed pairs. Zero disables that adjustment.
+                                format: uint32
+                                maximum: 4000
+                                minimum: 0
+                                type: integer
+                              seasonality:
+                                description: Scale the learned share of the seasonal
+                                  score. Zero disables the seasonal signal.
+                                format: double
+                                maximum: 1
+                                minimum: 0
+                                type: number
+                            type: object
+                            x-kubernetes-preserve-unknown-fields: true
+                            x-kubernetes-validations:
+                            - rule: '!has(self.repeatWeight) || !has(self.discoveryWeight)
+                                || self.repeatWeight > 0 || self.discoveryWeight >
+                                0'
+                            - rule: '!has(self.repeat) || !has(self.discovery) ||
+                                self.repeat > 0.0 || self.discovery > 0.0'
+                          hardPoolSize:
+                            description: |-
+                              Number of eligible candidates to consider for each hard negative, from 2 through 32.
+                              Supply only with MixedHard. Larger pools require more scoring work.
+                            format: uint32
+                            maximum: 32
+                            minimum: 2
+                            nullable: true
+                            type: integer
+                          loss:
+                            description: |-
+                              Omit to train with BinaryCrossEntropyWithLogits. BprWithBce adds a pairwise
+                              ranking loss for positive and negative candidates at the same observation.
+                              It requires NdcgAtK or RecallAtK for checkpoint selection.
+                            enum:
+                            - BinaryCrossEntropyWithLogits
+                            - BprWithBce
+                            - null
+                            maxLength: 16384
+                            nullable: true
+                            type: string
+                          negativeSampling:
+                            description: |-
+                              Uniform (default) excludes prior links except for the temporal mixture, where it
+                              behaves as UniformEligible. MixedHard uses the previous checkpoint after warmup
+                              to mine about half the negatives on nonempty rows. UniformEligible samples all
+                              non-targets that pass the model's eligibility restrictions.
+                              Stratified balances previously linked and
+                              unseen non-targets. Both latter options require HistoricalOnly and a fully
+                              observed future window in which links can recur.
+                            enum:
+                            - Uniform
+                            - MixedHard
+                            - UniformEligible
+                            - Stratified
+                            - null
+                            maxLength: 16384
+                            nullable: true
+                            type: string
+                          pairFeatures:
+                            description: |-
+                              HistoryV1 adds the count and recency of facts available for the source and
+                              candidate by each cutoff. Use UniformEligible or Stratified without a mixture.
+                              Temporal mixtures already include history and can omit this setting.
+                            enum:
+                            - HistoryV1
+                            - null
+                            maxLength: 16384
+                            nullable: true
+                            type: string
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
+                        x-kubernetes-validations:
+                        - rule: (has(self.negativeSampling) && self.negativeSampling
+                            == 'MixedHard') == has(self.hardPoolSize)
+                        - rule: '!has(self.pairFeatures) || (has(self.negativeSampling)
+                            && self.negativeSampling in [''UniformEligible'', ''Stratified''])
+                            || (has(self.experts) && (has(self.experts.repeat) ||
+                            has(self.experts.discovery) || has(self.experts.seasonality)))'
+                        - rule: '!has(self.experts) || ((has(self.experts.repeat)
+                            || has(self.experts.discovery) || has(self.experts.seasonality))
+                            ? ((!has(self.excludeSeen) || !self.excludeSeen) && (!has(self.negativeSampling)
+                            || self.negativeSampling in [''Uniform'',''UniformEligible'']))
+                            : has(self.pairFeatures))'
+                        - rule: '!has(self.excludeSeen) || !self.excludeSeen || !has(self.negativeSampling)
+                            || self.negativeSampling in [''Uniform'', ''UniformEligible'']'
                       maxEpochs:
                         description: |-
                           Limit the number of passes over the training data. Raise the limit if validation
@@ -17886,6 +18358,23 @@ spec:
                     - temporalStrategy
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
+                    x-kubernetes-validations:
+                    - rule: '!has(self.linkTraining) || !has(self.linkTraining.negativeSampling)
+                        || !(self.linkTraining.negativeSampling in [''UniformEligible'',
+                        ''Stratified'']) || (has(self.relationVisibility) && self.relationVisibility.targetRelation
+                        == ''HistoricalOnly'')'
+                    - rule: '!has(self.linkTraining) || !has(self.linkTraining.excludeSeen)
+                        || !self.linkTraining.excludeSeen || (has(self.relationVisibility)
+                        && self.relationVisibility.targetRelation == ''HistoricalOnly'')'
+                    - rule: '!has(self.linkTraining) || !has(self.linkTraining.experts)
+                        || (has(self.relationVisibility) && self.relationVisibility.targetRelation
+                        == ''HistoricalOnly'')'
+                    - rule: '!has(self.family) || self.family != ''IndependentTemporalV1''
+                        || (has(self.linkTraining) && has(self.linkTraining.experts)
+                        && (has(self.linkTraining.experts.repeat) || has(self.linkTraining.experts.discovery)
+                        || has(self.linkTraining.experts.seasonality)) && (!has(self.linkTraining.loss)
+                        || self.linkTraining.loss != ''BprWithBce'') && has(self.validationMetric)
+                        && self.validationMetric == ''NdcgAtK'' && !has(self.validationIntervalSteps))'
                   placementTemplateRef:
                     description: |-
                       Selects an approved trainer template for the TrainingRuns created by this study. Set
@@ -18007,8 +18496,12 @@ spec:
                     >= 1))'
                 - rule: '!has(self.model.relationVisibility) || self.model.relationVisibility.targetRelation
                     == ''Masked'' || has(self.anchors)'
+                - rule: '!has(self.model.linkTraining) || has(self.anchors)'
                 - rule: (has(self.anchors) && self.split.type == 'TemporalRatio')
                     || (!has(self.anchors) && self.split.type == 'HashRatio')
+                - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
+                    || (!(''nvidia.com/gpu'' in self.resources.requests) && (!has(self.resources.limits)
+                    || !(''nvidia.com/gpu'' in self.resources.limits)))'
             required:
             - grid
             - maxTrials
@@ -18025,6 +18518,19 @@ spec:
             - rule: self.seeds.all(s, self.seeds.filter(x, x == s).size() == 1)
             - rule: (has(self.template.anchors) && self.template.split.type == 'TemporalRatio')
                 || (!has(self.template.anchors) && self.template.split.type == 'HashRatio')
+            - rule: '!has(self.template.model.linkTraining) || !has(self.template.model.linkTraining.loss)
+                || self.template.model.linkTraining.loss != ''BprWithBce'' || (has(self.template.model.validationMetric)
+                && self.template.model.validationMetric in [''NdcgAtK'', ''RecallAtK'']
+                && (!has(self.grid.validationMetrics) || self.grid.validationMetrics.all(m,
+                m in [''NdcgAtK'', ''RecallAtK''])))'
+            - rule: '!has(self.grid.expertPlans) || self.grid.expertPlans.size() ==
+                0 || (has(self.template.anchors) && has(self.template.model.relationVisibility)
+                && self.template.model.relationVisibility.targetRelation == ''HistoricalOnly'')'
+            - rule: '!has(self.template.model.family) || self.template.model.family
+                != ''IndependentTemporalV1'' || ((!has(self.grid.validationMetrics)
+                || self.grid.validationMetrics.all(m, m == ''NdcgAtK'')) && (!has(self.grid.expertPlans)
+                || self.grid.expertPlans.all(p, has(p.repeat) || has(p.discovery)
+                || has(p.seasonality))))'
           status:
             maxProperties: 1024
             nullable: true
