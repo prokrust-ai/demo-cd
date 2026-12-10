@@ -45,3 +45,11 @@ patches:
         apiGroups: [sources.prokrust.ai]
         resources: [syntheticconnections]
         verbs: [get, list]
+    # Temporary permission for server-side apply at one private parity endpoint.
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [serving.kserve.io]
+        resources: [inferenceservices]
+        resourceNames: [uci-identity-1209-probe]
+        verbs: [create, patch]
