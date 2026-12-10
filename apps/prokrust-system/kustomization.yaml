@@ -63,3 +63,12 @@ helmCharts:
       - connectors/common.yaml
     valuesInline:
       runtimeServiceAccountName: prokrust-connector-runtime-synthetic
+
+# Retire when the chart includes the same narrow foreground deletion rule.
+patches:
+- target:
+    group: admissionregistration.k8s.io
+    version: v1
+    kind: ValidatingAdmissionPolicy
+    name: prokrust-system-prokrust-reserved-serving
+  path: serving-gc.yaml
