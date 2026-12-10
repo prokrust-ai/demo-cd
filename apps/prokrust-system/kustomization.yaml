@@ -7,7 +7,7 @@ resources:
 helmCharts:
   - name: prokrust-system
     repo: oci://ar.prokrust.io/charts
-    version: 0.38.0-rc.2
+    version: 0.38.0-rc.3
     releaseName: prokrust-system
     namespace: prokrust-system
     valuesFile: values.yaml
@@ -63,12 +63,3 @@ helmCharts:
       - connectors/common.yaml
     valuesInline:
       runtimeServiceAccountName: prokrust-connector-runtime-synthetic
-
-# Retire when the chart includes the same narrow foreground deletion rule.
-patches:
-- target:
-    group: admissionregistration.k8s.io
-    version: v1
-    kind: ValidatingAdmissionPolicy
-    name: prokrust-system-prokrust-reserved-serving
-  path: serving-gc.yaml
