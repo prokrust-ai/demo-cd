@@ -1,0 +1,57 @@
+- op: test
+  path: /spec/validations/0/expression
+  value: |-
+    (request.operation == 'UPDATE' &&
+
+      request.userInfo.username == "system:serviceaccount:kserve:kserve-controller-manager" &&
+      dyn(object).spec == dyn(oldObject).spec && object.metadata.ownerReferences == oldObject.metadata.ownerReferences) ||
+    (request.userInfo.username == "system:serviceaccount:prokrust-system:prokrust-application-controller" &&
+
+      has(object.metadata.ownerReferences) && object.metadata.ownerReferences.exists(r,
+        r.apiVersion == 'ml.prokrust.ai/v1beta1' && r.kind == 'InferenceEndpoint' && r.controller))
+- op: replace
+  path: /spec/validations/0/expression
+  value: |-
+    (request.operation == 'UPDATE' &&
+      request.userInfo.username == "system:serviceaccount:kserve:kserve-controller-manager" &&
+      dyn(object).spec == dyn(oldObject).spec && object.metadata.ownerReferences == oldObject.metadata.ownerReferences) ||
+    (request.userInfo.username == "system:serviceaccount:prokrust-system:prokrust-application-controller" &&
+      has(object.metadata.ownerReferences) && object.metadata.ownerReferences.exists(r,
+        r.apiVersion == 'ml.prokrust.ai/v1beta1' && r.kind == 'InferenceEndpoint' && r.controller)) ||
+    (request.operation == 'UPDATE' && (!has(request.subResource) || request.subResource == '') &&
+      request.userInfo.username == 'system:serviceaccount:kube-system:generic-garbage-collector' &&
+      has(oldObject.metadata.deletionTimestamp) && oldObject.metadata.deletionTimestamp != null &&
+      has(object.metadata.deletionTimestamp) && object.metadata.deletionTimestamp == oldObject.metadata.deletionTimestamp &&
+      object.metadata.uid == oldObject.metadata.uid && object.metadata.uid != '' &&
+      object.metadata.resourceVersion == oldObject.metadata.resourceVersion && object.metadata.resourceVersion != '' &&
+      object.metadata.name == oldObject.metadata.name && object.metadata.name == request.name &&
+      object.metadata.namespace == oldObject.metadata.namespace && object.metadata.namespace == request.namespace &&
+      has(oldObject.metadata.labels) && has(object.metadata.labels) && object.metadata.labels == oldObject.metadata.labels &&
+      oldObject.metadata.labels['app.kubernetes.io/name'] == 'prokrust' &&
+      oldObject.metadata.labels['app.kubernetes.io/component'] == 'model-serving' &&
+      oldObject.metadata.labels['app.kubernetes.io/managed-by'] == 'prokrust-controller' &&
+      has(oldObject.metadata.annotations) && has(object.metadata.annotations) &&
+      object.metadata.annotations == oldObject.metadata.annotations &&
+      has(oldObject.metadata.ownerReferences) && oldObject.metadata.ownerReferences.size() == 1 &&
+      has(object.metadata.ownerReferences) && object.metadata.ownerReferences == oldObject.metadata.ownerReferences &&
+      oldObject.metadata.ownerReferences.all(r,
+        r.apiVersion == 'ml.prokrust.ai/v1beta1' && r.kind == 'InferenceEndpoint' &&
+        r.controller && r.blockOwnerDeletion && r.name == oldObject.metadata.name &&
+        r.uid != '' && r.uid == oldObject.metadata.annotations['prokrust.ai/endpoint-uid']) &&
+      dyn(oldObject).spec.predictor.serviceAccountName == 'prokrust-kserve-runtime' &&
+      dyn(object).spec == dyn(oldObject).spec &&
+      has(dyn(object).status) == has(dyn(oldObject).status) &&
+      (!has(dyn(object).status) || dyn(object).status == dyn(oldObject).status) &&
+      has(object.metadata.generation) == has(oldObject.metadata.generation) &&
+      (!has(object.metadata.generation) || object.metadata.generation == oldObject.metadata.generation) &&
+      has(object.metadata.creationTimestamp) == has(oldObject.metadata.creationTimestamp) &&
+      (!has(object.metadata.creationTimestamp) || object.metadata.creationTimestamp == oldObject.metadata.creationTimestamp) &&
+      has(object.metadata.generateName) == has(oldObject.metadata.generateName) &&
+      (!has(object.metadata.generateName) || object.metadata.generateName == oldObject.metadata.generateName) &&
+      has(object.metadata.deletionGracePeriodSeconds) == has(oldObject.metadata.deletionGracePeriodSeconds) &&
+      (!has(object.metadata.deletionGracePeriodSeconds) ||
+        object.metadata.deletionGracePeriodSeconds == oldObject.metadata.deletionGracePeriodSeconds) &&
+      has(oldObject.metadata.finalizers) &&
+      oldObject.metadata.finalizers.filter(f, f == 'foregroundDeletion').size() == 1 &&
+      (has(object.metadata.finalizers) ? object.metadata.finalizers : []) ==
+        oldObject.metadata.finalizers.filter(f, f != 'foregroundDeletion'))
