@@ -1546,17 +1546,17 @@ data:
   ballista.chartVersion: 0.4.1-rc.2
   ballista.version: 0.4.1-rc.2
   batch-predictor.version: 0.14.0-rc.2
-  compositionVersion: 0.38.0-rc.2
-  data-job.version: 0.15.0-rc.1
+  compositionVersion: 0.38.0-rc.3
+  data-job.version: 0.15.0-rc.2
   serving.version: 0.14.0-rc.2
-  trainer.version: 0.18.0-rc.2
+  trainer.version: 0.18.0-rc.3
   web-api.version: 0.37.0-rc.2
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-component-versions
   namespace: prokrust-system
 ---
@@ -2343,7 +2343,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-license-metrics
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-license-metrics
   namespace: prokrust-system
 spec:
@@ -2482,7 +2482,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-application-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-application-controller
   namespace: prokrust-system
 spec:
@@ -2551,7 +2551,7 @@ spec:
         - name: PROKRUST_LICENSE_METRICS_ADDRESS
           value: '[::]:8082'
         - name: RP_PRODUCER_PROVENANCE
-          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:b97d9d3440bf7cae2f77170dd5ccbe81eba6bd21c5af45992ebe18a2cde771fb","ar.prokrust.io/prokrust/batch-predictor@sha256:fbdd37c3cd46c9abc10d9c3c5cea9fc375bd6da0b1b37857aa8fbe35bfe758f4"],"version":"0.14.0-rc.2"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:92b0704ae46073f26b5be132709a240034bd9064f7119b06d839dcd1bd95b55b"],"version":"0.15.0-rc.1"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:2b8d9f97389aaa42ff7f30c4c9ba5e06a073fe03df9f705691d35df924534ced","ar.prokrust.io/prokrust/trainer@sha256:9e4535fd47786722f4c06a824760dcd45a7ce5412a7e17eab917d363af2fc684"],"version":"0.18.0-rc.2"}}'
+          value: '{"batchPredictor":{"images":["ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:b97d9d3440bf7cae2f77170dd5ccbe81eba6bd21c5af45992ebe18a2cde771fb","ar.prokrust.io/prokrust/batch-predictor@sha256:fbdd37c3cd46c9abc10d9c3c5cea9fc375bd6da0b1b37857aa8fbe35bfe758f4"],"version":"0.14.0-rc.2"},"dataJob":{"images":["ar.prokrust.io/prokrust/data-job@sha256:f49ebd5a627040bc48ff24365cd04df365d42135b8fd84bb89075d731c70faf1"],"version":"0.15.0-rc.2"},"trainer":{"images":["ar.prokrust.io/prokrust/trainer-cuda@sha256:17bb9d15843c7bb964621198030e111ff06bfa3cd758b51603b7cf146faed4ba","ar.prokrust.io/prokrust/trainer@sha256:44291021751e5ba3c17e8645ac6777d91c6407dc485c2b2867e7284fed8ada76"],"version":"0.18.0-rc.3"}}'
         - name: PROKRUST_ARGO_CONTROLLER_USERNAME
           value: system:serviceaccount:argo:argo
         - name: PROKRUST_WORKFLOW_SCHEDULING_PROFILE
@@ -2710,7 +2710,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-ballista-cluster-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-ballista-cluster-controller
   namespace: prokrust-system
 spec:
@@ -5704,12 +5704,15 @@ spec:
   validations:
   - expression: |-
       (request.operation == 'UPDATE' &&
+
         request.userInfo.username == "system:serviceaccount:kserve:kserve-controller-manager" &&
         dyn(object).spec == dyn(oldObject).spec && object.metadata.ownerReferences == oldObject.metadata.ownerReferences) ||
       (request.userInfo.username == "system:serviceaccount:prokrust-system:prokrust-application-controller" &&
+
         has(object.metadata.ownerReferences) && object.metadata.ownerReferences.exists(r,
           r.apiVersion == 'ml.prokrust.ai/v1beta1' && r.kind == 'InferenceEndpoint' && r.controller)) ||
       (request.operation == 'UPDATE' && (!has(request.subResource) || request.subResource == '') &&
+
         request.userInfo.username == 'system:serviceaccount:kube-system:generic-garbage-collector' &&
         has(oldObject.metadata.deletionTimestamp) && oldObject.metadata.deletionTimestamp != null &&
         has(object.metadata.deletionTimestamp) && object.metadata.deletionTimestamp == oldObject.metadata.deletionTimestamp &&
@@ -6485,7 +6488,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-aws-auth
   namespace: prokrust-system
 spec:
@@ -6508,7 +6511,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-ballista-controller-egress
   namespace: prokrust-system
 spec:
@@ -6583,7 +6586,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-gcp-control-plane-egress
   namespace: prokrust-system
 spec:
@@ -6696,7 +6699,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: prokrust-operator-egress
   namespace: prokrust-system
 spec:
@@ -7070,7 +7073,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.2
+    helm.sh/chart: prokrust-system-0.38.0-rc.3
   name: default
   namespace: prokrust-system
 spec:
