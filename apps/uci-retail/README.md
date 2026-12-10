@@ -66,6 +66,4 @@ The snapshot verifies all four source reads and materializes the graph.
 A full sync can incur CPU and storage costs. It does not start training,
 predictions or an inference endpoint. Demo validates a pinned ServingRuntime
 for every workspace. The controller can read this template and watch
-InferenceServices here. For private parity testing, the controller can also
-apply only the named `uci-identity-1209-probe` InferenceService. Remove this
-permission after the test.
+InferenceServices here, with no permission to create or patch them.
