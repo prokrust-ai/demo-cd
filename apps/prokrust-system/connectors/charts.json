@@ -1,0 +1,32 @@
+{
+  "connector-bigquery": {
+    "archiveSha256": "5f53698d172eb6aa7875af6e79881a9189a7746a39fd113970d702c69ff58ee5",
+    "ociDigest": "sha256:fdeae4eeb8961fcc96a51144cf2c3638aedbd43a6146625eaed37bd6d33fe71f",
+    "version": "1.7.0-rc.1"
+  },
+  "connector-gcs": {
+    "archiveSha256": "7cd1e7181b6377c90fbb8134533da8f1027d2493b2ab1f34645239eab5eab65d",
+    "ociDigest": "sha256:2b75c5d9479ae6346cc6a0ce212be9ccb587a0fd5c349684e6d48483fcd3aa33",
+    "version": "1.6.0-rc.1"
+  },
+  "connector-iceberg": {
+    "archiveSha256": "cc7b981297a601325b685af5bbfa3d657be829bf560637ad75147880bd1cee76",
+    "ociDigest": "sha256:5e5637042c2415c5cbf8e0b0e1d464dd933f29a6c20be73e82894422945dee6f",
+    "version": "1.6.0-rc.1"
+  },
+  "connector-paimon": {
+    "archiveSha256": "d51d34a4448d03fb59828bfe19dc0d1fe3f0cf9188f007664dc21f4e37851a3b",
+    "ociDigest": "sha256:6f01d4b3e8b15bb152c5058bd93217753ec1eceba2bbe5aefe27003c0128606d",
+    "version": "1.6.0-rc.1"
+  },
+  "connector-s3": {
+    "archiveSha256": "4df3667275622b873472418330eba03fbb8c4a07a57666aea2f5212924bca811",
+    "ociDigest": "sha256:4fa750051b46ce2103a5cea3359dbf73e0154565d829fee76b0f71b1565f61aa",
+    "version": "1.6.0-rc.1"
+  },
+  "connector-synthetic": {
+    "archiveSha256": "e78e407567e78f8eb55ad15ef7de9475f3fbf0ff2d69ebd856b48e08e1a6eaff",
+    "ociDigest": "sha256:bf91819f023cc9c63fd3f97163c766066425ec871e3086fd56e7230fbf44ac7b",
+    "version": "1.6.0-rc.1"
+  }
+}

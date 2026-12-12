@@ -23,10 +23,19 @@ python3 scripts/select_release.py apply /path/to/selection.json
 Review `release.json`, the four Kustomizations and the System values together.
 The CRDs, System and both workspaces use one version. Update any connector chart
 versions separately in the System Kustomization. Include the corresponding
-verified connector images in the same selection.
+verified connector images in the same selection. After changing connector
+versions, run the following command with Helm and Cosign available.
 
-The render workflow downloads each core chart once, checks its OCI digest and
-archive hash against `release.json`, and renders the verified local copies.
+```sh
+python3 scripts/select_release.py pin-connectors apps
+```
+
+This verifies each connector chart against the central publication workflow
+identity and updates `apps/prokrust-system/connectors/charts.json` only after
+all signatures pass. Review those independent pins with the image selection.
+
+The render workflow downloads each chart once, checks its OCI digest and
+archive hash against the reviewed pins, and renders the verified local copies.
 It checks rendered controller settings, workspace runtime locks, runtime images
 and connector registrations against the selection. These consistency checks
 require a selection verified independently before review. They start with the
