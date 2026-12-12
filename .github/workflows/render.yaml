@@ -33,7 +33,10 @@ jobs:
         run: |
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
+          python3 -m venv "$scratch/preflight"
+          "$scratch/preflight/bin/python" -m pip install PyYAML==6.0.3
           cp -R apps "$scratch/apps"
+          "$scratch/preflight/bin/python" scripts/select_release.py prepare "$scratch/apps"
           mkdir -p "$scratch/generated"
           touch "$scratch/generated/.gitkeep"
 
@@ -45,12 +48,11 @@ jobs:
               > "$scratch/generated/$app/manifests.yaml"
           done
 
-          python3 -m venv "$scratch/preflight"
-          "$scratch/preflight/bin/python" -m pip install PyYAML==6.0.3
           "$scratch/preflight/bin/python" -m unittest discover -s tests
+          "$scratch/preflight/bin/python" scripts/select_release.py check "$scratch/generated"
           "$scratch/preflight/bin/python" scripts/check_app_project.py --generated "$scratch/generated"
 
-          # Replace outputs only after render and project validation succeed.
+          # Replace outputs only after the release and project checks pass.
           rm -rf generated
           mv "$scratch/generated" generated
 
