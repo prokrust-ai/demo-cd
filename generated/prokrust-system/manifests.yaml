@@ -1546,7 +1546,7 @@ data:
   ballista.chartVersion: 0.4.1-rc.2
   ballista.version: 0.4.1-rc.2
   batch-predictor.version: 0.14.0-rc.2
-  compositionVersion: 0.38.0-rc.3
+  compositionVersion: 0.39.0-rc.1
   data-job.version: 0.15.0-rc.2
   serving.version: 0.14.0-rc.2
   trainer.version: 0.18.0-rc.3
@@ -1556,7 +1556,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-component-versions
   namespace: prokrust-system
 ---
@@ -2343,7 +2343,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-license-metrics
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-license-metrics
   namespace: prokrust-system
 spec:
@@ -2482,7 +2482,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-application-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-application-controller
   namespace: prokrust-system
 spec:
@@ -2508,6 +2508,8 @@ spec:
         - --namespace
         - $(RP_POD_NAMESPACE)
         env:
+        - name: PROKRUST_RELEASE_VERIFICATION
+          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0","trustDigest":"sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6","trustRevision":1,"version":"0.39.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272"}'
         - name: RP_PROFILING_ENABLED
           value: "true"
         - name: RP_PROFILING_BACKEND_URL
@@ -2584,7 +2586,7 @@ spec:
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
         - name: RP_ARTIFACT_AUTH_MODE
           value: workload-identity
-        image: ar.prokrust.io/prokrust/operator@sha256:985bafbcd99b4b42f041d6ae562fdd807047dbdd1fe6501a946bd07095209f94
+        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2622,6 +2624,9 @@ spec:
             - ALL
           readOnlyRootFilesystem: true
         volumeMounts:
+        - mountPath: /var/run/prokrust-release
+          name: release-evidence
+          readOnly: true
         - mountPath: /etc/prokrust/connectors/bigquery
           name: connector-registry-0
           readOnly: true
@@ -2666,6 +2671,13 @@ spec:
         operator: Equal
         value: arm64
       volumes:
+      - name: release-evidence
+        secret:
+          items:
+          - key: evidence.json
+            path: evidence.json
+          optional: true
+          secretName: prokrust-release-evidence-a26f6c14a6da
       - configMap:
           name: prokrust-connector-bigquery-registry
           optional: true
@@ -2710,7 +2722,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-ballista-cluster-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-ballista-cluster-controller
   namespace: prokrust-system
 spec:
@@ -2736,6 +2748,8 @@ spec:
         - --namespace
         - $(RP_POD_NAMESPACE)
         env:
+        - name: PROKRUST_RELEASE_VERIFICATION
+          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0","trustDigest":"sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6","trustRevision":1,"version":"0.39.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272"}'
         - name: PROKRUST_CONNECTORS_ENABLED
           value: "true"
         - name: AWS_REGION
@@ -2770,7 +2784,7 @@ spec:
           value: irsa
         - name: RP_ARTIFACT_AWS_ROLE_ARN
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
-        image: ar.prokrust.io/prokrust/operator@sha256:985bafbcd99b4b42f041d6ae562fdd807047dbdd1fe6501a946bd07095209f94
+        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2802,6 +2816,9 @@ spec:
             - ALL
           readOnlyRootFilesystem: true
         volumeMounts:
+        - mountPath: /var/run/prokrust-release
+          name: release-evidence
+          readOnly: true
         - mountPath: /tmp
           name: tmp
       nodeSelector:
@@ -2822,6 +2839,13 @@ spec:
         operator: Equal
         value: arm64
       volumes:
+      - name: release-evidence
+        secret:
+          items:
+          - key: evidence.json
+            path: evidence.json
+          optional: true
+          secretName: prokrust-release-evidence-a26f6c14a6da
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -6314,7 +6338,7 @@ spec:
           value: argocd
         - name: PROKRUST_UNINSTALL_ARGO_APPLICATION
           value: prokrust-system
-        image: ar.prokrust.io/prokrust/operator@sha256:985bafbcd99b4b42f041d6ae562fdd807047dbdd1fe6501a946bd07095209f94
+        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
         imagePullPolicy: IfNotPresent
         name: deactivate
         resources:
@@ -6488,7 +6512,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-aws-auth
   namespace: prokrust-system
 spec:
@@ -6511,7 +6535,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-ballista-controller-egress
   namespace: prokrust-system
 spec:
@@ -6586,7 +6610,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-gcp-control-plane-egress
   namespace: prokrust-system
 spec:
@@ -6699,7 +6723,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: prokrust-operator-egress
   namespace: prokrust-system
 spec:
@@ -7073,7 +7097,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.38.0-rc.3
+    helm.sh/chart: prokrust-system-0.39.0-rc.1
   name: default
   namespace: prokrust-system
 spec:
@@ -7588,6 +7612,8 @@ webhooks:
         (has(object.metadata.ownerReferences) && object.metadata.ownerReferences.exists(r,
           (r.apiVersion == 'argoproj.io/v1alpha1' && r.kind == 'Workflow') ||
           (r.apiVersion == 'batch/v1' && r.kind == 'Job'))) ||
+        (request.kind.kind == 'Pod' && has(object.metadata.labels) &&
+          'prokrust.ai/connector-uid' in object.metadata.labels) ||
         (has(object.metadata.labels) && 'prokrust.ai/component' in object.metadata.labels &&
           object.metadata.labels['prokrust.ai/component'] == 'source-inspection')))
       || (request.kind.kind == 'Pod' && has(object.spec) &&
@@ -7620,6 +7646,8 @@ webhooks:
         (has(oldObject.metadata.ownerReferences) && oldObject.metadata.ownerReferences.exists(r,
           (r.apiVersion == 'argoproj.io/v1alpha1' && r.kind == 'Workflow') ||
           (r.apiVersion == 'batch/v1' && r.kind == 'Job'))) ||
+        (request.kind.kind == 'Pod' && has(oldObject.metadata.labels) &&
+          'prokrust.ai/connector-uid' in oldObject.metadata.labels) ||
         (has(oldObject.metadata.labels) && 'prokrust.ai/component' in oldObject.metadata.labels &&
           oldObject.metadata.labels['prokrust.ai/component'] == 'source-inspection')))
       || (request.kind.kind == 'Pod' && request.operation == 'UPDATE' && has(oldObject.spec) &&

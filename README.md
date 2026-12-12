@@ -9,6 +9,31 @@ using `--enable-helm --helm-kube-version 1.35.0`. Generated changes are committe
 to the same branch. Fork and Dependabot PRs must include generated changes because
 their workflow tokens are read-only.
 
+## Select a release
+
+Start with a verified, public selection file for one release and the connector
+images used by this installation. Keep the evidence bundle outside Git. Provision
+its immutable Secret in `prokrust-system` with key `evidence.json` under the name
+in `releaseVerification.evidenceSecret` before syncing System.
+
+```sh
+python3 scripts/select_release.py apply /path/to/selection.json
+```
+
+Review `release.json`, the four Kustomizations and the System values together.
+The CRDs, System and both workspaces use one version. Update any connector chart
+versions separately in the System Kustomization. Include the corresponding
+verified connector images in the same selection.
+
+The render workflow downloads each core chart once, checks its OCI digest and
+archive hash against `release.json`, and renders the verified local copies.
+It checks rendered controller settings, workspace runtime locks, runtime images
+and connector registrations against the selection. These consistency checks
+require a selection verified independently before review. They start with the
+first selected release. The workflow never reads cluster credentials or evidence.
+
+## Validate the destination
+
 The render check validates resource kinds and destinations against the Demo
 offline policy in `.github/demo-app-project.yaml`. GitHub Actions reads this file
 without cluster access. Only the private Demo infrastructure repository deploys

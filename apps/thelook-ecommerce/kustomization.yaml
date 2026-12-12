@@ -9,7 +9,7 @@ resources:
 helmCharts:
 - name: prokrust-workspace
   repo: oci://ar.prokrust.io/charts
-  version: 0.31.0-rc.3
+  version: 0.39.0-rc.1
   releaseName: thelook-ecommerce
   namespace: thelook-ecommerce
   valuesFile: values.yaml
