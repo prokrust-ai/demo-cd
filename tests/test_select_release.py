@@ -69,11 +69,19 @@ class SelectionTest(unittest.TestCase):
             archives[name] = package(name, self.s["version"])
             pins["archiveSha256"] = hashlib.sha256(archives[name]).hexdigest()
 
+        versions = release.connector_versions(release.sources(self.apps, self.s, updating=True))
+        for name, version in versions.items():
+            archives[name] = package(name, version)
+
         def helm(args, **kwargs):
+            if args[0] == "cosign":
+                self.assertIn("--certificate-identity", args)
+                self.assertTrue(args[-1].endswith("@" + DIGEST))
+                return subprocess.CompletedProcess(args, 0)
             name = args[2].split("/")[-1]
             self.assertEqual(args[:5], ["helm", "pull", f"{release.CHARTS}/{name}",
-                                       "--version", self.s["version"]])
-            path = Path(args[-1]) / f"{name}-{self.s['version']}.tgz"
+                                       "--version", versions.get(name, self.s["version"])])
+            path = Path(args[-1]) / f"{name}-{args[4]}.tgz"
             path.write_bytes(archives[name])
             return subprocess.CompletedProcess(args, 0, "", "Digest: " + DIGEST + "\n")
 
@@ -84,15 +92,34 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "release.json").read_text()), self.s)
         self.assertEqual(yaml.safe_load(system.read_text())["helmCharts"][1:], original)
         with patch.object(subprocess, "run", side_effect=helm) as run:
+            release.pin_connectors(self.apps, self.s)
+            self.assertEqual(run.call_count, 2 * len(versions))
+            run.reset_mock()
             release.prepare(self.apps, self.s)
-            self.assertEqual(run.call_count, 3)
+            self.assertEqual(run.call_count, 3 + len(versions))
         for app, name in release.APPS.items():
             metadata = self.apps / app / "charts" / name / "Chart.yaml"
             self.assertEqual(yaml.safe_load(metadata.read_text())["version"], self.s["version"])
             chart = yaml.safe_load(release.source(self.apps, app).read_text())["helmCharts"][0]
             self.assertNotIn("repo", chart)
             self.assertNotIn("version", chart)
-        self.assertEqual(yaml.safe_load(system.read_text())["helmCharts"][1:], original)
+        for chart, old in zip(yaml.safe_load(system.read_text())["helmCharts"][1:], original, strict=True):
+            self.assertEqual(chart, {k: v for k, v in old.items() if k not in {"repo", "version"}})
+            path = system.parent / "charts" / chart["name"] / "Chart.yaml"
+            self.assertEqual(yaml.safe_load(path.read_bytes())["version"], old["version"])
+
+    def test_connector_verification_failure_keeps_previous_pins(self):
+        release.apply(self.root, self.s)
+        path = release.connector_lock(self.apps)
+        path.write_text("{}")
+        with patch.object(subprocess, "run", side_effect=[
+                subprocess.CompletedProcess([], 0, "Digest: " + DIGEST, ""),
+                subprocess.CalledProcessError(1, "cosign")]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                release.pin_connectors(self.apps, self.s)
+        self.assertEqual(path.read_text(), "{}")
+        with self.assertRaisesRegex(ValueError, "Connector chart set"):
+            release.prepare(self.apps, self.s)
 
     def test_reject_mixed_or_unverified_inputs(self):
         mutations = [

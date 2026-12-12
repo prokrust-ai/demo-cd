@@ -133,20 +133,60 @@ def pull(directory, name, version, pins):
     require(metadata["name"] == name and metadata["version"] == version, f"{name} metadata mismatch")
 
 
+def connector_lock(apps):
+    return apps / "prokrust-system" / "connectors" / "charts.json"
+
+
+def connector_versions(specs):
+    return {chart["name"]: chart["version"] for chart in specs["prokrust-system"]["helmCharts"]
+            if chart["name"].startswith("connector-")}
+
+
+def pin_connectors(apps, s):
+    versions = connector_versions(sources(apps, s))
+    verified = {}
+    for name, version in sorted(versions.items()):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            result = subprocess.run(["helm", "pull", f"{CHARTS}/{name}", "--version", version,
+                                     "--destination", temp], capture_output=True, text=True,
+                                    timeout=120, check=True)
+            digests = re.findall(r"^Digest: (\S+)$", result.stdout + "\n" + result.stderr, re.M)
+            require(len(digests) == 1 and re.fullmatch(DIGEST, digests[0]), "Missing OCI digest")
+            digest = digests[0]
+            ref = f"{CHARTS.removeprefix('oci://')}/{name}@{digest}"
+            subprocess.run(["cosign", "verify", "--certificate-identity",
+                            "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main",
+                            "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com", ref],
+                           check=True, timeout=120, stdout=subprocess.DEVNULL)
+            archive = directory / f"{name}-{version}.tgz"
+            verified[name] = {"version": version, "ociDigest": digest,
+                              "archiveSha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
+    connector_lock(apps).write_text(json.dumps(verified, indent=2, sort_keys=True) + "\n")
+
+
 def prepare(apps, s):
     specs = sources(apps, s)
+    connectors = json.loads(connector_lock(apps).read_text())
+    versions = connector_versions(specs)
+    require(set(connectors) == set(versions), "Connector chart set mismatch")
+    for name, pins in connectors.items():
+        require(set(pins) == {"ociDigest", "archiveSha256", "version"}
+                and pins["version"] == versions[name] and re.fullmatch(DIGEST, pins["ociDigest"])
+                and re.fullmatch(HASH, pins["archiveSha256"]), f"Invalid connector chart pins for {name}")
     with tempfile.TemporaryDirectory() as scratch:
         directory = Path(scratch)
         for name, pins in s["charts"].items():
             pull(directory, name, s["version"], pins)
-        for app, name in APPS.items():
-            # Use the verified bytes for both workspaces. Leave connector selections independent.
-            spec = specs[app]
-            chart = next(c for c in spec["helmCharts"] if c["name"] == name)
-            del chart["repo"], chart["version"]
+        for name, pins in connectors.items():
+            pull(directory, name, pins["version"], pins)
+        for app, spec in specs.items():
             home = apps / app / "charts"
             home.mkdir(exist_ok=False)
-            shutil.copytree(directory / name, home / name)
+            for chart in spec["helmCharts"]:
+                name = chart["name"]
+                del chart["repo"], chart["version"]
+                shutil.copytree(directory / name, home / name)
             source(apps, app).write_text(yaml.safe_dump(spec, sort_keys=False))
 
 
@@ -239,7 +279,7 @@ def check(apps, generated, s):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("apply", "prepare", "check"))
+    parser.add_argument("command", choices=("apply", "pin-connectors", "prepare", "check"))
     parser.add_argument("path", type=Path, help="Selection file, scratch apps, or rendered apps")
     args = parser.parse_args()
     if args.command == "apply":
@@ -252,7 +292,9 @@ def main():
         return
     s = json.loads(selection.read_text())
     validate(s)
-    if args.command == "prepare":
+    if args.command == "pin-connectors":
+        pin_connectors(args.path, s)
+    elif args.command == "prepare":
         require(args.path.resolve() != Path("apps").resolve(), "Use a scratch copy of apps/")
         prepare(args.path, s)
     else:
