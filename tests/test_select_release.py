@@ -142,7 +142,7 @@ class SelectionTest(unittest.TestCase):
                 run.assert_called_once_with([
                     "cosign", "verify", "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com",
                     "--certificate-identity",
-                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.0",
+                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.1",
                     "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={DIGEST}",
