@@ -133,6 +133,14 @@ class SelectionTest(unittest.TestCase):
                                  "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main")
                 self.assertEqual(command[-1], f"ar.prokrust.io/charts/{name}@{digest}")
 
+    def test_only_the_exact_synthetic_pilot_uses_the_first_product_signer(self):
+        name, version, digest = release.PILOT_CHART
+        with patch.object(subprocess, "run") as run:
+            release.verify_connector_chart(name, version, digest, image(name))
+            command = run.call_args.args[0]
+            self.assertEqual(command[command.index("--certificate-identity") + 1],
+                             "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.1")
+
     def test_product_signer_binds_caller_tag_and_selected_image(self):
         chart_digest = "sha256:" + "2" * 64
         for name, version in [("connector-synthetic", "1.6.0-rc.3"), ("connector-bigquery", "1.7.0"),
@@ -142,7 +150,7 @@ class SelectionTest(unittest.TestCase):
                 run.assert_called_once_with([
                     "cosign", "verify", "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com",
                     "--certificate-identity",
-                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.1",
+                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.2",
                     "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={DIGEST}",
