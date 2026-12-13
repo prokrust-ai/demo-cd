@@ -134,7 +134,7 @@ class SelectionTest(unittest.TestCase):
                 self.assertEqual(command[-1], f"ar.prokrust.io/charts/{name}@{digest}")
 
     def test_only_stable_v1_tags_of_the_product_publisher_match(self):
-        workflow = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@"
+        workflow = "https://github.com/prokrust-ai/github-workflows/.github/workflows/publish.yml@"
         for tag in ("v1.0.1", "v1.0.4", "v1.12.34"):
             self.assertRegex(workflow + "refs/tags/" + tag, release.PRODUCT_SIGNER_PATTERN)
         valid = workflow + "refs/tags/v1.0.4"
@@ -142,9 +142,21 @@ class SelectionTest(unittest.TestCase):
                         valid.replace("prokrust-ai", "fork"), valid.replace("github.com", "githubXcom"),
                         valid.replace("publish.yml", "another.yml"), valid.replace("tags", "heads"),
                         valid.replace("v1.0.4", "v1"), valid.replace("v1.0.4", "v1.01.4"),
-                        valid.replace("v1.0.4", "v2.0.0")):
+                        valid.replace("v1.0.4", "v2.0.0"), valid.replace("github-workflows", "connector-releases")):
             with self.subTest(identity=invalid):
                 self.assertNotRegex(invalid, release.PRODUCT_SIGNER_PATTERN)
+
+    def test_pre_rename_signer_is_limited_to_known_chart_digests(self):
+        self.assertEqual(len(release.PRE_RENAME_TAGS), 7)
+        for digest, tag in release.PRE_RENAME_TAGS.items():
+            with self.subTest(digest=digest), patch.object(subprocess, "run") as run:
+                release.verify_connector_chart("connector-synthetic", "1.6.0", digest, image("connector-synthetic"))
+                cmd = run.call_args.args[0]
+                self.assertEqual(cmd[cmd.index("--certificate-identity") + 1],
+                                 f"https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/{tag}")
+                self.assertIn("--certificate-github-workflow-repository", cmd)
+                self.assertIn("--certificate-github-workflow-ref", cmd)
+                self.assertIn(f"imageDigest={DIGEST}", cmd)
 
     def test_product_signer_binds_caller_tag_and_selected_image(self):
         chart_digest = "sha256:" + "2" * 64
