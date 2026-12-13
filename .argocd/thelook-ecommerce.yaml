@@ -18,6 +18,8 @@ spec:
     namespace: thelook-ecommerce
   syncPolicy:
     managedNamespaceMetadata:
+      labels:
+        secrets.prokrust.io/aws-demo: "true"
       annotations:
         prokrust.ai/workspace-title: TheLook Ecommerce
     syncOptions:
