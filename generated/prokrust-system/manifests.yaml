@@ -1701,8 +1701,8 @@ data:
       ]
     }
   descriptor.json: |
-    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"google.sources.prokrust.ai/v1beta1","kind":"BigQueryConnection","plural":"bigqueryconnections","schema":{"file":"connection-v1.json","sha256":"sha256:a3f00e768a032bdc4c1e8c296fe4cf51f700be88550b31d4011fc9214e1d1eb7"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/bigquery","providerMajor":1,"release":"1.7.0-rc.2","runtimeImages":[{"digest":"sha256:7687a2c343bf5e56990e0a9027556c9fd95dd859253d3a506ccb7234b6be1212","role":"runtime"},{"digest":"sha256:7687a2c343bf5e56990e0a9027556c9fd95dd859253d3a506ccb7234b6be1212","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:deda40edb62827f121d1b9784319fd9b6790902310255cf2c48af75e50dc3100"}],"ui":{"displayName":"Google BigQuery"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:547a0a8782e041621959323e0372acb1d8df1a97ef6893b933aae23de9146505"},"enabled":true,"id":"prokrust.ai/bigquery","release":"1.7.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"google.sources.prokrust.ai/v1beta1","kind":"BigQueryConnection","plural":"bigqueryconnections","schema":{"file":"connection-v1.json","sha256":"sha256:a3f00e768a032bdc4c1e8c296fe4cf51f700be88550b31d4011fc9214e1d1eb7"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/bigquery","providerMajor":1,"release":"1.7.0","runtimeImages":[{"digest":"sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5","role":"runtime"},{"digest":"sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:deda40edb62827f121d1b9784319fd9b6790902310255cf2c48af75e50dc3100"}],"ui":{"displayName":"Google BigQuery"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:f3602c245fbc951e679f93d8079d058f37713292e3e090af9ec27f1cf0d4772f"},"enabled":true,"id":"prokrust.ai/bigquery","release":"1.7.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {
       "type": "object",
@@ -1822,8 +1822,8 @@ data:
       ]
     }
   descriptor.json: |
-    {"capabilities":["browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget","versioned-membership"],"connectionKinds":[{"apiVersion":"google.sources.prokrust.ai/v1beta1","kind":"GCSConnection","plural":"gcsconnections","schema":{"file":"connection-v1.json","sha256":"sha256:97cce151e225a4423b80890ce6624ae6584df8d99d3f5dfd7c843be2d9a5f9c9"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/gcs","providerMajor":1,"release":"1.6.0-rc.2","runtimeImages":[{"digest":"sha256:f3aa26ff7a82b60fcfc7e1f5a77d40abcdbb8bac5873465e76ae6c9306880cdd","role":"runtime"},{"digest":"sha256:f3aa26ff7a82b60fcfc7e1f5a77d40abcdbb8bac5873465e76ae6c9306880cdd","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:0d2df14a4347ca4122632e4e37402c3853a97093f1a09f4a463474a146e8450e"}],"ui":{"displayName":"Google Cloud Storage"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:3aa53b8d5a2e1fa658813745c6a36e0e118c6fa414da52c96ce91e8fc2999695"},"enabled":true,"id":"prokrust.ai/gcs","release":"1.6.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget","versioned-membership"],"connectionKinds":[{"apiVersion":"google.sources.prokrust.ai/v1beta1","kind":"GCSConnection","plural":"gcsconnections","schema":{"file":"connection-v1.json","sha256":"sha256:97cce151e225a4423b80890ce6624ae6584df8d99d3f5dfd7c843be2d9a5f9c9"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/gcs","providerMajor":1,"release":"1.6.0","runtimeImages":[{"digest":"sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c","role":"runtime"},{"digest":"sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:0d2df14a4347ca4122632e4e37402c3853a97093f1a09f4a463474a146e8450e"}],"ui":{"displayName":"Google Cloud Storage"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:b0227a77af0cd26a1833758763cd7ad1ab03116b3c9bc8c577429f502cbdcfbe"},"enabled":true,"id":"prokrust.ai/gcs","release":"1.6.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {"type":"object","properties":{"kind":{"type":"string","enum":["prefix","object"]},"path":{"type":"string","maxLength":1024}},"required":["kind","path"],"additionalProperties":false}
 kind: ConfigMap
@@ -1976,8 +1976,8 @@ data:
       ]
     }
   descriptor.json: |
-    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","projection","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"apache.sources.prokrust.ai/v1beta1","kind":"IcebergConnection","plural":"icebergconnections","schema":{"file":"connection-v1.json","sha256":"sha256:ebb88cc18074d2516ca3c40f4cbc00a2efac1afa4ecdc8857b7ea0bbd9f6b331"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/iceberg","providerMajor":1,"release":"1.6.0-rc.2","runtimeImages":[{"digest":"sha256:0a68aefcd33d96d6a8ee4a0881f98dcd26f8d269447a9471dee9a3d5edaf8766","role":"runtime"},{"digest":"sha256:0a68aefcd33d96d6a8ee4a0881f98dcd26f8d269447a9471dee9a3d5edaf8766","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:022501059ec277779b0b0eb2afb7195366b656a5c8a21959e75a4580f16cdfce"}],"ui":{"displayName":"Apache Iceberg"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:e9327c76330586ae1f10f30215d34a9dff9643780dde76928f6adff2ab03568c"},"enabled":true,"id":"prokrust.ai/iceberg","release":"1.6.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","projection","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"apache.sources.prokrust.ai/v1beta1","kind":"IcebergConnection","plural":"icebergconnections","schema":{"file":"connection-v1.json","sha256":"sha256:ebb88cc18074d2516ca3c40f4cbc00a2efac1afa4ecdc8857b7ea0bbd9f6b331"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/iceberg","providerMajor":1,"release":"1.6.0","runtimeImages":[{"digest":"sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856","role":"runtime"},{"digest":"sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:022501059ec277779b0b0eb2afb7195366b656a5c8a21959e75a4580f16cdfce"}],"ui":{"displayName":"Apache Iceberg"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:6028f268241990d77d4c4d62d75a0af3bbdd53eed1c69f31aeed431bae54329a"},"enabled":true,"id":"prokrust.ai/iceberg","release":"1.6.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {
       "type": "object",
@@ -2170,8 +2170,8 @@ data:
       ]
     }
   descriptor.json: |
-    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","projection","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"apache.sources.prokrust.ai/v1beta1","kind":"PaimonConnection","plural":"paimonconnections","schema":{"file":"connection-v1.json","sha256":"sha256:670f4d9ea13c8c3e63f898d6bc9ddfbe918ca735fe63ca4f32569c3b43f980b7"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/paimon","providerMajor":1,"release":"1.6.0-rc.2","runtimeImages":[{"digest":"sha256:950dabff0d6b5ed0651f448b173a996cea7a78abd3e40e42754abf14d34edf13","role":"runtime"},{"digest":"sha256:950dabff0d6b5ed0651f448b173a996cea7a78abd3e40e42754abf14d34edf13","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:85d827bf44b4213e697ea49d863d60271510cf022cc1100362f3d2cc6b3b20d1"}],"ui":{"displayName":"Apache Paimon"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:9e6698f2da344e71c2e9ad04366b57d7f61f20f87a98bca871efbc147b66d13a"},"enabled":true,"id":"prokrust.ai/paimon","release":"1.6.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["atomic-source-snapshot","browse","inspect","logical-rows","probe","projection","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"apache.sources.prokrust.ai/v1beta1","kind":"PaimonConnection","plural":"paimonconnections","schema":{"file":"connection-v1.json","sha256":"sha256:670f4d9ea13c8c3e63f898d6bc9ddfbe918ca735fe63ca4f32569c3b43f980b7"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/paimon","providerMajor":1,"release":"1.6.0","runtimeImages":[{"digest":"sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7","role":"runtime"},{"digest":"sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:85d827bf44b4213e697ea49d863d60271510cf022cc1100362f3d2cc6b3b20d1"}],"ui":{"displayName":"Apache Paimon"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:c2d6b73d81c289c53dffd8dcb5d72ce49761e3e2e0e4a78430c66f2b054a324d"},"enabled":true,"id":"prokrust.ai/paimon","release":"1.6.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {
       "type": "object",
@@ -2216,8 +2216,8 @@ data:
   connection-v1.json: |
     {"type":"object","properties":{"placementTemplateRef":{"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string","minLength":1,"maxLength":63,"pattern":"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"}}},"bucket":{"type":"string","minLength":3,"maxLength":63,"pattern":"^[a-z0-9][a-z0-9.-]*[a-z0-9]$"},"region":{"type":"string","minLength":3,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"prefix":{"type":"string","maxLength":1024},"bucketOwner":{"type":"string","pattern":"^[0-9]{12}$"},"expectedPrincipalArn":{"type":"string","minLength":20,"maxLength":2048},"credentialsSecretRef":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":253,"pattern":"^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$"}},"required":["name"],"additionalProperties":false}},"required":["bucket","region","prefix","bucketOwner","expectedPrincipalArn","credentialsSecretRef"],"additionalProperties":false}
   descriptor.json: |
-    {"capabilities":["browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget","versioned-membership"],"connectionKinds":[{"apiVersion":"aws.sources.prokrust.ai/v1beta1","kind":"S3Connection","plural":"s3connections","schema":{"file":"connection-v1.json","sha256":"sha256:09abe49c627dad659d15bffc4098539033a59cc6230d6bc0dc22f892118eb916"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/s3","providerMajor":1,"release":"1.6.0-rc.2","runtimeImages":[{"digest":"sha256:cfaec193be239e0c73f61379584deb6cf3482743fff190c7fa749881a2e6f739","role":"runtime"},{"digest":"sha256:cfaec193be239e0c73f61379584deb6cf3482743fff190c7fa749881a2e6f739","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:0d2df14a4347ca4122632e4e37402c3853a97093f1a09f4a463474a146e8450e"}],"ui":{"displayName":"Amazon S3"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:90377a462c50eff2a25696bbd37e63eea12c7d1b3b503ad4c5cdb5fe716ae019"},"enabled":true,"id":"prokrust.ai/s3","release":"1.6.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget","versioned-membership"],"connectionKinds":[{"apiVersion":"aws.sources.prokrust.ai/v1beta1","kind":"S3Connection","plural":"s3connections","schema":{"file":"connection-v1.json","sha256":"sha256:09abe49c627dad659d15bffc4098539033a59cc6230d6bc0dc22f892118eb916"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/s3","providerMajor":1,"release":"1.6.0","runtimeImages":[{"digest":"sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d","role":"runtime"},{"digest":"sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:0d2df14a4347ca4122632e4e37402c3853a97093f1a09f4a463474a146e8450e"}],"ui":{"displayName":"Amazon S3"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:e4c2af8f9da36e65b6d70b4242a5698634556964731b376ee199435a25b6a997"},"enabled":true,"id":"prokrust.ai/s3","release":"1.6.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {"type":"object","properties":{"kind":{"type":"string","enum":["prefix","object"]},"path":{"type":"string","maxLength":1024}},"required":["kind","path"],"additionalProperties":false}
 kind: ConfigMap
@@ -2230,8 +2230,8 @@ data:
   connection-v1.json: |
     {"type":"object","properties":{"placementTemplateRef":{"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string","minLength":1,"maxLength":63,"pattern":"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"}}},"seed":{"type":"integer","minimum":0,"maximum":999999},"partitions":{"type":"integer","minimum":1,"maximum":100000},"rowsPerPartition":{"type":"integer","minimum":0,"maximum":100000}},"required":["seed","partitions","rowsPerPartition"],"additionalProperties":false}
   descriptor.json: |
-    {"capabilities":["atomic-source-snapshot","browse","inspect","original-files","probe","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"sources.prokrust.ai/v1beta1","kind":"SyntheticConnection","plural":"syntheticconnections","schema":{"file":"connection-v1.json","sha256":"sha256:c285f4c11553d13a7813d96a1c9e7a181b45dcd24e98a5f1631bd176f472f49d"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/synthetic","providerMajor":1,"release":"1.6.0-rc.2","runtimeImages":[{"digest":"sha256:d89f308c0cb6b0073f1a683ebe54a7280d6798bfc17578ba7c5eae5768e4286d","role":"runtime"},{"digest":"sha256:d89f308c0cb6b0073f1a683ebe54a7280d6798bfc17578ba7c5eae5768e4286d","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:f2bc86898d3d2d182032758d99f06eb270cbc5b68b30e469b5b9b82461d2d07b"}],"ui":{"displayName":"Synthetic Events"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:c26aa3890cc5cb16a98a30ad8e8a79cb2c50a6f26ca90417c14626dbe01db631"},"enabled":true,"id":"prokrust.ai/synthetic","release":"1.6.0-rc.2","tlsProfile":"installation-ca"}'
+    {"capabilities":["atomic-source-snapshot","browse","inspect","original-files","probe","source-byte-budget","source-request-budget","source-row-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"sources.prokrust.ai/v1beta1","kind":"SyntheticConnection","plural":"syntheticconnections","schema":{"file":"connection-v1.json","sha256":"sha256:c285f4c11553d13a7813d96a1c9e7a181b45dcd24e98a5f1631bd176f472f49d"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/synthetic","providerMajor":1,"release":"1.6.0","runtimeImages":[{"digest":"sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d","role":"runtime"},{"digest":"sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:f2bc86898d3d2d182032758d99f06eb270cbc5b68b30e469b5b9b82461d2d07b"}],"ui":{"displayName":"Synthetic Events"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:4df0f4255761cca46fc8ba129258c3c4c7072a040769da4d60f27b4c83ed6510"},"enabled":true,"id":"prokrust.ai/synthetic","release":"1.6.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {"type":"object","properties":{"dataset":{"type":"string","const":"events"}},"required":["dataset"],"additionalProperties":false}
 kind: ConfigMap
@@ -2282,7 +2282,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:547a0a8782e041621959323e0372acb1d8df1a97ef6893b933aae23de9146505","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"2001:4860:4840::/45"}},{"ipBlock":{"cidr":"2607:f8b0::/32"}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":1,"release":"1.7.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"1Gi"},"requests":{"cpu":"100m","memory":"256Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-bigquery@sha256:7687a2c343bf5e56990e0a9027556c9fd95dd859253d3a506ccb7234b6be1212","runtimeNodeSelector":{"kubernetes.io/arch":"arm64","kubernetes.io/os":"linux"},"runtimeServiceAccountName":"prokrust-connector-runtime-bigquery","runtimeSourceTokenAudience":"https://iam.googleapis.com/projects/544249942092/locations/global/workloadIdentityPools/prokrust-demo-eks/providers/demo-eks","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:f3602c245fbc951e679f93d8079d058f37713292e3e090af9ec27f1cf0d4772f","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"2001:4860:4840::/45"}},{"ipBlock":{"cidr":"2607:f8b0::/32"}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":1,"release":"1.7.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"1Gi"},"requests":{"cpu":"100m","memory":"256Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-bigquery@sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5","runtimeNodeSelector":{"kubernetes.io/arch":"arm64","kubernetes.io/os":"linux"},"runtimeServiceAccountName":"prokrust-connector-runtime-bigquery","runtimeSourceTokenAudience":"https://iam.googleapis.com/projects/544249942092/locations/global/workloadIdentityPools/prokrust-demo-eks/providers/demo-eks","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-bigquery-settings
@@ -2290,7 +2290,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:3aa53b8d5a2e1fa658813745c6a36e0e118c6fa414da52c96ce91e8fc2999695","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-gcs@sha256:f3aa26ff7a82b60fcfc7e1f5a77d40abcdbb8bac5873465e76ae6c9306880cdd","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-gcs","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:b0227a77af0cd26a1833758763cd7ad1ab03116b3c9bc8c577429f502cbdcfbe","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-gcs@sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-gcs","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-gcs-settings
@@ -2298,7 +2298,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:e9327c76330586ae1f10f30215d34a9dff9643780dde76928f6adff2ab03568c","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"providerConfig":{"catalogEndpointPolicies":{}},"release":"1.6.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-iceberg@sha256:0a68aefcd33d96d6a8ee4a0881f98dcd26f8d269447a9471dee9a3d5edaf8766","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-iceberg","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:6028f268241990d77d4c4d62d75a0af3bbdd53eed1c69f31aeed431bae54329a","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"providerConfig":{"catalogEndpointPolicies":{}},"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-iceberg","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-iceberg-settings
@@ -2306,7 +2306,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:9e6698f2da344e71c2e9ad04366b57d7f61f20f87a98bca871efbc147b66d13a","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"providerConfig":{"catalogEndpointPolicies":{}},"release":"1.6.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-paimon@sha256:950dabff0d6b5ed0651f448b173a996cea7a78abd3e40e42754abf14d34edf13","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-paimon","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:c2d6b73d81c289c53dffd8dcb5d72ce49761e3e2e0e4a78430c66f2b054a324d","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"providerConfig":{"catalogEndpointPolicies":{}},"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-paimon@sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-paimon","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-paimon-settings
@@ -2314,7 +2314,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:90377a462c50eff2a25696bbd37e63eea12c7d1b3b503ad4c5cdb5fe716ae019","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"44.248.100.0/23"}},{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-s3@sha256:cfaec193be239e0c73f61379584deb6cf3482743fff190c7fa749881a2e6f739","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-s3","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:e4c2af8f9da36e65b6d70b4242a5698634556964731b376ee199435a25b6a997","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"44.248.100.0/23"}},{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-s3@sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-s3","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce","uci-retail"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-s3-settings
@@ -2322,7 +2322,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:c26aa3890cc5cb16a98a30ad8e8a79cb2c50a6f26ca90417c14626dbe01db631","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0-rc.2","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-synthetic@sha256:d89f308c0cb6b0073f1a683ebe54a7280d6798bfc17578ba7c5eae5768e4286d","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-synthetic","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:4df0f4255761cca46fc8ba129258c3c4c7072a040769da4d60f27b4c83ed6510","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-synthetic@sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-synthetic","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-synthetic-settings
@@ -2677,7 +2677,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-a8dc1080b715
+          secretName: prokrust-release-evidence-0adaa0fe25df
       - configMap:
           name: prokrust-connector-bigquery-registry
           optional: true
@@ -2845,7 +2845,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-a8dc1080b715
+          secretName: prokrust-release-evidence-0adaa0fe25df
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -2975,7 +2975,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: 4f331fb8f5ce947cac4e31e264e432c7cbf6a53700b8dd5d8daf5c078f6eeb56
+        prokrust.ai/settings-digest: fc6598361a588d014e84d243b00ea422ddc4e016bf67d882acc2a021c82eec29
       labels:
         app.kubernetes.io/name: prokrust-system-connector-bigquery
     spec:
@@ -2987,7 +2987,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-bigquery@sha256:7687a2c343bf5e56990e0a9027556c9fd95dd859253d3a506ccb7234b6be1212
+        image: ar.prokrust.io/prokrust/connector-bigquery@sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5
         name: controller
         resources:
           limits:
@@ -3042,7 +3042,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: 343f5b540b90d92f076eb12d82e83a182f9e11be577a41d546330113f7eeeacc
+        prokrust.ai/settings-digest: 35fbd6642f1e4416db2c4c556db62ea0253ae92ea3e4e8e894e6b49dab22623c
       labels:
         app.kubernetes.io/name: prokrust-system-connector-gcs
     spec:
@@ -3054,7 +3054,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-gcs@sha256:f3aa26ff7a82b60fcfc7e1f5a77d40abcdbb8bac5873465e76ae6c9306880cdd
+        image: ar.prokrust.io/prokrust/connector-gcs@sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c
         name: controller
         resources:
           limits:
@@ -3109,7 +3109,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: ff29f14a81c34302c3b7f42313e6b3cf10b8d9e0a3429ae409b476398d643627
+        prokrust.ai/settings-digest: cc1c7b57638e71bb60535062a1accc39ff2b3ed0b72cb949885f6f5d923234b3
       labels:
         app.kubernetes.io/name: prokrust-system-connector-iceberg
     spec:
@@ -3121,7 +3121,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-iceberg@sha256:0a68aefcd33d96d6a8ee4a0881f98dcd26f8d269447a9471dee9a3d5edaf8766
+        image: ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856
         name: controller
         resources:
           limits:
@@ -3176,7 +3176,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: 51aead5b80ac50f749c05f6cc66beb4d66dcc8fdfe0955384e4b50d79ffa8ed1
+        prokrust.ai/settings-digest: 9f433d9750624fd9ae2ed4c49610119e7193de7bb4b38d789de03c3c4f3bcbbf
       labels:
         app.kubernetes.io/name: prokrust-system-connector-paimon
     spec:
@@ -3188,7 +3188,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-paimon@sha256:950dabff0d6b5ed0651f448b173a996cea7a78abd3e40e42754abf14d34edf13
+        image: ar.prokrust.io/prokrust/connector-paimon@sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7
         name: controller
         resources:
           limits:
@@ -3243,7 +3243,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: f4eec52b5a636a4ceb4c9c0b6fbdc5b3820aa1719c6fa02409ccbc6c05145401
+        prokrust.ai/settings-digest: 32472578d9bfa2c25bda1068141dc480085f153b297485ddfa718ff3d2cf26fa
       labels:
         app.kubernetes.io/name: prokrust-system-connector-s3
     spec:
@@ -3255,7 +3255,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-s3@sha256:cfaec193be239e0c73f61379584deb6cf3482743fff190c7fa749881a2e6f739
+        image: ar.prokrust.io/prokrust/connector-s3@sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d
         name: controller
         resources:
           limits:
@@ -3310,7 +3310,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: 2eed1800ff71ada65cad0fee7bab324deba424c9ca83e3061783a77ce6cce5ca
+        prokrust.ai/settings-digest: 207e7cb2d73fde0890472868e68d9cb109722d6a88fd09e57949cfd669a72e4b
       labels:
         app.kubernetes.io/name: prokrust-system-connector-synthetic
     spec:
@@ -3322,7 +3322,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-synthetic@sha256:d89f308c0cb6b0073f1a683ebe54a7280d6798bfc17578ba7c5eae5768e4286d
+        image: ar.prokrust.io/prokrust/connector-synthetic@sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d
         name: controller
         resources:
           limits:

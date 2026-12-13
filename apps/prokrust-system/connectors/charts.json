@@ -1,32 +1,32 @@
 {
   "connector-bigquery": {
-    "archiveSha256": "d02bb42afc69f765c40bee1d016a69b2b7bb3929e752298263b1b4e82cd41e8f",
-    "ociDigest": "sha256:adfa5eb9a61f2f097a3253a483d3626323f63c9bc8b47f2698b3280dac4c931b",
-    "version": "1.7.0-rc.2"
+    "archiveSha256": "0b47828ccb0f3729a254152769b09e06ec0f629dff74e3d739c6eabd72ed4b1e",
+    "ociDigest": "sha256:0a0dbf67d99a595e30ab20af4bd334ec745bf0b4996a3356a53712a088248438",
+    "version": "1.7.0"
   },
   "connector-gcs": {
-    "archiveSha256": "b7451b41835bed48bf7e8ff406967a9694c1804b766846cd909ec0cdfb3dbfc2",
-    "ociDigest": "sha256:19f581451979970e0e8cff44637a91da38a9114190d1a2fdcc2a3eccda1c9e92",
-    "version": "1.6.0-rc.2"
+    "archiveSha256": "74756f373127facb7592b993381433d8f11f93e09c1b1880a6360ef28ed03591",
+    "ociDigest": "sha256:8fd624842cd7ce84d39d7ee74de55b2df5bd8e4d8faa30e530c6e42ee029f017",
+    "version": "1.6.0"
   },
   "connector-iceberg": {
-    "archiveSha256": "57709b55f45204f1c93c7b3afcb555293c7ed9210afcc19d70d17d5ecd4fea36",
-    "ociDigest": "sha256:fef926b84c5fb95ad7e006ecd16d19715c72bb3f8e7b2e86eb68564455704790",
-    "version": "1.6.0-rc.2"
+    "archiveSha256": "f503c58841251d454949cc80e1ccf7e3a5b82247d110be60014d88d817471997",
+    "ociDigest": "sha256:ac2e79a378710b5f6081a93cf0df0af187f30cc024a391e81d8d28214b7352c0",
+    "version": "1.6.0"
   },
   "connector-paimon": {
-    "archiveSha256": "134cd77f9552b592a15986e84a9d00554f915b31378cbba6ab6e351f6fc543f8",
-    "ociDigest": "sha256:a41e9adb68b6f18bc75004d85ed2b947b596b1123e852863abb2a6a850fa87b2",
-    "version": "1.6.0-rc.2"
+    "archiveSha256": "5589fd90878c7fdd31e88709ea8dcfeb5358710b61639e8d62aed59742da5140",
+    "ociDigest": "sha256:4c20d089fba19b59a1fdac61b5859e657da93abb8646ee797ff168a53b814c41",
+    "version": "1.6.0"
   },
   "connector-s3": {
-    "archiveSha256": "2dff8297cb5bac438cad63df1b78befe6e7b57e1a208f61f6567fcb58372b892",
-    "ociDigest": "sha256:7c0db394cfcf3b7481c7a516ce50c348fcb3a4dd481fcbcd6449af0e78a65c21",
-    "version": "1.6.0-rc.2"
+    "archiveSha256": "f1c5bcb841acb9f518ce8462dc07c62cf3468632e4287f044f4206a712bc6e05",
+    "ociDigest": "sha256:70991f7db804543768702dacbc7b7ae90fd3a9eed2ede68f18bd47ecc594a01e",
+    "version": "1.6.0"
   },
   "connector-synthetic": {
-    "archiveSha256": "08ea3dcd147a21f879c0498e5fbe2e5c97ea17748df29b5ba4706ea6225d47fe",
-    "ociDigest": "sha256:68bb2da10804ed9ca166e9bda43818343c808a0548ba1aa54611b9955a695253",
-    "version": "1.6.0-rc.2"
+    "archiveSha256": "810efbaa57ed30709e55341dfeb42870865e5c2e0caa74c9d362b169828e7c08",
+    "ociDigest": "sha256:5908b313ba1eda8aaae15aa05e632ebe0fdc3bc0b58dec1068c6918d75391f3e",
+    "version": "1.6.0"
   }
 }

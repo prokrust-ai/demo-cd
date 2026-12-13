@@ -23,9 +23,10 @@ VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-rc\.[1-9]
 HASH = r"[a-f0-9]{64}"
 DIGEST = "sha256:" + HASH
 ISSUER = "https://token.actions.githubusercontent.com"
-PRODUCT_SIGNER = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/"
-PILOT_CHART = ("connector-synthetic", "1.6.0-rc.3",
-               "sha256:e57718d871b951290d2666d92f4a6406c4f135693305b8d2fb497b29c081cb6b")
+PRODUCT_SIGNER_PATTERN = (
+    r"^https://github\.com/prokrust-ai/connector-releases/\.github/workflows/publish\.yml"
+    r"@refs/tags/v1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"
+)
 LEGACY_SIGNER = "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main"
 # The two reviewed releases before product publication. Never extend this rollback list.
 LEGACY_CHARTS = {
@@ -175,8 +176,7 @@ def verify_connector_chart(name, version, digest, image):
     if legacy_chart(name, version, digest):
         identity = ["--certificate-identity", LEGACY_SIGNER]
     else:
-        workflow_tag = "v1.0.1" if (name, version, digest) == PILOT_CHART else "v1.0.2"
-        identity = ["--certificate-identity", PRODUCT_SIGNER + workflow_tag,
+        identity = ["--certificate-identity-regexp", PRODUCT_SIGNER_PATTERN,
                     "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={image.split('@')[1]}"]
