@@ -31,11 +31,12 @@ python3 scripts/select_release.py pin-connectors apps
 ```
 
 Cosign verifies each chart by its OCI digest. It requires GitHub Actions to
-identify the signer as `prokrust-ai/connector-releases/.github/workflows/publish.yml`
+identify the signer as `prokrust-ai/github-workflows/.github/workflows/publish.yml`
 at a stable `v1.x.y` tag. Minor and patch updates need no Demo changes.
 A new major version requires review. The caller must match the connector
 repository and release tag. The signed version and image digest must match
-the selected release.
+the selected release. The six original stable chart digests and the Synthetic
+pilot retain their exact pre-rename `connector-releases` signing identities.
 Only the exact chart digests from the two earlier Demo selections can use the
 legacy `helm-charts` signer for rollback. A failed check leaves
 `apps/prokrust-system/connectors/charts.json` unchanged. Review the refreshed

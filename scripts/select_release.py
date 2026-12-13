@@ -24,9 +24,19 @@ HASH = r"[a-f0-9]{64}"
 DIGEST = "sha256:" + HASH
 ISSUER = "https://token.actions.githubusercontent.com"
 PRODUCT_SIGNER_PATTERN = (
-    r"^https://github\.com/prokrust-ai/connector-releases/\.github/workflows/publish\.yml"
+    r"^https://github\.com/prokrust-ai/github-workflows/\.github/workflows/publish\.yml"
     r"@refs/tags/v1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"
 )
+# Only these already published charts can use the previous repository name.
+PRE_RENAME_TAGS = {
+    "sha256:e57718d871b951290d2666d92f4a6406c4f135693305b8d2fb497b29c081cb6b": "v1.0.1",  # connector-synthetic 1.6.0-rc.3
+    "sha256:0a0dbf67d99a595e30ab20af4bd334ec745bf0b4996a3356a53712a088248438": "v1.0.4",  # connector-bigquery 1.7.0
+    "sha256:8fd624842cd7ce84d39d7ee74de55b2df5bd8e4d8faa30e530c6e42ee029f017": "v1.0.4",  # connector-gcs 1.6.0
+    "sha256:ac2e79a378710b5f6081a93cf0df0af187f30cc024a391e81d8d28214b7352c0": "v1.0.4",  # connector-iceberg 1.6.0
+    "sha256:4c20d089fba19b59a1fdac61b5859e657da93abb8646ee797ff168a53b814c41": "v1.0.4",  # connector-paimon 1.6.0
+    "sha256:70991f7db804543768702dacbc7b7ae90fd3a9eed2ede68f18bd47ecc594a01e": "v1.0.4",  # connector-s3 1.6.0
+    "sha256:5908b313ba1eda8aaae15aa05e632ebe0fdc3bc0b58dec1068c6918d75391f3e": "v1.0.4",  # connector-synthetic 1.6.0
+}
 LEGACY_SIGNER = "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main"
 # The two reviewed releases before product publication. Never extend this rollback list.
 LEGACY_CHARTS = {
@@ -176,8 +186,12 @@ def verify_connector_chart(name, version, digest, image):
     if legacy_chart(name, version, digest):
         identity = ["--certificate-identity", LEGACY_SIGNER]
     else:
-        identity = ["--certificate-identity-regexp", PRODUCT_SIGNER_PATTERN,
-                    "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
+        if tag := PRE_RENAME_TAGS.get(digest):
+            publisher = ["--certificate-identity",
+                         f"https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/{tag}"]
+        else:
+            publisher = ["--certificate-identity-regexp", PRODUCT_SIGNER_PATTERN]
+        identity = [*publisher, "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={image.split('@')[1]}"]
     subprocess.run(["cosign", "verify", "--certificate-oidc-issuer", ISSUER, *identity, ref],
