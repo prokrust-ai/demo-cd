@@ -2,6 +2,9 @@ name: Render apps
 
 on:
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'apps/*/README.md'
 
 permissions:
   contents: read
