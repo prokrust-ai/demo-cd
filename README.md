@@ -30,9 +30,13 @@ versions, run the following command with Helm and Cosign available.
 python3 scripts/select_release.py pin-connectors apps
 ```
 
-This verifies each connector chart against the central publication workflow
-identity and updates `apps/prokrust-system/connectors/charts.json` only after
-all signatures pass. Review those independent pins with the image selection.
+Cosign verifies each chart by its OCI digest. For new releases, it requires the
+`connector-releases` reusable workflow at `v1.0.0`, the matching product repository
+and tag, and signed annotations for the version and selected image digest.
+Only the exact chart digests from the two earlier Demo selections can use the
+legacy `helm-charts` signer for rollback. A failed check leaves
+`apps/prokrust-system/connectors/charts.json` unchanged. Review the refreshed
+pins with the image selection.
 
 The render workflow downloads each chart once, checks its OCI digest and
 archive hash against the reviewed pins, and renders the verified local copies.

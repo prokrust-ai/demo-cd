@@ -22,6 +22,24 @@ REGISTRY = "ar.prokrust.io/prokrust/"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-rc\.[1-9][0-9]*)?"
 HASH = r"[a-f0-9]{64}"
 DIGEST = "sha256:" + HASH
+ISSUER = "https://token.actions.githubusercontent.com"
+PRODUCT_SIGNER = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.0"
+LEGACY_SIGNER = "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main"
+# The two reviewed releases before product publication. Never extend this rollback list.
+LEGACY_CHARTS = {
+    ("connector-bigquery", "1.7.0-rc.1"): "sha256:fdeae4eeb8961fcc96a51144cf2c3638aedbd43a6146625eaed37bd6d33fe71f",
+    ("connector-bigquery", "1.7.0-rc.2"): "sha256:adfa5eb9a61f2f097a3253a483d3626323f63c9bc8b47f2698b3280dac4c931b",
+    ("connector-gcs", "1.6.0-rc.1"): "sha256:2b75c5d9479ae6346cc6a0ce212be9ccb587a0fd5c349684e6d48483fcd3aa33",
+    ("connector-gcs", "1.6.0-rc.2"): "sha256:19f581451979970e0e8cff44637a91da38a9114190d1a2fdcc2a3eccda1c9e92",
+    ("connector-iceberg", "1.6.0-rc.1"): "sha256:5e5637042c2415c5cbf8e0b0e1d464dd933f29a6c20be73e82894422945dee6f",
+    ("connector-iceberg", "1.6.0-rc.2"): "sha256:fef926b84c5fb95ad7e006ecd16d19715c72bb3f8e7b2e86eb68564455704790",
+    ("connector-paimon", "1.6.0-rc.1"): "sha256:6f01d4b3e8b15bb152c5058bd93217753ec1eceba2bbe5aefe27003c0128606d",
+    ("connector-paimon", "1.6.0-rc.2"): "sha256:a41e9adb68b6f18bc75004d85ed2b947b596b1123e852863abb2a6a850fa87b2",
+    ("connector-s3", "1.6.0-rc.1"): "sha256:4fa750051b46ce2103a5cea3359dbf73e0154565d829fee76b0f71b1565f61aa",
+    ("connector-s3", "1.6.0-rc.2"): "sha256:7c0db394cfcf3b7481c7a516ce50c348fcb3a4dd481fcbcd6449af0e78a65c21",
+    ("connector-synthetic", "1.6.0-rc.1"): "sha256:bf91819f023cc9c63fd3f97163c766066425ec871e3086fd56e7230fbf44ac7b",
+    ("connector-synthetic", "1.6.0-rc.2"): "sha256:68bb2da10804ed9ca166e9bda43818343c808a0548ba1aa54611b9955a695253",
+}
 
 
 def require(condition, message):
@@ -131,6 +149,8 @@ def pull(directory, name, version, pins):
         package.extractall(directory, filter="data")
     metadata = yaml.safe_load((directory / name / "Chart.yaml").read_text())
     require(metadata["name"] == name and metadata["version"] == version, f"{name} metadata mismatch")
+    if name.startswith("connector-"):
+        require(metadata.get("appVersion") == version, f"{name} appVersion mismatch")
 
 
 def connector_lock(apps):
@@ -140,6 +160,25 @@ def connector_lock(apps):
 def connector_versions(specs):
     return {chart["name"]: chart["version"] for chart in specs["prokrust-system"]["helmCharts"]
             if chart["name"].startswith("connector-")}
+
+
+def legacy_chart(name, version, digest):
+    expected = LEGACY_CHARTS.get((name, version))
+    require(expected is None or digest == expected, f"{name} legacy chart digest mismatch")
+    return expected is not None
+
+
+def verify_connector_chart(name, version, digest, image):
+    ref = f"{CHARTS.removeprefix('oci://')}/{name}@{digest}"
+    if legacy_chart(name, version, digest):
+        identity = ["--certificate-identity", LEGACY_SIGNER]
+    else:
+        identity = ["--certificate-identity", PRODUCT_SIGNER,
+                    "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
+                    "--certificate-github-workflow-ref", f"refs/tags/v{version}",
+                    "-a", f"version={version}", "-a", f"imageDigest={image.split('@')[1]}"]
+    subprocess.run(["cosign", "verify", "--certificate-oidc-issuer", ISSUER, *identity, ref],
+                   check=True, timeout=120, stdout=subprocess.DEVNULL)
 
 
 def pin_connectors(apps, s):
@@ -154,11 +193,7 @@ def pin_connectors(apps, s):
             digests = re.findall(r"^Digest: (\S+)$", result.stdout + "\n" + result.stderr, re.M)
             require(len(digests) == 1 and re.fullmatch(DIGEST, digests[0]), "Missing OCI digest")
             digest = digests[0]
-            ref = f"{CHARTS.removeprefix('oci://')}/{name}@{digest}"
-            subprocess.run(["cosign", "verify", "--certificate-identity",
-                            "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main",
-                            "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com", ref],
-                           check=True, timeout=120, stdout=subprocess.DEVNULL)
+            verify_connector_chart(name, version, digest, s["connectors"][name])
             archive = directory / f"{name}-{version}.tgz"
             verified[name] = {"version": version, "ociDigest": digest,
                               "archiveSha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
@@ -174,6 +209,7 @@ def prepare(apps, s):
         require(set(pins) == {"ociDigest", "archiveSha256", "version"}
                 and pins["version"] == versions[name] and re.fullmatch(DIGEST, pins["ociDigest"])
                 and re.fullmatch(HASH, pins["archiveSha256"]), f"Invalid connector chart pins for {name}")
+        legacy_chart(name, pins["version"], pins["ociDigest"])
     with tempfile.TemporaryDirectory() as scratch:
         directory = Path(scratch)
         for name, pins in s["charts"].items():

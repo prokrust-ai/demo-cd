@@ -44,10 +44,10 @@ def selection():
     }
 
 
-def package(name, version, filename="Chart.yaml"):
+def package(name, version, filename="Chart.yaml", *, app_version=None):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as archive:
-        metadata = f"name: {name}\nversion: {version}\n".encode()
+        metadata = f"name: {name}\nversion: {version}\nappVersion: {app_version or version}\n".encode()
         item = tarfile.TarInfo(f"{name}/{filename}")
         item.size = len(metadata)
         archive.addfile(item, io.BytesIO(metadata))
@@ -63,7 +63,16 @@ class SelectionTest(unittest.TestCase):
         shutil.copytree("apps", self.apps)
         self.s = selection()
 
+    def use_product_charts(self):
+        path = release.source(self.apps, "prokrust-system")
+        spec = yaml.safe_load(path.read_text())
+        for chart in spec["helmCharts"]:
+            if chart["name"].startswith("connector-"):
+                chart["version"] = "2.0.0-rc.1"
+        path.write_text(yaml.safe_dump(spec, sort_keys=False))
+
     def test_apply_and_prepare_share_one_verified_archive_per_chart(self):
+        self.use_product_charts()
         archives = {}
         for name, pins in self.s["charts"].items():
             archives[name] = package(name, self.s["version"])
@@ -108,15 +117,59 @@ class SelectionTest(unittest.TestCase):
             path = system.parent / "charts" / chart["name"] / "Chart.yaml"
             self.assertEqual(yaml.safe_load(path.read_bytes())["version"], old["version"])
 
+    def test_legacy_signer_is_limited_to_exact_rollback_charts(self):
+        names = ("bigquery", "gcs", "iceberg", "paimon", "s3", "synthetic")
+        versions = {("connector-" + name, f"1.{7 if name == 'bigquery' else 6}.0-rc.{rc}")
+                    for name in names for rc in (1, 2)}
+        self.assertEqual(set(release.LEGACY_CHARTS), versions)
+        for (name, version), digest in release.LEGACY_CHARTS.items():
+            with self.subTest(name=name, version=version), patch.object(subprocess, "run") as run:
+                with self.assertRaisesRegex(ValueError, "legacy chart digest mismatch"):
+                    release.verify_connector_chart(name, version, DIGEST, image(name))
+                run.assert_not_called()
+                release.verify_connector_chart(name, version, digest, image(name))
+                command = run.call_args.args[0]
+                self.assertEqual(command[command.index("--certificate-identity") + 1],
+                                 "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main")
+                self.assertEqual(command[-1], f"ar.prokrust.io/charts/{name}@{digest}")
+
+    def test_product_signer_binds_caller_tag_and_selected_image(self):
+        chart_digest = "sha256:" + "2" * 64
+        for name, version in [("connector-synthetic", "1.6.0-rc.3"), ("connector-bigquery", "1.7.0"),
+                              ("connector-gcs", "1.7.0-rc.2"), ("connector-new", "1.6.0-rc.1")]:
+            with self.subTest(name=name, version=version), patch.object(subprocess, "run") as run:
+                release.verify_connector_chart(name, version, chart_digest, image(name))
+                run.assert_called_once_with([
+                    "cosign", "verify", "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com",
+                    "--certificate-identity",
+                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.0",
+                    "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
+                    "--certificate-github-workflow-ref", f"refs/tags/v{version}",
+                    "-a", f"version={version}", "-a", f"imageDigest={DIGEST}",
+                    f"ar.prokrust.io/charts/{name}@{chart_digest}"],
+                    check=True, timeout=120, stdout=subprocess.DEVNULL)
+
+    def test_connector_app_version_must_match_chart_version(self):
+        name, version = "connector-synthetic", "1.6.0-rc.3"
+        archive = package(name, version, app_version="1.6.0-rc.2")
+        (self.root / f"{name}-{version}.tgz").write_bytes(archive)
+        pins = {"ociDigest": DIGEST, "archiveSha256": hashlib.sha256(archive).hexdigest()}
+        pull = subprocess.CompletedProcess([], 0, "Digest: " + DIGEST, "")
+        with patch.object(subprocess, "run", return_value=pull):
+            with self.assertRaisesRegex(ValueError, "appVersion mismatch"):
+                release.pull(self.root, name, version, pins)
+
     def test_connector_verification_failure_keeps_previous_pins(self):
+        self.use_product_charts()
         release.apply(self.root, self.s)
         path = release.connector_lock(self.apps)
         path.write_text("{}")
         with patch.object(subprocess, "run", side_effect=[
                 subprocess.CompletedProcess([], 0, "Digest: " + DIGEST, ""),
-                subprocess.CalledProcessError(1, "cosign")]):
+                subprocess.CalledProcessError(1, "cosign")]) as run:
             with self.assertRaises(subprocess.CalledProcessError):
                 release.pin_connectors(self.apps, self.s)
+        self.assertEqual(run.call_count, 2)  # Never retry with the legacy signer.
         self.assertEqual(path.read_text(), "{}")
         with self.assertRaisesRegex(ValueError, "Connector chart set"):
             release.prepare(self.apps, self.s)
