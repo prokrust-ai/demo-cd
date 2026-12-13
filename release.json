@@ -14,12 +14,12 @@
     }
   },
   "connectors": {
-    "connector-bigquery": "ar.prokrust.io/prokrust/connector-bigquery@sha256:7687a2c343bf5e56990e0a9027556c9fd95dd859253d3a506ccb7234b6be1212",
-    "connector-gcs": "ar.prokrust.io/prokrust/connector-gcs@sha256:f3aa26ff7a82b60fcfc7e1f5a77d40abcdbb8bac5873465e76ae6c9306880cdd",
-    "connector-iceberg": "ar.prokrust.io/prokrust/connector-iceberg@sha256:0a68aefcd33d96d6a8ee4a0881f98dcd26f8d269447a9471dee9a3d5edaf8766",
-    "connector-paimon": "ar.prokrust.io/prokrust/connector-paimon@sha256:950dabff0d6b5ed0651f448b173a996cea7a78abd3e40e42754abf14d34edf13",
-    "connector-s3": "ar.prokrust.io/prokrust/connector-s3@sha256:cfaec193be239e0c73f61379584deb6cf3482743fff190c7fa749881a2e6f739",
-    "connector-synthetic": "ar.prokrust.io/prokrust/connector-synthetic@sha256:d89f308c0cb6b0073f1a683ebe54a7280d6798bfc17578ba7c5eae5768e4286d"
+    "connector-bigquery": "ar.prokrust.io/prokrust/connector-bigquery@sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5",
+    "connector-gcs": "ar.prokrust.io/prokrust/connector-gcs@sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c",
+    "connector-iceberg": "ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856",
+    "connector-paimon": "ar.prokrust.io/prokrust/connector-paimon@sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7",
+    "connector-s3": "ar.prokrust.io/prokrust/connector-s3@sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d",
+    "connector-synthetic": "ar.prokrust.io/prokrust/connector-synthetic@sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d"
   },
   "crdBundleSha256": "29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad",
   "images": {
@@ -39,7 +39,7 @@
     "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:ca13a3be7f4d60e08d6312c264a9608aad596130e44ed2d1973d29b1b3ca05e4"
   },
   "releaseVerification": {
-    "evidenceSecret": "prokrust-release-evidence-a8dc1080b715",
+    "evidenceSecret": "prokrust-release-evidence-0adaa0fe25df",
     "manifestDigest": "sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d",
     "mode": "enforce",
     "trustDigest": "sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6",

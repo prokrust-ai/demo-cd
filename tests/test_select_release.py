@@ -84,7 +84,7 @@ class SelectionTest(unittest.TestCase):
 
         def helm(args, **kwargs):
             if args[0] == "cosign":
-                self.assertIn("--certificate-identity", args)
+                self.assertIn("--certificate-identity-regexp", args)
                 self.assertTrue(args[-1].endswith("@" + DIGEST))
                 return subprocess.CompletedProcess(args, 0)
             name = args[2].split("/")[-1]
@@ -133,13 +133,18 @@ class SelectionTest(unittest.TestCase):
                                  "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main")
                 self.assertEqual(command[-1], f"ar.prokrust.io/charts/{name}@{digest}")
 
-    def test_only_the_exact_synthetic_pilot_uses_the_first_product_signer(self):
-        name, version, digest = release.PILOT_CHART
-        with patch.object(subprocess, "run") as run:
-            release.verify_connector_chart(name, version, digest, image(name))
-            command = run.call_args.args[0]
-            self.assertEqual(command[command.index("--certificate-identity") + 1],
-                             "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.1")
+    def test_only_stable_v1_tags_of_the_product_publisher_match(self):
+        workflow = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@"
+        for tag in ("v1.0.1", "v1.0.4", "v1.12.34"):
+            self.assertRegex(workflow + "refs/tags/" + tag, release.PRODUCT_SIGNER_PATTERN)
+        valid = workflow + "refs/tags/v1.0.4"
+        for invalid in ("prefix" + valid, valid + "/suffix", valid + "-rc.1",
+                        valid.replace("prokrust-ai", "fork"), valid.replace("github.com", "githubXcom"),
+                        valid.replace("publish.yml", "another.yml"), valid.replace("tags", "heads"),
+                        valid.replace("v1.0.4", "v1"), valid.replace("v1.0.4", "v1.01.4"),
+                        valid.replace("v1.0.4", "v2.0.0")):
+            with self.subTest(identity=invalid):
+                self.assertNotRegex(invalid, release.PRODUCT_SIGNER_PATTERN)
 
     def test_product_signer_binds_caller_tag_and_selected_image(self):
         chart_digest = "sha256:" + "2" * 64
@@ -149,8 +154,7 @@ class SelectionTest(unittest.TestCase):
                 release.verify_connector_chart(name, version, chart_digest, image(name))
                 run.assert_called_once_with([
                     "cosign", "verify", "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com",
-                    "--certificate-identity",
-                    "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.2",
+                    "--certificate-identity-regexp", release.PRODUCT_SIGNER_PATTERN,
                     "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={DIGEST}",
