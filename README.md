@@ -31,8 +31,9 @@ python3 scripts/select_release.py pin-connectors apps
 ```
 
 Cosign verifies each chart by its OCI digest. For new releases, it requires the
-`connector-releases` reusable workflow at `v1.0.1`, the matching product repository
+`connector-releases` reusable workflow at `v1.0.2`, the matching product repository
 and tag, and signed annotations for the version and selected image digest.
+The verified Synthetic 1.6.0-rc.3 digest retains its `v1.0.1` identity.
 Only the exact chart digests from the two earlier Demo selections can use the
 legacy `helm-charts` signer for rollback. A failed check leaves
 `apps/prokrust-system/connectors/charts.json` unchanged. Review the refreshed
