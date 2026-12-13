@@ -23,7 +23,7 @@ VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-rc\.[1-9]
 HASH = r"[a-f0-9]{64}"
 DIGEST = "sha256:" + HASH
 ISSUER = "https://token.actions.githubusercontent.com"
-PRODUCT_SIGNER = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.0"
+PRODUCT_SIGNER = "https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/v1.0.1"
 LEGACY_SIGNER = "https://github.com/prokrust-ai/helm-charts/.github/workflows/publish.yaml@refs/heads/main"
 # The two reviewed releases before product publication. Never extend this rollback list.
 LEGACY_CHARTS = {
