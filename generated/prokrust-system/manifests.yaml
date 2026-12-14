@@ -3456,6 +3456,10 @@ spec:
             - ALL
           readOnlyRootFilesystem: true
         volumeMounts:
+        - mountPath: /usr/local/share/prokrust/ui
+          name: web-ui
+          readOnly: true
+          subPath: usr/local/share/prokrust/ui
         - mountPath: /usr/local/share/prokrust/ui/config
           name: ui-capabilities
           readOnly: true
@@ -3547,6 +3551,10 @@ spec:
               - key: client-secret
                 path: sso/client-secret
               name: prokrust-demo-ory
+      - image:
+          pullPolicy: IfNotPresent
+          reference: ar.prokrust.io/prokrust/web-api@sha256:44f26ebf6742a5a227ee33df9a0ef2b504d37b83294a7bab950c38be681eb256
+        name: web-ui
 ---
 apiVersion: apps/v1
 kind: StatefulSet
