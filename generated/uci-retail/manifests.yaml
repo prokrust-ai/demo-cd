@@ -2048,7 +2048,7 @@ spec:
         memory: 15Gi
         nvidia.com/gpu: "1"
       requests:
-        cpu: "6"
+        cpu: "3"
         memory: 8Gi
         nvidia.com/gpu: "1"
     split:

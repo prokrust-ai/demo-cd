@@ -43,7 +43,8 @@ spec:
     cpuWorkers: 1
     resources:
       requests:
-        cpu: '6'
+        # Leave room for the workflow sidecar on either four- or eight-vCPU L4 nodes.
+        cpu: '3'
         memory: 8Gi
         nvidia.com/gpu: '1'
       limits:
