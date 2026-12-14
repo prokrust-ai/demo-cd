@@ -1,16 +1,16 @@
 {
   "charts": {
     "prokrust-crds": {
-      "archiveSha256": "2811b62682e60c4c7c2c133a91e0231f940a1eeeea30047dde1dcbb2dca01f6a",
-      "ociDigest": "sha256:0653f6f0b45240aafa6f8760639f43a1dadb4c35e0febe39037dc851223ae91e"
+      "archiveSha256": "796909012a648f477bb9dcae9fd977c4b61268ec974326bf491994183c316ec2",
+      "ociDigest": "sha256:aef68c731a79bda9efd19c74cb4f681ceefd5e08ec9f6c1ebaf3d2ad9981cc1d"
     },
     "prokrust-system": {
-      "archiveSha256": "a6c73a2cb5cf7fac616aee56e49948ffb4d702e8739f6d9ffd66f7415792a3d3",
-      "ociDigest": "sha256:82a16d728d476525fc90f3605660daed514f6afb25725c4eff07acb38e7fb382"
+      "archiveSha256": "f684d323129856bf49046a1b3b5352be01fe90e06a4a38f15ff90d8ff2f1133a",
+      "ociDigest": "sha256:3ca5cf8f0258cae09b0075f4a1dfe42498d39bd89c495a63828f88f327f9e471"
     },
     "prokrust-workspace": {
-      "archiveSha256": "8a0d75605ad9a98cd04c2c619594d70412502062b9f56b0cd1dd41d6dbda97ff",
-      "ociDigest": "sha256:f7c98db0235a9fdef4107ed435afaaeae79a990275647a8d63ac54046ecb1fce"
+      "archiveSha256": "c20ba43b494c4d11d374233718efc4bb43ab73e83fbbb42fbf28e7534f1c9d6d",
+      "ociDigest": "sha256:125a4ece3d75971b44956e11ed4fcd016fb567ef48fdc301799f1c51d473af4b"
     }
   },
   "connectors": {
@@ -29,21 +29,21 @@
     "batchPredictorCuda": "ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:b97d9d3440bf7cae2f77170dd5ccbe81eba6bd21c5af45992ebe18a2cde771fb",
     "dataJob": "ar.prokrust.io/prokrust/data-job@sha256:f49ebd5a627040bc48ff24365cd04df365d42135b8fd84bb89075d731c70faf1",
     "modelServer": "ar.prokrust.io/prokrust/model-server@sha256:3985f3061473966051d4c5e521a937b11468f8542f7bd6f2a2a2d39ffe7a016c",
-    "operator": "ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0",
+    "operator": "ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2",
     "trainer": "ar.prokrust.io/prokrust/trainer@sha256:44291021751e5ba3c17e8645ac6777d91c6407dc485c2b2867e7284fed8ada76",
     "trainerCuda": "ar.prokrust.io/prokrust/trainer-cuda@sha256:17bb9d15843c7bb964621198030e111ff06bfa3cd758b51603b7cf146faed4ba",
-    "webApi": "ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272"
+    "webApi": "ar.prokrust.io/prokrust/web-api@sha256:fd9ea08af5c1afd4f9261a0d950f135f37e4e68fdc5401bd762a86753b3f266e"
   },
   "lock": {
-    "digest": "sha256:b76ed5858a7a634ba5b594b8da10cd020aa4985497b568b80be4b4dfe74a6059",
-    "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:ca13a3be7f4d60e08d6312c264a9608aad596130e44ed2d1973d29b1b3ca05e4"
+    "digest": "sha256:393b74eae425576048ee7d47539aee27d128ccd73243f01baf03b4ac31305c38",
+    "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:d12cdf30bcf678ff1381805a3228197da8f2715a012cabe1bf2e34a80846f8e8"
   },
   "releaseVerification": {
-    "evidenceSecret": "prokrust-release-evidence-0adaa0fe25df",
-    "manifestDigest": "sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d",
+    "evidenceSecret": "prokrust-release-evidence-9a9982af8ab6",
+    "manifestDigest": "sha256:ea8e367d23adbdc7561f11dd0063e91c01464ce190a94dba5468c7c9eebc0189",
     "mode": "enforce",
-    "trustDigest": "sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6",
-    "trustRevision": 1
+    "trustDigest": "sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac",
+    "trustRevision": 2
   },
-  "version": "0.39.0-rc.1"
+  "version": "0.41.0-rc.1"
 }
