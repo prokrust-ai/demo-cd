@@ -1,4 +1,5 @@
-"""Keep the UCI source, temporal graph and ranking query consistent."""
+"""Keep the UCI source, temporal graph, ranking queries and study consistent."""
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import unittest
@@ -37,14 +38,58 @@ class UciWorkspaceTest(unittest.TestCase):
                          runtime["metadata"]["name"])
         self.assertFalse(any(o["kind"] == "InferenceService" for o in rendered))
 
-    def test_temporal_graph_and_sources(self):
+    def definitions(self):
         paths = yaml.safe_load((DEFINITIONS / "kustomization.yaml").read_text())["resources"]
         objects = [yaml.safe_load((DEFINITIONS / path).read_text()) for path in paths]
         by_kind = {(obj["kind"], obj["metadata"]["name"]): obj["spec"] for obj in objects}
         self.assertEqual(len(by_kind), len(paths))
-        self.assertEqual(len(paths), 8)
+        self.assertEqual(len(paths), 10)
         self.assertTrue(all(o["metadata"]["namespace"] == "uci-retail" for o in objects))
+        return by_kind
 
+    def test_14d_expert_study(self):
+        by_kind = self.definitions()
+        query = by_kind["PredictionQuery", "next-products-14d"]
+        preparation = by_kind["SnapshotPreparation", "uci-retail-v1"]
+        self.assertEqual(query["graphRef"], preparation["graphRef"])
+        self.assertEqual(" ".join(query["pql"].split()),
+                         "PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 14, days) "
+                         "RANK TOP 5 FOR EACH customers.id")
+        study = by_kind["TrainingStudy", "next-products-14d-experts"]
+        template = study["template"]
+        self.assertEqual(template["queryRef"], {"name": "next-products-14d"})
+        self.assertEqual(template["graphSnapshotSource"],
+                         {"kind": "SnapshotPreparation", "name": "uci-retail-v1"})
+        anchors = template["anchors"]
+        self.assertEqual(anchors["step"], "14d")
+        start, end = (datetime.fromisoformat(anchors[k]) for k in ("start", "end"))
+        self.assertLessEqual(datetime.fromisoformat(preparation["coverage"]["completeFrom"]), start)
+        self.assertLess(start + timedelta(days=9 * 14), end)
+        self.assertLessEqual(end, start + timedelta(days=10 * 14))
+        self.assertLessEqual(start + timedelta(days=10 * 14),
+                             datetime.fromisoformat(preparation["coverage"]["completeThrough"]))
+
+        model = template["model"]
+        self.assertEqual(model["family"], "IndependentTemporalV1")
+        self.assertEqual(model["relationVisibility"]["targetRelation"], "HistoricalOnly")
+        self.assertEqual(study["objective"], "ValidationNdcgAtK")
+        self.assertEqual(study["seeds"], ["44"])
+        profiles = [model["linkTraining"]["experts"], *study["grid"]["expertPlans"]]
+        self.assertEqual(len(profiles), study["maxTrials"])
+        self.assertEqual({(p["repeat"], p["discovery"], p["seasonality"]) for p in profiles},
+                         {(r, d, s) for r, d in [(1, 1), (1, 0.25), (0.5, 1), (0.25, 1)]
+                          for s in [1, 0.5, 0]})
+        values = yaml.safe_load((ROOT / "values.yaml").read_text())
+        self.assertEqual(study["maxConcurrentTrials"], 3)
+        self.assertEqual(study["maxConcurrentTrials"], values["producerSemaphore"]["limit"])
+        self.assertEqual(template["placementTemplateRef"], {"name": "cpu-training"})
+        self.assertEqual(template["cpuWorkers"], 4)
+        self.assertEqual(template["resources"]["limits"]["cpu"], "4")
+        for resources in template["resources"].values():
+            self.assertNotIn("nvidia.com/gpu", resources)
+
+    def test_temporal_graph_and_sources(self):
+        by_kind = self.definitions()
         manifest = json.loads((ROOT / "manifest.json").read_text())["tables"]
         connection = by_kind["S3Connection", "uci-retail-s3"]
         graph = by_kind["Graph", "uci-retail"]

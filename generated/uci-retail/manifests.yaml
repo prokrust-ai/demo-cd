@@ -1366,7 +1366,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  limit: "1"
+  limit: "3"
 kind: ConfigMap
 metadata:
   labels:
@@ -1843,6 +1843,19 @@ kind: PredictionQuery
 metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "3"
+  name: next-products-14d
+  namespace: uci-retail
+spec:
+  graphRef:
+    name: uci-retail
+  pql: PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 14, days) RANK TOP 5 FOR
+    EACH customers.id
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: PredictionQuery
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
   name: next-products-90d
   namespace: uci-retail
 spec:
@@ -1850,6 +1863,102 @@ spec:
     name: uci-retail
   pql: PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 90, days) RANK TOP 10 FOR
     EACH customers.id
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+  name: next-products-14d-experts
+  namespace: uci-retail
+spec:
+  grid:
+    expertPlans:
+    - discovery: 1
+      repeat: 1
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 1
+      seasonality: 0
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 1
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 0.5
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 0
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 1
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 0
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 1
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 0
+  maxConcurrentTrials: 3
+  maxTrials: 12
+  objective: ValidationNdcgAtK
+  seeds:
+  - "44"
+  template:
+    anchors:
+      end: "2011-11-26T00:00:00Z"
+      start: "2011-07-22T00:00:00Z"
+      step: 14d
+    cpuWorkers: 4
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: uci-retail-v1
+    model:
+      batchSize: 256
+      dropout: 0
+      earlyStoppingPatience: 1
+      family: IndependentTemporalV1
+      fanout:
+      - 16
+      - 4
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      linkTraining:
+        experts:
+          discovery: 1
+          repeat: 1
+          seasonality: 1
+      maxEpochs: 1
+      relationVisibility:
+        targetRelation: HistoricalOnly
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: cpu-training
+    queryRef:
+      name: next-products-14d
+    resources:
+      limits:
+        cpu: "4"
+        memory: 12Gi
+      requests:
+        cpu: 1500m
+        memory: 7Gi
+    split:
+      test: 0.2
+      train: 0.6
+      type: TemporalRatio
+      validation: 0.2
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -2277,7 +2386,7 @@ spec:
     vcores: 2
   executorImage: ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099
   executorReplicas: 1
-  maxConcurrentProducers: 1
+  maxConcurrentProducers: 3
   probeResources:
     limits:
       cpu: 250m
@@ -2491,7 +2600,7 @@ spec:
         datafusion: 54.1.0
         objectStore: 0.13.2
         parquet: 58.3.0
-      maxConcurrentProducers: 1
+      maxConcurrentProducers: 3
       ports:
         executorFlight: 50051
         executorShuffle: 50052

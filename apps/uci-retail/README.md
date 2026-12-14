@@ -3,13 +3,35 @@
 This workspace reads four private, versioned Parquet objects through
 [uci-retail-s3](definitions/connections/uci-retail-s3.yaml). The
 [graph](definitions/graphs/uci-retail.yaml) connects customers, invoices,
-invoice lines and products. The [query](definitions/queries/next-products-90d.yaml)
-ranks ten products per customer for the next 90 days. Repeat purchases count.
+invoice lines and products. The [90-day query](definitions/queries/next-products-90d.yaml)
+ranks ten products per customer. The [14-day query](definitions/queries/next-products-14d.yaml)
+ranks five. Both include repeat purchases.
 
 ```sql
-PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 90, days)
-RANK TOP 10
+PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 14, days)
+RANK TOP 5
 FOR EACH customers.id
+```
+
+## Compare 14-day recommendations
+
+The [study](definitions/workloads/14d/training-study.yaml) compares twelve
+`IndependentTemporalV1` profiles by validation NDCG@5. It uses seed 44 and the
+same snapshot for every trial. Ten observation dates fall 14 days apart from
+July 22 to November 25, 2011. The final label window ends on December 9.
+Only earlier purchases are visible when ranking a customer's next products.
+
+The baseline sets all three strengths to 1. For each repeat/discovery pair
+`(1, 1)`, `(1, 0.25)`, `(0.5, 1)` and `(0.25, 1)`, the study tries seasonality
+at 1, 0.5 and 0. Both repeat and new products stay eligible. Compare scores
+within each group of three to see how the seasonal signal affects ranking.
+
+```sh
+kubectl -n uci-retail get trainingstudy next-products-14d-experts -o json |
+  jq -r '([.spec.template.model.linkTraining.experts] + .spec.grid.expertPlans) as $plans |
+    ["repeat", "discovery", "seasonality", "phase", "validation NDCG@5"],
+    (.status.trials[]? | $plans[.candidateIndex] as $p |
+     [$p.repeat, $p.discovery, $p.seasonality, .phase, .validationScore]) | @tsv'
 ```
 
 ## Data and clock
@@ -61,9 +83,15 @@ The source reader, connector staging role, workspace writer and Ballista
 have separate permissions. No source keys are stored in this repository.
 
 The workspace enrollment hook runs before the connection. Sync waves then
-create the tables, graph, query and [snapshot](definitions/snapshot.yaml).
+create the tables, graph, queries, [snapshot](definitions/snapshot.yaml) and study.
 The snapshot verifies all four source reads and materializes the graph.
-A full sync can incur CPU and storage costs. It does not start training,
-predictions or an inference endpoint. Demo validates a pinned ServingRuntime
+A full sync starts training and can incur CPU and storage costs. Up to three
+trials run in parallel, each with four CPU workers, a 1500m CPU request and
+a four-CPU limit. When upgrading a workspace with a different producer limit,
+drain producers and replace the idle `BallistaCluster/default` once. Verify
+its limit matches the policy and producer semaphore before syncing the study.
+
+The workspace creates no batch prediction or inference endpoint.
+Demo validates a pinned ServingRuntime
 for every workspace. The controller can read this template and watch
 InferenceServices here, with no permission to create or patch them.

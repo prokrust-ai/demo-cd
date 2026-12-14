@@ -95,6 +95,9 @@ workspace:
       provider: IRSA
       roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-ballista-store
 
+producerSemaphore:
+  limit: 3
+
 policy:
   execution:
     controller:
