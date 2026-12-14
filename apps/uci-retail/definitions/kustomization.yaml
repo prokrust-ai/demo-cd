@@ -11,3 +11,4 @@ resources:
 - queries/next-products-90d.yaml
 - snapshot.yaml
 - workloads/14d/training-study.yaml
+- workloads/14d/training-study-gpu.yaml

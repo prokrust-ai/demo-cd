@@ -1960,6 +1960,103 @@ spec:
       type: TemporalRatio
       validation: 0.2
 ---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+  name: next-products-14d-gpu-experts
+  namespace: uci-retail
+spec:
+  grid:
+    expertPlans:
+    - discovery: 1
+      repeat: 1
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 1
+      seasonality: 0
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 1
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 0.5
+    - discovery: 0.25
+      repeat: 1
+      seasonality: 0
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 1
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 0.5
+      seasonality: 0
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 1
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 0.5
+    - discovery: 1
+      repeat: 0.25
+      seasonality: 0
+  maxConcurrentTrials: 1
+  maxTrials: 12
+  objective: ValidationNdcgAtK
+  seeds:
+  - "44"
+  template:
+    anchors:
+      end: "2011-11-26T00:00:00Z"
+      start: "2011-07-22T00:00:00Z"
+      step: 14d
+    cpuWorkers: 1
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: uci-retail-v1
+    model:
+      batchSize: 256
+      dropout: 0
+      earlyStoppingPatience: 2
+      fanout:
+      - 16
+      - 4
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      linkTraining:
+        experts:
+          discovery: 1
+          repeat: 1
+          seasonality: 1
+      maxEpochs: 4
+      relationVisibility:
+        targetRelation: HistoricalOnly
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: gpu-training
+    queryRef:
+      name: next-products-14d
+    resources:
+      limits:
+        cpu: "8"
+        memory: 15Gi
+        nvidia.com/gpu: "1"
+      requests:
+        cpu: "6"
+        memory: 8Gi
+        nvidia.com/gpu: "1"
+    split:
+      test: 0.2
+      train: 0.6
+      type: TemporalRatio
+      validation: 0.2
+---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
