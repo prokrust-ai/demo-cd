@@ -1554,7 +1554,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: 4abc29885a94b03820a460ea52706c12d08e9b171b314745c3da4ebb4eaf477d
   name: bigqueryconnections.google.sources.prokrust.ai
 spec:
   group: google.sources.prokrust.ai
@@ -1567,23 +1566,39 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Connects a workspace to allowed BigQuery datasets in a configured
+          project and location.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             properties:
               authMode:
+                description: Selects how the workload authenticates to Google. Use
+                  serviceAccountKey for a mounted key, impersonation for GKE workload
+                  identity, or federation for a trusted external Kubernetes identity.
+                  Omission uses key-based authentication.
                 enum:
                 - serviceAccountKey
                 - impersonation
                 - federation
                 type: string
               billingProject:
+                description: Names the project where the connector creates BigQuery
+                  read sessions. Choose a separate billing project when it owns the
+                  read workload. The reader needs read-session permission there.
                 maxLength: 30
                 minLength: 6
                 pattern: ^[a-z][a-z0-9-]{4,28}[a-z0-9]$
                 type: string
               credentialsSecretRef:
+                description: Selects the source credential Secret for serviceAccountKey
+                  authentication. Omit this reference for impersonation or federation.
                 properties:
                   name:
+                    description: Names the Secret in this workspace that contains
+                      service-account.json. Use the Secret for the expected source
+                      service account.
                     maxLength: 253
                     minLength: 1
                     pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
@@ -1592,6 +1607,8 @@ spec:
                 - name
                 type: object
               datasets:
+                description: Lists the dataset IDs that tables may select in the source
+                  project. Limit the list to the datasets this workspace needs.
                 items:
                   maxLength: 256
                   minLength: 1
@@ -1604,22 +1621,35 @@ spec:
                 - message: Dataset names must be unique
                   rule: self.all(d, self.indexOf(d) == self.lastIndexOf(d))
               expectedServiceAccountEmail:
+                description: Identifies the Google service account used for source
+                  reads. Use the owner of the mounted key or the target account for
+                  impersonation or federation.
                 maxLength: 254
                 minLength: 20
                 pattern: ^[a-z0-9][a-z0-9-]*@[a-z0-9][a-z0-9-]*[.]iam[.]gserviceaccount[.]com$
                 type: string
               federationAudience:
+                description: Identifies the Google workload identity pool provider
+                  that accepts the Kubernetes token. Use its full provider resource
+                  name in federation mode. Omit this field for key authentication
+                  or GKE impersonation.
                 maxLength: 256
                 pattern: ^//iam[.]googleapis[.]com/projects/[0-9]{1,20}/locations/global/workloadIdentityPools/[a-z0-9][a-z0-9-]{0,30}[a-z0-9]/providers/[a-z0-9][a-z0-9-]{0,30}[a-z0-9]$
                 type: string
               location:
+                description: Specifies the BigQuery location of the allowed datasets.
+                  Create another connection for a dataset in a different region or
+                  multi-region.
                 maxLength: 40
                 minLength: 2
                 pattern: ^[a-z][a-z0-9-]*[a-z0-9]$
                 type: string
               placementTemplateRef:
+                description: Selects the workspace placement template for the connector
+                  runtime when it needs specific node resources.
                 properties:
                   name:
+                    description: Name of the placement template in the workspace policy.
                     maxLength: 63
                     minLength: 1
                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
@@ -1628,6 +1658,8 @@ spec:
                 - name
                 type: object
               project:
+                description: Names the source project that contains the allowed datasets.
+                  Use another connection for tables in another project.
                 maxLength: 30
                 minLength: 6
                 pattern: ^[a-z][a-z0-9-]{4,28}[a-z0-9]$
@@ -1650,27 +1682,45 @@ spec:
                 provider audience
               rule: (has(self.authMode) && self.authMode == 'federation') == has(self.federationAudience)
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -1684,14 +1734,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -1699,38 +1760,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object
@@ -1748,7 +1840,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: 371926152648c1f38deedc9ff8ef3ce45965c21ea8ae5fc29f6c6027d539629b
   name: gcsconnections.google.sources.prokrust.ai
 spec:
   group: google.sources.prokrust.ai
@@ -1761,25 +1852,43 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Gives tables a connection to source objects in a Google Cloud
+          Storage bucket and prefix.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             properties:
               authMode:
+                description: Selects how the connector obtains a source token. Use
+                  serviceAccountKey for a mounted Google key or impersonation for
+                  GKE workload identity. Omission uses key-based authentication.
                 enum:
                 - serviceAccountKey
                 - impersonation
                 type: string
               bucket:
+                description: Names the Cloud Storage bucket that holds the source
+                  objects. Use a separate connection to read a different bucket.
                 maxLength: 222
                 minLength: 3
                 pattern: ^[a-z0-9][a-z0-9._-]*[a-z0-9]$
                 type: string
               bucketProjectNumber:
+                description: Specifies the Google Cloud project number the connector
+                  expects to own the bucket. Use the owner’s numeric project number
+                  for a cross-project source.
                 pattern: ^[1-9][0-9]{0,19}$
                 type: string
               credentialsSecretRef:
+                description: Selects a source key for serviceAccountKey authentication.
+                  Omit this reference when a workload impersonates the source service
+                  account.
                 properties:
                   name:
+                    description: Names the Secret in the workspace that contains service-account.json.
+                      Choose the Secret whose key belongs to the expected service
+                      account.
                     maxLength: 253
                     minLength: 1
                     pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
@@ -1788,13 +1897,19 @@ spec:
                 - name
                 type: object
               expectedServiceAccountEmail:
+                description: Identifies the Google service account allowed to read
+                  the source. Use the key owner’s email for key authentication or
+                  the target account’s email for impersonation.
                 maxLength: 254
                 minLength: 20
                 pattern: ^[a-z0-9][a-z0-9-]*@[a-z0-9][a-z0-9-]*[.]iam[.]gserviceaccount[.]com$
                 type: string
               placementTemplateRef:
+                description: Selects the workspace placement template for the connector
+                  runtime when it needs specific node resources.
                 properties:
                   name:
+                    description: Name of the placement template in the workspace policy.
                     maxLength: 63
                     minLength: 1
                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
@@ -1803,6 +1918,9 @@ spec:
                 - name
                 type: object
               prefix:
+                description: Limits the object names the connector can select. Set
+                  a prefix for a single export directory. An empty prefix allows the
+                  whole bucket within the reader’s IAM permissions.
                 maxLength: 1024
                 type: string
             required:
@@ -1818,27 +1936,45 @@ spec:
               rule: (!has(self.authMode) || self.authMode == 'serviceAccountKey')
                 == has(self.credentialsSecretRef)
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -1852,14 +1988,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -1867,38 +2014,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object
@@ -3110,7 +3288,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: e31b16a2b9fc7060ca9357ddfcffcfb89a69f37bb849b82706de9303f8c62769
   name: icebergconnections.apache.sources.prokrust.ai
 spec:
   group: apache.sources.prokrust.ai
@@ -3123,8 +3300,12 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Connects a workspace to Apache Iceberg source data using its
+          configured storage and catalog settings.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             oneOf:
             - required:
               - metadataPath
@@ -3132,8 +3313,14 @@ spec:
               - catalog
             properties:
               catalog:
+                description: Lets a REST catalog resolve Iceberg table names to metadata
+                  files within the storage scope. Use it when readers must select
+                  by namespace and table.
                 properties:
                   allowedNamespaces:
+                    description: Limits which catalog namespaces readers can select.
+                      List the permitted namespaces, with each namespace expressed
+                      as its sequence of name segments.
                     items:
                       items:
                         maxLength: 1024
@@ -3146,15 +3333,25 @@ spec:
                     minItems: 1
                     type: array
                   auth:
+                    description: Selects the authentication method for catalog requests.
+                      Use anonymous for a catalog that permits unauthenticated reads.
+                      Use bearer when it requires the catalog-token from the source
+                      Secret.
                     enum:
                     - anonymous
                     - bearer
                     type: string
                   endpoint:
+                    description: Sets the HTTPS base URL of the REST catalog. Use
+                      the approved catalog address, including its base path, when
+                      a catalog resolves table names.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   policyRef:
+                    description: Names the installation’s endpoint policy for the
+                      REST catalog. Ask the operator which policy permits the selected
+                      catalog address.
                     maxLength: 128
                     minLength: 1
                     pattern: ^[A-Za-z0-9_-]+$
@@ -3166,8 +3363,14 @@ spec:
                 - auth
                 type: object
               credentialsSecretRef:
+                description: Selects the source credentials for storage reads. Bearer
+                  authentication to a REST catalog also reads its token from this
+                  Secret.
                 properties:
                   name:
+                    description: Names the Secret in this workspace. Choose the Secret
+                      with credentials for the selected backend and expected source
+                      principal.
                     maxLength: 253
                     minLength: 1
                     pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
@@ -3176,6 +3379,9 @@ spec:
                 - name
                 type: object
               metadataPath:
+                description: Points directly to an Iceberg table metadata JSON file,
+                  relative to the storage prefix. Choose this mode for a known metadata
+                  file. Omit it when a REST catalog resolves tables.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -3190,25 +3396,41 @@ spec:
                 - name
                 type: object
               storage:
+                description: Sets the storage identity and the outer limit on the
+                  objects this connection may read. Use a separate connection for
+                  tables outside that location.
                 properties:
                   backend:
+                    description: Selects the storage API and credential format. Use
+                      s3 for Amazon S3 or gcs for Google Cloud Storage.
                     enum:
                     - s3
                     - gcs
                     type: string
                   bucket:
+                    description: Names the bucket that contains the source table objects.
+                      Select the actual storage bucket even when a REST catalog supplies
+                      the table location.
                     maxLength: 63
                     minLength: 3
                     type: string
                   expectedPrincipal:
+                    description: Identifies the principal for storage reads. Use the
+                      source AWS role ARN for S3 or the Google service account email
+                      for GCS.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   prefix:
+                    description: Limits file reads to this key prefix within the bucket.
+                      Use a trailing slash for a directory prefix. Use an empty string
+                      for the bucket root.
                     maxLength: 1024
                     minLength: 0
                     type: string
                   region:
+                    description: Selects the Region for S3 requests. Use the bucket’s
+                      AWS Region for S3. Omit this field for GCS.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -3226,27 +3448,45 @@ spec:
             - message: Connection spec is immutable
               rule: self == oldSelf
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -3260,14 +3500,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -3275,38 +3526,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object
@@ -5038,7 +5320,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: afa69f2b06695bee562f9512caa97221193a207e82ef136a4f8700910495556d
   name: paimonconnections.apache.sources.prokrust.ai
 spec:
   group: apache.sources.prokrust.ai
@@ -5051,8 +5332,12 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Connects a workspace to Apache Paimon tables in a configured
+          warehouse.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             oneOf:
             - required:
               - warehousePath
@@ -5060,8 +5345,14 @@ spec:
               - catalog
             properties:
               catalog:
+                description: Lets a REST catalog resolve Paimon databases and table
+                  names within the storage scope. Use it when the selected table is
+                  registered in a REST catalog.
                 properties:
                   allowedNamespaces:
+                    description: Limits which catalog namespaces readers can select.
+                      List the permitted namespaces, with each namespace expressed
+                      as its sequence of name segments.
                     items:
                       items:
                         maxLength: 1024
@@ -5074,15 +5365,25 @@ spec:
                     minItems: 1
                     type: array
                   auth:
+                    description: Selects the authentication method for catalog requests.
+                      Use anonymous for a catalog that permits unauthenticated reads.
+                      Use bearer when it requires the catalog-token from the source
+                      Secret.
                     enum:
                     - anonymous
                     - bearer
                     type: string
                   endpoint:
+                    description: Sets the HTTPS base URL of the REST catalog. Use
+                      the approved catalog address, including its base path, when
+                      a catalog resolves table names.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   policyRef:
+                    description: Names the installation’s endpoint policy for the
+                      REST catalog. Ask the operator which policy permits the selected
+                      catalog address.
                     maxLength: 128
                     minLength: 1
                     pattern: ^[A-Za-z0-9_-]+$
@@ -5094,8 +5395,14 @@ spec:
                 - auth
                 type: object
               credentialsSecretRef:
+                description: Selects the source credentials for storage reads. Bearer
+                  authentication to a REST catalog also reads its token from this
+                  Secret.
                 properties:
                   name:
+                    description: Names the Secret in this workspace. Choose the Secret
+                      with credentials for the selected backend and expected source
+                      principal.
                     maxLength: 253
                     minLength: 1
                     pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
@@ -5114,25 +5421,41 @@ spec:
                 - name
                 type: object
               storage:
+                description: Sets the storage identity and the outer limit on the
+                  objects this connection may read. Use a separate connection for
+                  tables outside that location.
                 properties:
                   backend:
+                    description: Selects the storage API and credential format. Use
+                      s3 for Amazon S3 or gcs for Google Cloud Storage.
                     enum:
                     - s3
                     - gcs
                     type: string
                   bucket:
+                    description: Names the bucket that contains the source table objects.
+                      Select the actual storage bucket even when a REST catalog supplies
+                      the table location.
                     maxLength: 63
                     minLength: 3
                     type: string
                   expectedPrincipal:
+                    description: Identifies the principal for storage reads. Use the
+                      source AWS role ARN for S3 or the Google service account email
+                      for GCS.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   prefix:
+                    description: Limits file reads to this key prefix within the bucket.
+                      Use a trailing slash for a directory prefix. Use an empty string
+                      for the bucket root.
                     maxLength: 1024
                     minLength: 0
                     type: string
                   region:
+                    description: Selects the Region for S3 requests. Use the bucket’s
+                      AWS Region for S3. Omit this field for GCS.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -5143,6 +5466,9 @@ spec:
                 - expectedPrincipal
                 type: object
               warehousePath:
+                description: Locates the filesystem warehouse relative to the storage
+                  prefix. An empty path uses that prefix as the warehouse root. Omit
+                  this field when selecting tables through a REST catalog.
                 maxLength: 1024
                 minLength: 0
                 type: string
@@ -5154,27 +5480,45 @@ spec:
             - message: Connection spec is immutable
               rule: self == oldSelf
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -5188,14 +5532,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -5203,38 +5558,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object
@@ -11168,7 +11554,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: 94e80b34d351d5dd77b00189c62435c80ad5d4d6f12de145fd61e4e1d48283b6
   name: s3connections.aws.sources.prokrust.ai
 spec:
   group: aws.sources.prokrust.ai
@@ -11181,20 +11566,34 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Gives tables a connection to source objects in an Amazon S3 bucket
+          and prefix.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             properties:
               bucket:
+                description: Names the S3 bucket that holds the source objects. Create
+                  another connection if your data moves to a different bucket.
                 maxLength: 63
                 minLength: 3
                 pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$
                 type: string
               bucketOwner:
+                description: Supplies the expected AWS account ID on bucket requests.
+                  Use the source bucket owner’s account ID for cross-account reads.
                 pattern: ^[0-9]{12}$
                 type: string
               credentialsSecretRef:
+                description: Selects the workspace Secret with AWS credentials for
+                  source reads. Use a separate Secret when the source requires a different
+                  reader.
                 properties:
                   name:
+                    description: Use the Kubernetes name of the Secret in this connection’s
+                      workspace. The connector reads its AWS access key, secret key,
+                      and optional session token.
                     maxLength: 253
                     minLength: 1
                     pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
@@ -11203,12 +11602,18 @@ spec:
                 - name
                 type: object
               expectedPrincipalArn:
+                description: Identifies the AWS principal that the source credentials
+                  must resolve to. Use the source reader’s ARN, including when its
+                  account differs from the bucket owner.
                 maxLength: 2048
                 minLength: 20
                 type: string
               placementTemplateRef:
+                description: Selects the workspace placement template for the connector
+                  runtime when it needs specific node resources.
                 properties:
                   name:
+                    description: Name of the placement template in the workspace policy.
                     maxLength: 63
                     minLength: 1
                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
@@ -11217,9 +11622,14 @@ spec:
                 - name
                 type: object
               prefix:
+                description: Limits source selection to object keys under this prefix.
+                  Use a narrower prefix for one export directory. An empty prefix
+                  allows the whole bucket within the reader’s IAM permissions.
                 maxLength: 1024
                 type: string
               region:
+                description: Selects the AWS Region for S3 requests. Use the Region
+                  of the source bucket.
                 maxLength: 32
                 minLength: 3
                 pattern: ^[a-z0-9-]+$
@@ -11236,27 +11646,45 @@ spec:
             - message: Connection spec is immutable
               rule: self == oldSelf
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -11270,14 +11698,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -11285,38 +11724,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object
@@ -13459,7 +13929,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/provider-crd-sha256: e7cbdb30b5297bf90a49ad2b3b6b3fd04e7182be0e2ad7acb5940d07a2e703f7
   name: syntheticconnections.sources.prokrust.ai
 spec:
   group: sources.prokrust.ai
@@ -13472,16 +13941,25 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
+        description: Generates repeatable event rows inside the cluster from a seed
+          and a partition layout.
         properties:
           spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
             properties:
               partitions:
+                description: Sets the number of generated CSV files. Use one partition
+                  for a single-file test. Increase it to test reads across files.
                 maximum: 100000
                 minimum: 1
                 type: integer
               placementTemplateRef:
+                description: Selects the workspace placement template for the connector
+                  runtime when it needs specific node resources.
                 properties:
                   name:
+                    description: Name of the placement template in the workspace policy.
                     maxLength: 63
                     minLength: 1
                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
@@ -13490,10 +13968,15 @@ spec:
                 - name
                 type: object
               rowsPerPartition:
+                description: Sets the number of data rows in each CSV file. Increase
+                  it for a larger dataset. Use zero to test header-only input.
                 maximum: 100000
                 minimum: 0
                 type: integer
               seed:
+                description: Sets the generated numbers in the CSV value column. Keep
+                  the seed and layout to reproduce a test. Choose another seed for
+                  different numbers.
                 maximum: 999999
                 minimum: 0
                 type: integer
@@ -13506,27 +13989,45 @@ spec:
             - message: Connection spec is immutable
               rule: self == oldSelf
           status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
             properties:
               conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
                 items:
                   properties:
                     lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
                       format: date-time
                       type: string
                     message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
                       type: string
                     observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
                       format: int64
                       type: integer
                     reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
                       type: string
                     status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
                       enum:
                       - "True"
                       - "False"
                       - Unknown
                       type: string
                     type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
                       type: string
                   required:
                   - type
@@ -13540,14 +14041,25 @@ spec:
                 - type
                 x-kubernetes-list-type: map
               configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
                 type: string
               observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
                 format: int64
                 type: integer
               releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
                 format: int64
                 type: integer
               resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
@@ -13555,38 +14067,69 @@ spec:
               rootUIDs:
                 additionalProperties:
                   type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
                 type: object
               runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
                 properties:
                   acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
                     type: boolean
                   admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
                     format: int64
                     type: integer
                   deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
                     type: string
                   port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
                     maximum: 65535
                     minimum: 1
                     type: integer
                   protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
                     minimum: 1
                     type: integer
                   providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
                     type: string
                   providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
                     minimum: 0
                     type: integer
                   readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
                     minimum: 0
                     type: integer
                   releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
                     items:
                       type: string
                     type: array
                   serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
                     type: string
                   serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
                     type: string
                 type: object
             type: object

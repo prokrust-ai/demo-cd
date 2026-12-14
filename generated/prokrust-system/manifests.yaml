@@ -121,7 +121,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.37.0-rc.2
+    helm.sh/chart: web-api-0.38.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 ---
@@ -1546,17 +1546,18 @@ data:
   ballista.chartVersion: 0.4.1-rc.2
   ballista.version: 0.4.1-rc.2
   batch-predictor.version: 0.14.0-rc.2
-  compositionVersion: 0.39.0-rc.1
+  compositionVersion: 0.41.0-rc.1
   data-job.version: 0.15.0-rc.2
   serving.version: 0.14.0-rc.2
   trainer.version: 0.18.0-rc.3
-  web-api.version: 0.37.0-rc.2
+  web-api.chartVersion: 0.38.0-rc.1
+  web-api.version: 0.38.0-rc.1
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-component-versions
   namespace: prokrust-system
 ---
@@ -2343,7 +2344,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-license-metrics
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-license-metrics
   namespace: prokrust-system
 spec:
@@ -2447,7 +2448,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.37.0-rc.2
+    helm.sh/chart: web-api-0.38.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -2482,7 +2483,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-application-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-application-controller
   namespace: prokrust-system
 spec:
@@ -2509,7 +2510,7 @@ spec:
         - $(RP_POD_NAMESPACE)
         env:
         - name: PROKRUST_RELEASE_VERIFICATION
-          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0","trustDigest":"sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6","trustRevision":1,"version":"0.39.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272"}'
+          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ea8e367d23adbdc7561f11dd0063e91c01464ce190a94dba5468c7c9eebc0189","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2","trustDigest":"sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac","trustRevision":2,"version":"0.41.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:fd9ea08af5c1afd4f9261a0d950f135f37e4e68fdc5401bd762a86753b3f266e"}'
         - name: RP_PROFILING_ENABLED
           value: "true"
         - name: RP_PROFILING_BACKEND_URL
@@ -2586,7 +2587,7 @@ spec:
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
         - name: RP_ARTIFACT_AUTH_MODE
           value: workload-identity
-        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
+        image: ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2677,7 +2678,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-0adaa0fe25df
+          secretName: prokrust-release-evidence-9a9982af8ab6
       - configMap:
           name: prokrust-connector-bigquery-registry
           optional: true
@@ -2722,7 +2723,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-ballista-cluster-controller
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-ballista-cluster-controller
   namespace: prokrust-system
 spec:
@@ -2749,7 +2750,7 @@ spec:
         - $(RP_POD_NAMESPACE)
         env:
         - name: PROKRUST_RELEASE_VERIFICATION
-          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ddc5f6e057f38f424b1572590dc88df0775b12d3f41b898c568987a8ea5fd75d","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0","trustDigest":"sha256:566dea9c140c7475df30aaa9ef6ec285a48ce0ec87856ce850dc815b45b8c4e6","trustRevision":1,"version":"0.39.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272"}'
+          value: '{"crdBundleSha256":"29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad","manifestDigest":"sha256:ea8e367d23adbdc7561f11dd0063e91c01464ce190a94dba5468c7c9eebc0189","mode":"enforce","operator":"ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2","trustDigest":"sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac","trustRevision":2,"version":"0.41.0-rc.1","webApi":"ar.prokrust.io/prokrust/web-api@sha256:fd9ea08af5c1afd4f9261a0d950f135f37e4e68fdc5401bd762a86753b3f266e"}'
         - name: PROKRUST_CONNECTORS_ENABLED
           value: "true"
         - name: AWS_REGION
@@ -2784,7 +2785,7 @@ spec:
           value: irsa
         - name: RP_ARTIFACT_AWS_ROLE_ARN
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
-        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
+        image: ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2845,7 +2846,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-0adaa0fe25df
+          secretName: prokrust-release-evidence-9a9982af8ab6
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -3370,7 +3371,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prokrust-web-api
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.37.0-rc.2
+    helm.sh/chart: web-api-0.38.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -3423,7 +3424,7 @@ spec:
           value: irsa
         - name: RP_ARTIFACT_AWS_ROLE_ARN
           value: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
-        image: ar.prokrust.io/prokrust/web-api@sha256:0cfefbd74c45ff293d535ed128e80aacb453a581cda49bfff9999bc55cf5d272
+        image: ar.prokrust.io/prokrust/web-api@sha256:fd9ea08af5c1afd4f9261a0d950f135f37e4e68fdc5401bd762a86753b3f266e
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -6338,7 +6339,7 @@ spec:
           value: argocd
         - name: PROKRUST_UNINSTALL_ARGO_APPLICATION
           value: prokrust-system
-        image: ar.prokrust.io/prokrust/operator@sha256:4b7e5de419f9704188014af3266653fe2bb7f5317681006cc89c85522d6411a0
+        image: ar.prokrust.io/prokrust/operator@sha256:af5bacd0f9aa61e50134417813cad346075f0ac0154a0a8d2615c41b49ce7df2
         imagePullPolicy: IfNotPresent
         name: deactivate
         resources:
@@ -6512,7 +6513,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-aws-auth
   namespace: prokrust-system
 spec:
@@ -6535,7 +6536,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-ballista-controller-egress
   namespace: prokrust-system
 spec:
@@ -6610,7 +6611,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-gcp-control-plane-egress
   namespace: prokrust-system
 spec:
@@ -6723,7 +6724,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: prokrust-operator-egress
   namespace: prokrust-system
 spec:
@@ -6993,7 +6994,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.37.0-rc.2
+    helm.sh/chart: web-api-0.38.0-rc.1
   name: prokrust-web-api
   namespace: prokrust-system
 spec:
@@ -7053,7 +7054,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: web-api-0.37.0-rc.2
+    helm.sh/chart: web-api-0.38.0-rc.1
   name: prokrust-web-api-aws-auth
   namespace: prokrust-system
 spec:
@@ -7097,7 +7098,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: prokrust
-    helm.sh/chart: prokrust-system-0.39.0-rc.1
+    helm.sh/chart: prokrust-system-0.41.0-rc.1
   name: default
   namespace: prokrust-system
 spec:
@@ -7463,6 +7464,50 @@ webhooks:
     resources:
     - snapshotpreparations
     - snapshotbuilds
+    scope: Namespaced
+  sideEffects: None
+  timeoutSeconds: 10
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: prokrust-license-webhook
+      namespace: prokrust-system
+      path: /validate-query
+      port: 443
+  failurePolicy: Fail
+  matchPolicy: Equivalent
+  name: lifecycle.query.prokrust.ai
+  namespaceSelector:
+    matchLabels:
+      prokrust.ai/installation: prokrust-system
+  rules:
+  - apiGroups:
+    - ml.prokrust.ai
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    - DELETE
+    resources:
+    - predictionqueries
+    scope: Namespaced
+  - apiGroups:
+    - ml.prokrust.ai
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - trainingstudies
+    - trainingstudies/status
+    - trainingruns
+    - predictionruns
+    - inferenceendpoints
+    - models
+    - models/status
     scope: Namespaced
   sideEffects: None
   timeoutSeconds: 10
