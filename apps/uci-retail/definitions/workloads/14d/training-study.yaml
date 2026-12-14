@@ -1,0 +1,68 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: TrainingStudy
+metadata:
+  name: next-products-14d-experts
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '5'
+spec:
+  template:
+    queryRef:
+      name: next-products-14d
+    graphSnapshotSource:
+      kind: SnapshotPreparation
+      name: uci-retail-v1
+    anchors:
+      start: '2011-07-22T00:00:00Z'
+      end: '2011-11-26T00:00:00Z'
+      step: 14d
+    split:
+      type: TemporalRatio
+      train: 0.6
+      validation: 0.2
+      test: 0.2
+    model:
+      family: IndependentTemporalV1
+      relationVisibility:
+        targetRelation: HistoricalOnly
+      linkTraining:
+        experts: {repeat: 1, discovery: 1, seasonality: 1}
+      batchSize: 256
+      dropout: 0
+      earlyStoppingPatience: 1
+      fanout: [16, 4]
+      hiddenDimension: 32
+      layers: 2
+      learningRate: 0.001
+      maxEpochs: 1
+      reportRankingMetrics: true
+      temporalStrategy: Last
+      validationMetric: NdcgAtK
+    placementTemplateRef:
+      name: cpu-training
+    cpuWorkers: 4
+    resources:
+      requests:
+        cpu: 1500m
+        memory: 7Gi
+      limits:
+        cpu: '4'
+        memory: 12Gi
+  objective: ValidationNdcgAtK
+  grid:
+    # The template supplies the first of four mixes at three seasonal strengths.
+    expertPlans:
+    - {repeat: 1, discovery: 1, seasonality: 0.5}
+    - {repeat: 1, discovery: 1, seasonality: 0}
+    - {repeat: 1, discovery: 0.25, seasonality: 1}
+    - {repeat: 1, discovery: 0.25, seasonality: 0.5}
+    - {repeat: 1, discovery: 0.25, seasonality: 0}
+    - {repeat: 0.5, discovery: 1, seasonality: 1}
+    - {repeat: 0.5, discovery: 1, seasonality: 0.5}
+    - {repeat: 0.5, discovery: 1, seasonality: 0}
+    - {repeat: 0.25, discovery: 1, seasonality: 1}
+    - {repeat: 0.25, discovery: 1, seasonality: 0.5}
+    - {repeat: 0.25, discovery: 1, seasonality: 0}
+  seeds: ['44']
+  maxTrials: 12
+  maxConcurrentTrials: 3
