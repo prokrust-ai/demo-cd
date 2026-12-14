@@ -43,7 +43,7 @@ class UciWorkspaceTest(unittest.TestCase):
         objects = [yaml.safe_load((DEFINITIONS / path).read_text()) for path in paths]
         by_kind = {(obj["kind"], obj["metadata"]["name"]): obj["spec"] for obj in objects}
         self.assertEqual(len(by_kind), len(paths))
-        self.assertEqual(len(paths), 10)
+        self.assertEqual(len(paths), 11)
         self.assertTrue(all(o["metadata"]["namespace"] == "uci-retail" for o in objects))
         return by_kind
 
@@ -87,6 +87,27 @@ class UciWorkspaceTest(unittest.TestCase):
         self.assertEqual(template["resources"]["limits"]["cpu"], "4")
         for resources in template["resources"].values():
             self.assertNotIn("nvidia.com/gpu", resources)
+
+    def test_14d_gpu_study_matches_cpu_comparison(self):
+        by_kind = self.definitions()
+        cpu = by_kind["TrainingStudy", "next-products-14d-experts"]
+        gpu = by_kind["TrainingStudy", "next-products-14d-gpu-experts"]
+        for key in ("objective", "grid", "seeds", "maxTrials"):
+            self.assertEqual(gpu[key], cpu[key], key)
+        template = gpu["template"]
+        for key in ("queryRef", "graphSnapshotSource", "anchors", "split"):
+            self.assertEqual(template[key], cpu["template"][key], key)
+        model = template["model"]
+        for key in ("relationVisibility", "linkTraining", "validationMetric", "reportRankingMetrics"):
+            self.assertEqual(model[key], cpu["template"]["model"][key], key)
+        self.assertEqual(model.get("family", "HeteroCountTimeV2"), "HeteroCountTimeV2")
+        self.assertEqual(model["maxEpochs"], 4)
+        self.assertEqual(model["earlyStoppingPatience"], 2)
+        self.assertEqual(gpu["maxConcurrentTrials"], 1)
+        self.assertEqual(template["placementTemplateRef"], {"name": "gpu-training"})
+        self.assertEqual(template["cpuWorkers"], 1)
+        for key in ("requests", "limits"):
+            self.assertEqual(template["resources"][key]["nvidia.com/gpu"], "1")
 
     def test_temporal_graph_and_sources(self):
         by_kind = self.definitions()

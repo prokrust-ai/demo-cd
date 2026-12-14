@@ -15,23 +15,29 @@ FOR EACH customers.id
 
 ## Compare 14-day recommendations
 
-The [study](definitions/workloads/14d/training-study.yaml) compares twelve
-`IndependentTemporalV1` profiles by validation NDCG@5. It uses seed 44 and the
-same snapshot for every trial. Ten observation dates fall 14 days apart from
+Two studies compare the same twelve profiles by validation NDCG@5. The
+[CPU study](definitions/workloads/14d/training-study.yaml) fits independent
+experts with `IndependentTemporalV1`. The
+[GPU study](definitions/workloads/14d/training-study-gpu.yaml) trains the
+default `HeteroCountTimeV2` graph model on CUDA. It validates each epoch and
+stops after two checks without improvement or four epochs.
+
+Both use seed 44 and the same snapshot. Ten observation dates fall 14 days apart from
 July 22 to November 25, 2011. The final label window ends on December 9.
 Only earlier purchases are visible when ranking a customer's next products.
 
 The baseline sets all three strengths to 1. For each repeat/discovery pair
-`(1, 1)`, `(1, 0.25)`, `(0.5, 1)` and `(0.25, 1)`, the study tries seasonality
+`(1, 1)`, `(1, 0.25)`, `(0.5, 1)` and `(0.25, 1)`, each study tries seasonality
 at 1, 0.5 and 0. Both repeat and new products stay eligible. Compare scores
 within each group of three to see how the seasonal signal affects ranking.
 
 ```sh
-kubectl -n uci-retail get trainingstudy next-products-14d-experts -o json |
-  jq -r '([.spec.template.model.linkTraining.experts] + .spec.grid.expertPlans) as $plans |
-    ["repeat", "discovery", "seasonality", "phase", "validation NDCG@5"],
+kubectl -n uci-retail get trainingstudy next-products-14d-experts next-products-14d-gpu-experts -o json |
+  jq -r '["model", "repeat", "discovery", "seasonality", "phase", "validation NDCG@5"],
+    (.items[] | .spec.template.model as $model |
+    ([$model.linkTraining.experts] + .spec.grid.expertPlans) as $plans |
     (.status.trials[]? | $plans[.candidateIndex] as $p |
-     [$p.repeat, $p.discovery, $p.seasonality, .phase, .validationScore]) | @tsv'
+     [$model.family, $p.repeat, $p.discovery, $p.seasonality, .phase, .validationScore])) | @tsv'
 ```
 
 ## Data and clock
@@ -83,13 +89,15 @@ The source reader, connector staging role, workspace writer and Ballista
 have separate permissions. No source keys are stored in this repository.
 
 The workspace enrollment hook runs before the connection. Sync waves then
-create the tables, graph, queries, [snapshot](definitions/snapshot.yaml) and study.
+create the tables, graph, queries, [snapshot](definitions/snapshot.yaml) and studies.
 The snapshot verifies all four source reads and materializes the graph.
-A full sync starts training and can incur CPU and storage costs. Up to three
-trials run in parallel, each with four CPU workers, a 1500m CPU request and
-a four-CPU limit. When upgrading a workspace with a different producer limit,
+A full sync starts training and can incur CPU, GPU and storage costs. The CPU
+study allows three parallel trials, each with four workers, a 1500m CPU request
+and a four-CPU limit. The GPU study runs one trial at a time on one NVIDIA GPU.
+The workspace shares three producer slots across studies.
+When upgrading a workspace with a different producer limit,
 drain producers and replace the idle `BallistaCluster/default` once. Verify
-its limit matches the policy and producer semaphore before syncing the study.
+its limit matches the policy and producer semaphore before syncing the studies.
 
 The workspace creates no batch prediction or inference endpoint.
 Demo validates a pinned ServingRuntime
