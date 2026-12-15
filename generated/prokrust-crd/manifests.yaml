@@ -4,7 +4,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -872,7 +872,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2094,7 +2094,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2508,7 +2508,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3606,7 +3606,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4616,7 +4616,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4818,7 +4818,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5638,7 +5638,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6040,7 +6040,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6486,7 +6486,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -8127,7 +8127,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -8219,7 +8219,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -11804,7 +11804,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -12795,7 +12795,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14147,7 +14147,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14312,7 +14312,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15327,7 +15327,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -16136,7 +16136,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -16416,9 +16416,12 @@ spec:
                     default: HeteroCountTimeV2
                     description: |-
                       Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
-                      to fit separate experts on CPU for temporal links. Set HistoricalOnly, at
-                      least one expert strength, and NdcgAtK. Omit validationIntervalSteps,
-                      pairwise loss and hard-negative mining. Validation runs after the full fit.
+                      to fit separate experts for temporal links. Set HistoricalOnly, at least
+                      one expert strength, and NdcgAtK. Omit validationIntervalSteps, pairwise
+                      loss and hard-negative mining. Validation runs after the full fit. To
+                      accelerate discovery with CUDA, set nvidia.com/gpu to "1" in both requests
+                      and limits. Keep discovery positive or omit it to use its default of one.
+                      Use CPU training when discovery is disabled.
                     enum:
                     - HeteroCountTimeV2
                     - IndependentTemporalV1
@@ -16870,8 +16873,13 @@ spec:
                 || self.model.linkTraining.loss != ''BprWithBce'' || (has(self.model.validationMetric)
                 && self.model.validationMetric in [''NdcgAtK'', ''RecallAtK''])'
             - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
-                || (!(''nvidia.com/gpu'' in self.resources.requests) && (!has(self.resources.limits)
-                || !(''nvidia.com/gpu'' in self.resources.limits)))'
+                || (!(''nvidia.com/gpu'' in self.resources.requests) ? (!has(self.resources.limits)
+                || !(''nvidia.com/gpu'' in self.resources.limits)) : (self.resources.requests[''nvidia.com/gpu'']
+                == ''1'' && has(self.resources.limits) && ''nvidia.com/gpu'' in self.resources.limits
+                && self.resources.limits[''nvidia.com/gpu''] == ''1'' && (!has(self.cpuWorkers)
+                || self.cpuWorkers == 1) && has(self.model.linkTraining) && has(self.model.linkTraining.experts)
+                && (!has(self.model.linkTraining.experts.discovery) || self.model.linkTraining.experts.discovery
+                > 0.0)))'
           status:
             maxProperties: 1024
             nullable: true
@@ -17990,7 +17998,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 29e7449e45fb010b42c82f7214385c44cfea3dcdec1a0ed97d92fa489523bfad
+    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -18023,6 +18031,75 @@ spec:
               related runs.
             maxProperties: 1024
             properties:
+              constraints:
+                description: |-
+                  Require every bound to hold before comparing candidates by objective. Use only for
+                  temporal link prediction with HistoricalOnly visibility. Trials still run for all
+                  seeds. Missing scores or an undefined baseline ratio exclude the candidate.
+                items:
+                  maxProperties: 1024
+                  properties:
+                    baseline:
+                      description: |-
+                        Choose PersonalFrequency to compare against the same metric for a ranking based on
+                        visible event counts. Supply minRatio with this field.
+                      enum:
+                      - PersonalFrequency
+                      - null
+                      maxLength: 16384
+                      nullable: true
+                      type: string
+                    max:
+                      description: |-
+                        Set an inclusive upper bound on the mean score across seeds, from zero to one.
+                        Set it at or above min when using both bounds.
+                      format: double
+                      maximum: 1
+                      minimum: 0
+                      nullable: true
+                      type: number
+                    metric:
+                      description: |-
+                        Choose a final validation score at the query's TOP K. Repeat links have visible
+                        history at the anchor and discovery links do not. Share measures the fraction of
+                        recommendations in that group.
+                      enum:
+                      - ValidationNdcgAtK
+                      - ValidationRepeatRecallAtK
+                      - ValidationDiscoveryRecallAtK
+                      - ValidationRepeatPrecisionAtK
+                      - ValidationDiscoveryPrecisionAtK
+                      - ValidationRepeatShareAtK
+                      - ValidationDiscoveryShareAtK
+                      maxLength: 16384
+                      type: string
+                    min:
+                      description: |-
+                        Set an inclusive lower bound on the mean score across seeds, from zero to one.
+                        Omit both absolute bounds when comparing against a baseline.
+                      format: double
+                      maximum: 1
+                      minimum: 0
+                      nullable: true
+                      type: number
+                    minRatio:
+                      description: |-
+                        Require the mean score to reach this nonnegative multiple of the mean baseline.
+                        For example, use 1.05 to require at least five percent improvement.
+                      format: double
+                      minimum: 0
+                      nullable: true
+                      type: number
+                  required:
+                  - metric
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                  x-kubernetes-validations:
+                  - rule: has(self.baseline) == has(self.minRatio) && (has(self.baseline)
+                      != (has(self.min) || has(self.max)))
+                  - rule: '!has(self.min) || !has(self.max) || self.min <= self.max'
+                maxItems: 8
+                type: array
               control:
                 description: |-
                   Request deletion of the reviewed child runs when retiring the study. Admission
@@ -18343,6 +18420,8 @@ spec:
                   metric used to select each checkpoint. Minimize loss and error scores or maximize
                   accuracy. For category ranking and link prediction, ValidationNdcgAtK and
                   ValidationRecallAtK maximize the final validation ranking score at the query's TOP K.
+                  For temporal links with HistoricalOnly visibility, maximize repeat or discovery
+                  precision, recall or recommendation share. Undefined scores exclude a candidate.
                 enum:
                 - ValidationMae
                 - ValidationMse
@@ -18350,6 +18429,12 @@ spec:
                 - ValidationAccuracy
                 - ValidationNdcgAtK
                 - ValidationRecallAtK
+                - ValidationRepeatRecallAtK
+                - ValidationDiscoveryRecallAtK
+                - ValidationRepeatPrecisionAtK
+                - ValidationDiscoveryPrecisionAtK
+                - ValidationRepeatShareAtK
+                - ValidationDiscoveryShareAtK
                 maxLength: 16384
                 type: string
               seeds:
@@ -18601,9 +18686,12 @@ spec:
                         default: HeteroCountTimeV2
                         description: |-
                           Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
-                          to fit separate experts on CPU for temporal links. Set HistoricalOnly, at
-                          least one expert strength, and NdcgAtK. Omit validationIntervalSteps,
-                          pairwise loss and hard-negative mining. Validation runs after the full fit.
+                          to fit separate experts for temporal links. Set HistoricalOnly, at least
+                          one expert strength, and NdcgAtK. Omit validationIntervalSteps, pairwise
+                          loss and hard-negative mining. Validation runs after the full fit. To
+                          accelerate discovery with CUDA, set nvidia.com/gpu to "1" in both requests
+                          and limits. Keep discovery positive or omit it to use its default of one.
+                          Use CPU training when discovery is disabled.
                         enum:
                         - HeteroCountTimeV2
                         - IndependentTemporalV1
@@ -19043,8 +19131,14 @@ spec:
                 - rule: (has(self.anchors) && self.split.type == 'TemporalRatio')
                     || (!has(self.anchors) && self.split.type == 'HashRatio')
                 - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
-                    || (!(''nvidia.com/gpu'' in self.resources.requests) && (!has(self.resources.limits)
-                    || !(''nvidia.com/gpu'' in self.resources.limits)))'
+                    || (!(''nvidia.com/gpu'' in self.resources.requests) ? (!has(self.resources.limits)
+                    || !(''nvidia.com/gpu'' in self.resources.limits)) : (self.resources.requests[''nvidia.com/gpu'']
+                    == ''1'' && has(self.resources.limits) && ''nvidia.com/gpu'' in
+                    self.resources.limits && self.resources.limits[''nvidia.com/gpu'']
+                    == ''1'' && (!has(self.cpuWorkers) || self.cpuWorkers == 1) &&
+                    has(self.model.linkTraining) && has(self.model.linkTraining.experts)
+                    && (!has(self.model.linkTraining.experts.discovery) || self.model.linkTraining.experts.discovery
+                    > 0.0)))'
             required:
             - grid
             - maxTrials
@@ -19074,10 +19168,45 @@ spec:
                 || self.grid.validationMetrics.all(m, m == ''NdcgAtK'')) && (!has(self.grid.expertPlans)
                 || self.grid.expertPlans.all(p, has(p.repeat) || has(p.discovery)
                 || has(p.seasonality))))'
+            - rule: '!has(self.template.model.family) || self.template.model.family
+                != ''IndependentTemporalV1'' || !(''nvidia.com/gpu'' in self.template.resources.requests)
+                || !has(self.grid.expertPlans) || self.grid.expertPlans.all(p, !has(p.discovery)
+                || p.discovery > 0.0)'
+            - rule: ((!has(self.constraints) || self.constraints.size() == 0) && self.objective
+                in ['ValidationMae', 'ValidationMse', 'ValidationLoss', 'ValidationAccuracy',
+                'ValidationNdcgAtK', 'ValidationRecallAtK']) || (has(self.template.anchors)
+                && has(self.template.model.relationVisibility) && self.template.model.relationVisibility.targetRelation
+                == 'HistoricalOnly')
           status:
             maxProperties: 1024
             nullable: true
             properties:
+              candidateExclusions:
+                description: |-
+                  Candidates excluded from final ranking. Inspect the reasons when fewer candidates
+                  qualify than expected or no winner is selected.
+                items:
+                  maxProperties: 1024
+                  properties:
+                    candidateIndex:
+                      description: Index identifying the candidate across all seeds.
+                      format: uint32
+                      minimum: 0
+                      type: integer
+                    reasons:
+                      description: Missing scores, incomplete trials or unmet bounds
+                        preventing selection.
+                      items:
+                        maxLength: 2048
+                        type: string
+                      maxItems: 32
+                      type: array
+                  required:
+                  - candidateIndex
+                  - reasons
+                  type: object
+                maxItems: 32
+                type: array
               conditions:
                 description: |-
                   Controller checks for this resource. Read the type, status, reason, and observed
@@ -19640,6 +19769,27 @@ spec:
                       format: uint32
                       minimum: 0
                       type: integer
+                    constraintScores:
+                      description: Final validation scores in the same order as the
+                        study constraints.
+                      items:
+                        maxProperties: 1024
+                        properties:
+                          baseline:
+                            description: Corresponding reference score for relative
+                              comparisons, when available.
+                            format: double
+                            nullable: true
+                            type: number
+                          value:
+                            description: Final validation score for this seed. An
+                              absent score is undefined.
+                            format: double
+                            nullable: true
+                            type: number
+                        type: object
+                      maxItems: 8
+                      type: array
                     failureCode:
                       maxLength: 2048
                       nullable: true
@@ -19784,7 +19934,9 @@ spec:
         - rule: self.spec.template == oldSelf.spec.template && self.spec.objective
             == oldSelf.spec.objective && self.spec.seeds == oldSelf.spec.seeds &&
             self.spec.grid == oldSelf.spec.grid && self.spec.maxTrials == oldSelf.spec.maxTrials
-            && self.spec.maxConcurrentTrials == oldSelf.spec.maxConcurrentTrials
+            && self.spec.maxConcurrentTrials == oldSelf.spec.maxConcurrentTrials &&
+            has(self.spec.constraints) == has(oldSelf.spec.constraints) && (!has(self.spec.constraints)
+            || self.spec.constraints == oldSelf.spec.constraints)
         - rule: '!has(oldSelf.spec.control) || (has(self.spec.control) && self.spec.control
             == oldSelf.spec.control)'
     served: true
