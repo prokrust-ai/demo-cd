@@ -7,7 +7,7 @@ resources:
 helmCharts:
   - name: prokrust-system
     repo: oci://ar.prokrust.io/charts
-    version: 0.41.0-rc.1
+    version: 0.42.0-rc.1
     releaseName: prokrust-system
     namespace: prokrust-system
     valuesFile: values.yaml
@@ -63,31 +63,3 @@ helmCharts:
       - connectors/common.yaml
     valuesInline:
       runtimeServiceAccountName: prokrust-connector-runtime-synthetic
-
-# Serve the UI from Web API 0.39.0-rc.1 while keeping the signed System server.
-# Remove this patch when upgrading the server. Fail closed if the base image changes.
-patches:
-  - target:
-      group: apps
-      version: v1
-      kind: Deployment
-      name: prokrust-web-api
-      namespace: prokrust-system
-    patch: |-
-      - op: test
-        path: /spec/template/spec/containers/0/image
-        value: ar.prokrust.io/prokrust/web-api@sha256:fd9ea08af5c1afd4f9261a0d950f135f37e4e68fdc5401bd762a86753b3f266e
-      - op: add
-        path: /spec/template/spec/volumes/-
-        value:
-          name: web-ui
-          image:
-            reference: ar.prokrust.io/prokrust/web-api@sha256:44f26ebf6742a5a227ee33df9a0ef2b504d37b83294a7bab950c38be681eb256
-            pullPolicy: IfNotPresent
-      - op: add
-        path: /spec/template/spec/containers/0/volumeMounts/0
-        value:
-          name: web-ui
-          mountPath: /usr/local/share/prokrust/ui
-          subPath: usr/local/share/prokrust/ui
-          readOnly: true
