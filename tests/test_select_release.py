@@ -256,6 +256,35 @@ class RenderTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immutable ArtifactStore"):
             release.ballista_changes(before, after, app)
 
+    def test_browser_inventory_can_list_every_registered_connection_kind(self):
+        # ConnectionsPanel requests every kind, including empty collections.
+        expected = set()
+        for connector in self.selection["connectors"]:
+            registry = release.resource(self.system, "ConfigMap", f"prokrust-{connector}-registry")
+            for kind in json.loads(registry["data"]["descriptor.json"])["connectionKinds"]:
+                expected.add((kind["apiVersion"].split("/")[0], kind["plural"]))
+
+        for app in ("uci-retail", "thelook-ecommerce"):
+            docs = documents(app)
+            for identity in ("demo-guest", "demo-admin"):
+                with self.subTest(workspace=app, identity=identity):
+                    access = release.resource(docs, "ProkrustAccessBinding", identity)
+                    account = access["spec"]["serviceAccountRef"]["name"]
+                    binding = release.resource(docs, "RoleBinding", account)
+                    self.assertIn({"kind": "ServiceAccount", "name": account, "namespace": app},
+                                  binding["subjects"])
+                    self.assertEqual(binding["roleRef"]["kind"], "Role")
+                    role = release.resource(docs, "Role", binding["roleRef"]["name"])
+                    self.assertEqual(role["metadata"]["namespace"], app)
+                    listed = set()
+                    for rule in role["rules"]:
+                        if identity == "demo-guest":
+                            self.assertLessEqual(set(rule["verbs"]), {"get", "list", "watch"})
+                        if "list" in rule["verbs"] and not rule.get("resourceNames"):
+                            listed.update((group, name) for group in rule["apiGroups"]
+                                          for name in rule["resources"])
+                    self.assertFalse(expected - listed, f"Missing browser list grants: {sorted(expected - listed)}")
+
     def test_workspace_locks_runtime_retention_and_discovery(self):
         for app in ("uci-retail", "thelook-ecommerce"):
             docs = documents(app)

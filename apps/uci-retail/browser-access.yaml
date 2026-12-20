@@ -55,6 +55,22 @@ rules:
   - update
   - patch
   - delete
+# The browser lists every installed kind, including empty collections.
+- apiGroups: [azure.sources.prokrust.ai]
+  resources: [adlsconnections]
+  verbs: [list]
+- apiGroups: [aws.sources.prokrust.ai]
+  resources: [redshiftconnections]
+  verbs: [list]
+- apiGroups: [apache.sources.prokrust.ai]
+  resources: [icebergconnections, paimonconnections]
+  verbs: [list]
+- apiGroups: [google.sources.prokrust.ai]
+  resources: [bigqueryconnections, gcsconnections]
+  verbs: [list]
+- apiGroups: [sources.prokrust.ai]
+  resources: [databricksconnections, postgresconnections, snowflakeconnections, syntheticconnections]
+  verbs: [list]
 - apiGroups:
   - aws.sources.prokrust.ai
   resources:
@@ -178,6 +194,22 @@ rules:
   - trainingruns
   - trainingstudies
   verbs: *id001
+# The browser lists every installed kind, including empty collections.
+- apiGroups: [azure.sources.prokrust.ai]
+  resources: [adlsconnections]
+  verbs: [list]
+- apiGroups: [aws.sources.prokrust.ai]
+  resources: [redshiftconnections]
+  verbs: [list]
+- apiGroups: [apache.sources.prokrust.ai]
+  resources: [icebergconnections, paimonconnections]
+  verbs: [list]
+- apiGroups: [google.sources.prokrust.ai]
+  resources: [bigqueryconnections, gcsconnections]
+  verbs: [list]
+- apiGroups: [sources.prokrust.ai]
+  resources: [databricksconnections, postgresconnections, snowflakeconnections, syntheticconnections]
+  verbs: [list]
 - apiGroups:
   - aws.sources.prokrust.ai
   resources:
