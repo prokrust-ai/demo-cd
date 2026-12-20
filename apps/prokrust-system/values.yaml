@@ -132,7 +132,7 @@ profiling:
 serving:
   enabled: true
 releaseVerification:
-  evidenceSecret: prokrust-release-evidence-527c8efc3c91
+  evidenceSecret: prokrust-release-evidence-bc127b321505
   manifestDigest: sha256:071139403b23aa91e72f808c8f4fe39bb7b5c689d33fdccb80b727696dbfba72
   mode: enforce
   trustDigest: sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac
