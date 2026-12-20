@@ -1,6 +1,7 @@
 """Keep the UCI source, temporal graph, ranking queries and study consistent."""
 from datetime import datetime, timedelta
 import json
+import os
 from pathlib import Path
 import unittest
 
@@ -13,7 +14,7 @@ DEFINITIONS = ROOT / "definitions"
 
 class UciWorkspaceTest(unittest.TestCase):
     def test_controller_can_discover_installed_resources_without_serving_writes(self):
-        manifests = Path("generated/uci-retail/manifests.yaml")
+        manifests = Path(os.getenv("RENDERED_APPS", "generated")) / "uci-retail/manifests.yaml"
         role = next(o for o in yaml.safe_load_all(manifests.read_text())
                     if o and o["kind"] == "Role" and
                     o["metadata"]["name"] == "prokrust-application-controller")
@@ -33,9 +34,8 @@ class UciWorkspaceTest(unittest.TestCase):
             self.assertEqual(actual, verbs, resource)
         rendered = [o for o in yaml.safe_load_all(manifests.read_text()) if o]
         policy = next(o for o in rendered if o["kind"] == "ProkrustPolicy")
-        runtime = next(o for o in rendered if o["kind"] == "ServingRuntime")
-        self.assertEqual(policy["spec"]["execution"]["serving"]["runtime"]["name"],
-                         runtime["metadata"]["name"])
+        names = {o["metadata"]["name"] for o in rendered if o["kind"] == "ServingRuntime"}
+        self.assertIn(policy["spec"]["execution"]["serving"]["runtime"]["name"], names)
         self.assertFalse(any(o["kind"] == "InferenceService" for o in rendered))
 
     def definitions(self):
@@ -110,7 +110,7 @@ class UciWorkspaceTest(unittest.TestCase):
             self.assertEqual(template["resources"][key]["nvidia.com/gpu"], "1")
 
     def test_github_runtime_is_limited_to_uci_staging(self):
-        provider = yaml.safe_load(Path("apps/prokrust-system/connectors/github.yaml").read_text())
+        provider = yaml.safe_load(Path("apps/prokrust-system/connectors/github.yaml").read_text())["github"]
         account = yaml.safe_load((ROOT / "github-runtime.yaml").read_text())["metadata"]
         access = yaml.safe_load((ROOT / "values.yaml").read_text())["connectors"]["artifactAccess"]
         self.assertEqual(provider["workspaceRbacBindings"], ["uci-retail"])

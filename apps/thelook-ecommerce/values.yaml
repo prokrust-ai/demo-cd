@@ -20,6 +20,12 @@ connectors:
   - {apiGroup: aws.sources.prokrust.ai, resource: s3connections}
   - {apiGroup: sources.prokrust.ai, resource: githubconnections}
   - {apiGroup: sources.prokrust.ai, resource: syntheticconnections}
+  # Discovery reads only. No workspace runtime identities for these providers.
+  - {apiGroup: azure.sources.prokrust.ai, resource: adlsconnections}
+  - {apiGroup: sources.prokrust.ai, resource: databricksconnections}
+  - {apiGroup: sources.prokrust.ai, resource: postgresconnections}
+  - {apiGroup: aws.sources.prokrust.ai, resource: redshiftconnections}
+  - {apiGroup: sources.prokrust.ai, resource: snowflakeconnections}
 global:
   awsRegion: us-west-2
   networkFamily: IPv6

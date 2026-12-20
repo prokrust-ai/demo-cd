@@ -1,50 +1,69 @@
 {
   "charts": {
     "prokrust-crds": {
-      "archiveSha256": "51a58a11af9c32172951242f764f8329389836dde124e2f3d5077162b4713a9a",
-      "ociDigest": "sha256:f5e09c270bdacf62e2488f56d9dd2227507d81525bd509eeaa461af0599c5ffc"
+      "archiveSha256": "4a9ea7aca74a67e465bcd436db0df178c849842a23cb4a238e143cbc2c63b5d3",
+      "ociDigest": "sha256:094cae6655136c195f2794dc8743b4bf737a97abcf161182aae6b21d45520704"
     },
     "prokrust-system": {
-      "archiveSha256": "7bb5344d87dd0b8bbf78c9048ea154fd38c8b794c8220d5cf130aae1aea5ae47",
-      "ociDigest": "sha256:57329c88ad745549a25eeaf819042fc1d8894f6a81a9f6ebf79bcfe0a2d9ddce"
+      "archiveSha256": "b23de4108111d498719f999720632abd25467ba1cfe2ade89be2e6f296b324d9",
+      "ociDigest": "sha256:a6bc8cd83657464dbd0e218b2cb08e04131c783593e104cb7d90ab0ae2ef75e4"
     },
     "prokrust-workspace": {
-      "archiveSha256": "50c2928ffc66dac78b07e9c4c655231d8753eea58ffa28c716dc2e1dc67479a4",
-      "ociDigest": "sha256:cc6df0a86cc0285c8f7a00896d1a2d4e2c7c2dbe736501313573d076b4d07641"
+      "archiveSha256": "ea106007eea16158d863b6caf121a3ac976d74e964a0be59c8bc4e219ed27624",
+      "ociDigest": "sha256:45aab63a454f9a36105310bad2bb25b81a41cb6f34a7449cdbb4a0f1afeeb366"
     }
   },
+  "connectorVersions": {
+    "connector-adls": "1.0.0",
+    "connector-bigquery": "1.8.0",
+    "connector-databricks": "1.0.0",
+    "connector-gcs": "1.7.0",
+    "connector-github": "1.1.1",
+    "connector-iceberg": "1.7.0",
+    "connector-paimon": "1.7.0",
+    "connector-postgres": "1.0.0",
+    "connector-redshift": "1.0.0",
+    "connector-s3": "1.7.0",
+    "connector-snowflake": "1.0.0",
+    "connector-synthetic": "1.7.0"
+  },
   "connectors": {
-    "connector-bigquery": "ar.prokrust.io/prokrust/connector-bigquery@sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5",
-    "connector-gcs": "ar.prokrust.io/prokrust/connector-gcs@sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c",
+    "connector-adls": "ar.prokrust.io/prokrust/connector-adls@sha256:49c297ebd48dc3a4ef59f439b6c3ef1d41fb329b12796c6e5bd26f136b91d9d3",
+    "connector-bigquery": "ar.prokrust.io/prokrust/connector-bigquery@sha256:37b5bd524481e9681f5520c1a431a4fcde195165a55cdff407d99e072be3b3da",
+    "connector-databricks": "ar.prokrust.io/prokrust/connector-databricks@sha256:011d664c69bf3cf9996dd132c58ac6b31af49411c0184f77ef96c9c752c95cb3",
+    "connector-gcs": "ar.prokrust.io/prokrust/connector-gcs@sha256:4bfbf4a3b8fe0aa723174bed853e6a7151631cb11ee9e9698a5817a948160163",
     "connector-github": "ar.prokrust.io/prokrust/connector-github@sha256:ef115fc5429e64082c1b6381d6975ce12a50984f35af4e1ae19f1bd6e3eed66b",
-    "connector-iceberg": "ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856",
-    "connector-paimon": "ar.prokrust.io/prokrust/connector-paimon@sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7",
-    "connector-s3": "ar.prokrust.io/prokrust/connector-s3@sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d",
-    "connector-synthetic": "ar.prokrust.io/prokrust/connector-synthetic@sha256:00b1e4a5b82ab5cffcd9d22aeb6e1c93c6852f8248ab4212aa21caafdaab849d"
+    "connector-iceberg": "ar.prokrust.io/prokrust/connector-iceberg@sha256:029e4032cc0723731cfbbd4a30aaff425bad7be7a3edc45bd6cea384acb26a60",
+    "connector-paimon": "ar.prokrust.io/prokrust/connector-paimon@sha256:47d8d3ba6f93547094b2d977e245c2e7dded96600ca672477495f5cafbaa6eaa",
+    "connector-postgres": "ar.prokrust.io/prokrust/connector-postgres@sha256:93c9be3362428a1bd7373785345fb1d97421b235f5ae5969bc06ec813d80297e",
+    "connector-redshift": "ar.prokrust.io/prokrust/connector-redshift@sha256:7e200a0eb51d6c3d35858a4acb212033182abc9606843ae4c7f07d9c00469754",
+    "connector-s3": "ar.prokrust.io/prokrust/connector-s3@sha256:1e32d1478f627b9248a095b18a363d6cd8dc0319856a311135a7768a134deea9",
+    "connector-snowflake": "ar.prokrust.io/prokrust/connector-snowflake@sha256:cfc54bd69fa297b3a63c57c6fdae91005c4eeb551adfc46963ea43d45a4fcc4a",
+    "connector-synthetic": "ar.prokrust.io/prokrust/connector-synthetic@sha256:51ea23802df9ece063f38137cfa9f4c90e4115f3a21695a3a3bbdf68bcbcb63b"
   },
   "crdBundleSha256": "26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8",
+  "evidenceSha256": "1e9a382f36f5f3c2fc976c090b321234dd6869fe324c9406f2d62dd02c5d75dc",
   "images": {
-    "ballistaExecutor": "ar.prokrust.io/prokrust/ballista-executor@sha256:252877e84ef150bf091e3241058b6c1c84ff283edf09d21e718a2e6a4ee5c099",
-    "ballistaScheduler": "ar.prokrust.io/prokrust/ballista-scheduler@sha256:f73d01638bd64e12af75f1ab904b3c26f2f5a8223885472d0056c3bde33e0ca8",
-    "batchPredictor": "ar.prokrust.io/prokrust/batch-predictor@sha256:d20fd65cee93414b01862d160477095b90e093200a5a348a3fa66637ebdbe60d",
-    "batchPredictorCuda": "ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:beae8e35da8801fe22e54196d02fda4b614ab0c833d87832e043ad3dec7f894b",
-    "dataJob": "ar.prokrust.io/prokrust/data-job@sha256:f97339142f0548d63f50cdade3bb1e17320a0713c3abd0e1b2e8e38a803c2557",
-    "modelServer": "ar.prokrust.io/prokrust/model-server@sha256:63664969003c0a512ba3d5c3788eeff04f4c4ec5166df2b6a0f7bc56db9da8b6",
-    "operator": "ar.prokrust.io/prokrust/operator@sha256:a378c9aea5ababe82790789d1893ff18c41bb2e1aaf63045d339a94b36b6e53e",
-    "trainer": "ar.prokrust.io/prokrust/trainer@sha256:d6c8112a27805185643ecbd7b12a44ffbc2e0385503441e32d27c92c976541a2",
-    "trainerCuda": "ar.prokrust.io/prokrust/trainer-cuda@sha256:8ab67f6e7b3f3a0abf5f8a077e3df36fd149a061a25d7b56a22f8941f575f091",
-    "webApi": "ar.prokrust.io/prokrust/web-api@sha256:3666fa5c91902563d30fa1c82ac2b30699e14057b71a8224d5495789ef1ae6cd"
+    "ballistaExecutor": "ar.prokrust.io/prokrust/ballista-executor@sha256:c172dbfe895cc148bbf1e4c235353ffb92ac866202ae21c82aa9b0b846458bde",
+    "ballistaScheduler": "ar.prokrust.io/prokrust/ballista-scheduler@sha256:a4eaa2cbec04868ce3325cd615c7ff9d6e31cc22f533f694a129d746ccfdf463",
+    "batchPredictor": "ar.prokrust.io/prokrust/batch-predictor@sha256:3902c8cdd385e63638e3b90f5bbd9f40eb0fe213f712291fd87718f985339a65",
+    "batchPredictorCuda": "ar.prokrust.io/prokrust/batch-predictor-cuda@sha256:e4e9079ee7ab5802cb5fe2a58f929d68da4dbaae3796c55a8e0773256a48799a",
+    "dataJob": "ar.prokrust.io/prokrust/data-job@sha256:e0910a2040a9cbbf9c4780ba6e762230f84a1a96fd51c0555a741603a831c576",
+    "modelServer": "ar.prokrust.io/prokrust/model-server@sha256:2b9b933a718ab2649bf124efde0ed9199892286e13a3ed5166554cf7354f839d",
+    "operator": "ar.prokrust.io/prokrust/operator@sha256:b7da0a871d5688b1f914a1b558b7cf9ba5417b8b3cc3828c278055f85c0a9e2f",
+    "trainer": "ar.prokrust.io/prokrust/trainer@sha256:af686185ca5af9b47453bff61c2682c7dce4efbcebe378c6b9090d5aaa68c472",
+    "trainerCuda": "ar.prokrust.io/prokrust/trainer-cuda@sha256:515e62de7de38316e606bbd432b66e10d85ea50ada2751a39bc2952239f37678",
+    "webApi": "ar.prokrust.io/prokrust/web-api@sha256:e6142c594140a310fb7532df00c8a2a0342a16b41906714ce570cff4b6ca9e04"
   },
   "lock": {
-    "digest": "sha256:3e39110ad2859b777104ead12dfce252eda52d964bb0cda6d2c3635ec38c64dd",
-    "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:dbdf78a14a0fd5f03a5246480c9e7fc98670bac99b018ee3d4720e0882d5414c"
+    "digest": "sha256:843b945764bea63c864caceff2c554caf0ea4617ceb5552bcd64bf209830157f",
+    "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:272f3a5020564b13e2de6636a61b87b1b23daa6963cb884e606b7d2a66883a99"
   },
   "releaseVerification": {
-    "evidenceSecret": "prokrust-release-evidence-44653acf0e46",
-    "manifestDigest": "sha256:071139403b23aa91e72f808c8f4fe39bb7b5c689d33fdccb80b727696dbfba72",
+    "manifestDigest": "sha256:af10b109c2b83f259aa1671de709fea36b6b0b6bd96f31b5e109b4afe385d67b",
     "mode": "enforce",
     "trustDigest": "sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac",
     "trustRevision": 2
   },
-  "version": "0.42.0-rc.1"
+  "version": "0.46.0"
 }

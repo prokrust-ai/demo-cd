@@ -1,7 +1,17 @@
-connectors:
-  discovery:
-    enabled: true
-    providers: [bigquery, gcs, github, iceberg, paimon, s3, synthetic]
+features:
+  connectors:
+    synthetic: true
+    s3: true
+    gcs: true
+    bigquery: true
+    iceberg: true
+    paimon: true
+    github: true
+    databricks: true
+    snowflake: true
+    postgres: true
+    adls: true
+    redshift: true
 leaseBootstrap:
   mode: argo
   namespace: argocd
@@ -131,9 +141,6 @@ profiling:
 
 serving:
   enabled: true
+# Pin the signed runtime evidence included in the System chart.
 releaseVerification:
-  evidenceSecret: prokrust-release-evidence-44653acf0e46
-  manifestDigest: sha256:071139403b23aa91e72f808c8f4fe39bb7b5c689d33fdccb80b727696dbfba72
   mode: enforce
-  trustDigest: sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac
-  trustRevision: 2

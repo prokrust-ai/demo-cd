@@ -11,46 +11,34 @@ their workflow tokens are read-only.
 
 ## Select a release
 
-Start with a verified, public selection file for one release and the connector
-images used by this installation. Keep the evidence bundle outside Git. Provision
-its immutable Secret in `prokrust-system` with key `evidence.json` under the name
-in `releaseVerification.evidenceSecret` before syncing System.
+Use the same signed release of `prokrust-crds`, `prokrust-system` and
+`prokrust-workspace`. The CRD and System charts bundle all twelve connectors.
+The workspace chart supplies the corresponding runtime lock. Keep credentials
+and any detached rollback evidence outside Git.
+
+Independently verify the three published chart signatures and release provenance.
+Save the verified `<name>-<version>.tgz` archives in one directory. With Helm
+3.19.0 and PyYAML 6.0.3 installed, derive and review the public selection.
 
 ```sh
-python3 scripts/select_release.py apply /path/to/selection.json
+scratch=$(mktemp -d)
+python3 scripts/select_release.py derive /path/to/verified-charts --version 0.46.0 > "$scratch/selection.json"
+python3 scripts/select_release.py apply "$scratch/selection.json"
+git diff -- release.json apps
 ```
 
-Review `release.json`, the four Kustomizations and the System values together.
-The core CRDs, System and both workspaces use one version. Pin connector charts
-separately in the System Kustomization. GitHub also ships a standalone
-`prokrust-github-crds` chart. Pin it in the CRD Kustomization at the same
-version as `connector-github`. Both charts must verify against that provider's
-repository, tag and selected image. Include all verified connector images in
-the selection. After changing connector versions, run the following command
-with Helm and Cosign available.
+`derive` compares the three OCI downloads byte for byte with the supplied
+archives. It checks the packaged provider versions against both chart locks,
+the release manifest against the workspace lock, and proof coverage for every
+image. These consistency checks assume the caller has verified signatures.
+`apply` updates all four Kustomizations and `release.json` together.
 
-```sh
-python3 scripts/select_release.py pin-connectors apps
-```
-
-Cosign verifies each chart by its OCI digest. It requires GitHub Actions to
-identify the signer as `prokrust-ai/github-workflows/.github/workflows/publish.yml`
-at a stable `v1.x.y` tag. Minor and patch updates need no Demo changes.
-A new major version requires review. The caller must match the connector
-repository and release tag. The signed version and image digest must match
-the selected release. The six original stable chart digests and the Synthetic
-pilot retain their exact pre-rename `connector-releases` signing identities.
-Only the exact chart digests from the two earlier Demo selections can use the
-legacy `helm-charts` signer for rollback. A failed check leaves
-`apps/prokrust-system/connectors/charts.json` unchanged. Review the refreshed
-pins with the image selection.
-
-The render workflow downloads each chart once, checks its OCI digest and
-archive hash against the reviewed pins, and renders the verified local copies.
-It checks rendered controller settings, workspace runtime locks, runtime images
-and connector registrations against the selection. These consistency checks
-require a selection verified independently before review. They start with the
-first selected release. The workflow never reads cluster credentials or evidence.
+CI downloads each pinned archive once, checks its OCI digest and SHA-256, then
+renders verified local copies. It checks the CRDs, mounted registrations,
+schemas, controller images, workspace bindings, runtime locks and signed
+evidence against the selection. The System chart projects public evidence in a
+content-addressed ConfigMap. Both controllers enforce verification. The workflow
+requires no cluster credentials.
 
 ## Validate the destination
 
@@ -68,6 +56,33 @@ kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
   | python3 scripts/check_app_project.py --project -
 ```
 
-Start chart sync only after the check passes.
+## Upgrade an existing Demo installation
+
+1. Check the AppProject before merging. Confirm that the render keeps every
+   existing CRD, connection, table and workload identity. Record current model
+   UIDs and wait for active producers to finish. The `prokrust-crd` Application
+   automatically syncs and prunes on merge. Confirm all twelve connection CRDs
+   are Established. The GitHub CRD stays under its existing Application.
+2. Selectively sync the `prokrust-connector-provisioning` Role in each workspace
+   at the rollout revision. Existing RoleBindings remain in place. This enables
+   discovery of the new kinds before the controller starts listing them.
+3. Sync `prokrust-system` at the same revision and wait for the controllers and
+   Web API to become Ready. Check the component version and all twelve provider
+   registrations. The workspace enrollment hook requires this exact System version.
+4. Sync the two workspaces in place with pruning and force disabled. Check for
+   missing or changed workload definitions first. A sync can submit workloads
+   when those definitions are absent. Keep original snapshots, studies and
+   prediction runs. Verify policy readiness, model UIDs and Argo health.
+
+Each workspace keeps its previous immutable template in
+`retained-serving-runtime.yaml`. New policies select the release's own runtime.
+Retire the previous template in a separate change once the rollback window
+closes and no policy, service or retained execution plan needs it.
+
+For rollback, keep the previous evidence Secret and the reviewed manifests at
+`6f7c2a2`. Restore matching System and workspace versions together. Keep the
+current CRD set throughout rollback. Reverting the CRD Application to a smaller
+set can prune CRDs and delete stored connections. Never uninstall the System
+or recreate a connection to switch between standalone and bundled charts.
 
 [UCI Online Retail II](apps/uci-retail/) reads public Parquet files through a GitHubConnection pinned to a commit.

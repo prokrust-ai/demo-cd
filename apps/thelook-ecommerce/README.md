@@ -15,9 +15,10 @@ set `serving.enabled: true`. The chart installs the runtime, network policies
 and `prokrust-kserve-runtime` service account. A model starts serving only when
 an InferenceEndpoint selects it.
 
-The workspace enables connector discovery for the six providers in the system chart.
-Each provider grants its controller access to this namespace through its system
-chart value `workspaceRbacBindings`.
+The application controller can discover all twelve installed connection kinds.
+Only the six existing providers have `workspaceRbacBindings` for this namespace.
+GitHub remains scoped to UCI. The five newly installed providers have no runtime
+identities in this workspace.
 
 BigQuery pods run as `prokrust-connector-runtime-bigquery` and exchange a projected
 service-account token directly with Google STS. Each connector uses
