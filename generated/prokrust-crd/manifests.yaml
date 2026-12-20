@@ -2106,8 +2106,8 @@ spec:
   - name: v1beta1
     schema:
       openAPIV3Schema:
-        description: Reads public files at one GitHub commit and verifies their sizes
-          and SHA-256 digests.
+        description: Reads files at one GitHub commit and verifies their sizes and
+          SHA-256 digests.
         properties:
           spec:
             description: Choose these settings when you create the connection. To
@@ -2120,9 +2120,26 @@ spec:
                 minLength: 40
                 pattern: ^[0-9a-f]{40}$
                 type: string
+              credentialsSecretRef:
+                description: Selects source credentials in this workspace. Required
+                  for private repositories and all hosts other than github.com. Omit
+                  for anonymous public reads on github.com.
+                properties:
+                  name:
+                    description: Name of a Secret containing host and repository plus
+                      either token or the GitHub App keys app-id, installation-id
+                      and private-key.pem. Enterprise Server also accepts ca.crt for
+                      a private CA.
+                    maxLength: 253
+                    minLength: 1
+                    pattern: ^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$
+                    type: string
+                required:
+                - name
+                type: object
               files:
-                description: Lists the public files the workspace can select. Each
-                  path must be unique. Use the same commit for every file.
+                description: Lists the files the workspace can select. Each path must
+                  be unique. Use the same commit for every file.
                 items:
                   properties:
                     bytes:
@@ -2155,6 +2172,14 @@ spec:
                 x-kubernetes-list-map-keys:
                 - path
                 x-kubernetes-list-type: map
+              host:
+                description: GitHub web hostname. Defaults to github.com. For Enterprise
+                  Cloud use the tenant hostname ending in .ghe.com. For Enterprise
+                  Server use the server hostname. Supply a lowercase DNS name without
+                  a scheme, port or path.
+                maxLength: 253
+                pattern: ^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?[.])+[a-z]([-a-z0-9]{0,61}[a-z0-9])?$
+                type: string
               placementTemplateRef:
                 description: Selects the workspace placement template for the connector
                   runtime when it needs specific node resources.
@@ -2169,8 +2194,8 @@ spec:
                 - name
                 type: object
               repository:
-                description: Names the public repository as owner/repository. The
-                  connector reads raw.githubusercontent.com without credentials.
+                description: Names the GitHub repository as owner/repository. When
+                  using credentials, match the repository in the Secret.
                 maxLength: 140
                 pattern: ^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$
                 type: string
@@ -2182,6 +2207,8 @@ spec:
             x-kubernetes-validations:
             - message: Connection spec is immutable
               rule: self == oldSelf
+            - message: Hosts other than github.com require credentialsSecretRef
+              rule: '!has(self.host) || self.host == ''github.com'' || has(self.credentialsSecretRef)'
           status:
             description: Reports the configuration and runtime last observed by the
               provider controller. Read it when a table cannot start a scan.

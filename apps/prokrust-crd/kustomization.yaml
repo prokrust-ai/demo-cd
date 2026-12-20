@@ -10,7 +10,7 @@ helmCharts:
     valuesFile: values.yaml
   - name: prokrust-github-crds
     repo: oci://ar.prokrust.io/charts
-    version: 1.0.0
+    version: 1.1.0
     releaseName: prokrust-github-crds
     valuesFile: github-values.yaml
     includeCRDs: true
