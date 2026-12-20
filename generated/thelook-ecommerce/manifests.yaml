@@ -1044,6 +1044,27 @@ rules:
   - list
   - watch
 - apiGroups:
+  - azure.sources.prokrust.ai
+  resources:
+  - adlsconnections
+  verbs:
+  - list
+- apiGroups:
+  - aws.sources.prokrust.ai
+  resources:
+  - redshiftconnections
+  verbs:
+  - list
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - databricksconnections
+  - githubconnections
+  - postgresconnections
+  - snowflakeconnections
+  verbs:
+  - list
+- apiGroups:
   - sources.prokrust.ai
   resources:
   - syntheticconnections
@@ -1218,6 +1239,27 @@ rules:
   - update
   - patch
   - delete
+- apiGroups:
+  - azure.sources.prokrust.ai
+  resources:
+  - adlsconnections
+  verbs:
+  - list
+- apiGroups:
+  - aws.sources.prokrust.ai
+  resources:
+  - redshiftconnections
+  verbs:
+  - list
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - databricksconnections
+  - githubconnections
+  - postgresconnections
+  - snowflakeconnections
+  verbs:
+  - list
 - apiGroups:
   - sources.prokrust.ai
   resources:
