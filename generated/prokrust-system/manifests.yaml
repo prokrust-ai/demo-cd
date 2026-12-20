@@ -1944,11 +1944,6 @@ data:
     {
       "type": "object",
       "properties": {
-        "host": {
-          "type": "string",
-          "maxLength": 253,
-          "pattern": "^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?[.])+[a-z]([-a-z0-9]{0,61}[a-z0-9])?$"
-        },
         "repository": {
           "type": "string",
           "maxLength": 140,
@@ -2006,21 +2001,6 @@ data:
               "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
             }
           }
-        },
-        "credentialsSecretRef": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 253,
-              "pattern": "^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$"
-            }
-          },
-          "required": [
-            "name"
-          ],
-          "additionalProperties": false
         }
       },
       "required": [
@@ -2028,25 +2008,11 @@ data:
         "commit",
         "files"
       ],
-      "additionalProperties": false,
-      "anyOf": [
-        {
-          "properties": {
-            "host": {
-              "const": "github.com"
-            }
-          }
-        },
-        {
-          "required": [
-            "credentialsSecretRef"
-          ]
-        }
-      ]
+      "additionalProperties": false
     }
   descriptor.json: |
-    {"capabilities":["atomic-source-snapshot","browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"sources.prokrust.ai/v1beta1","kind":"GitHubConnection","plural":"githubconnections","schema":{"file":"connection-v1.json","sha256":"sha256:9f99a75716882b12556c3db20893bc1285ab28a9172fc38d42d78562131e7d38"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/github","providerMajor":1,"release":"1.1.0","runtimeImages":[{"digest":"sha256:9af7b7afd375dd81daa9df3a6cf326a851373f7e5e152c632b7373d2719096b3","role":"runtime"},{"digest":"sha256:9af7b7afd375dd81daa9df3a6cf326a851373f7e5e152c632b7373d2719096b3","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:8b93ec2bdff3d8418291ba21771678fa6881b1346294ce2e33c8e9bc1f2619ec"}],"ui":{"displayName":"GitHub Files"}}
-  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:29689ad3f7620138841a0d6ad88a3bf14a8cf1374dbef725aae45855aecbfa21"},"enabled":true,"id":"prokrust.ai/github","release":"1.1.0","tlsProfile":"installation-ca"}'
+    {"capabilities":["atomic-source-snapshot","browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"sources.prokrust.ai/v1beta1","kind":"GitHubConnection","plural":"githubconnections","schema":{"file":"connection-v1.json","sha256":"sha256:b22d9fb8439b3bdf92f1c5f4d150df255b902123622de656cb0de8a28a37cf56"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/github","providerMajor":1,"release":"1.0.0","runtimeImages":[{"digest":"sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","role":"runtime"},{"digest":"sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:8b93ec2bdff3d8418291ba21771678fa6881b1346294ce2e33c8e9bc1f2619ec"}],"ui":{"displayName":"GitHub Files"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:b7ca1080bc64eef1f9f231e1eb55bd4e5f976bc1f3d1923561f899cba6552c0e"},"enabled":true,"id":"prokrust.ai/github","release":"1.0.0","tlsProfile":"installation-ca"}'
   selector-v1.json: |
     {
       "type": "object",
@@ -2534,7 +2500,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:29689ad3f7620138841a0d6ad88a3bf14a8cf1374dbef725aae45855aecbfa21","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"185.199.108.133/32"}},{"ipBlock":{"cidr":"185.199.109.133/32"}},{"ipBlock":{"cidr":"185.199.110.133/32"}},{"ipBlock":{"cidr":"185.199.111.133/32"}},{"ipBlock":{"cidr":"2606:50c0:8000::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8001::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8002::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8003::154/128"}},{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.1.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-github@sha256:9af7b7afd375dd81daa9df3a6cf326a851373f7e5e152c632b7373d2719096b3","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-github","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["uci-retail"]}'
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:b7ca1080bc64eef1f9f231e1eb55bd4e5f976bc1f3d1923561f899cba6552c0e","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"185.199.108.133/32"}},{"ipBlock":{"cidr":"185.199.109.133/32"}},{"ipBlock":{"cidr":"185.199.110.133/32"}},{"ipBlock":{"cidr":"185.199.111.133/32"}},{"ipBlock":{"cidr":"2606:50c0:8000::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8001::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8002::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8003::154/128"}},{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.0.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-github@sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-github","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["uci-retail"]}'
 kind: ConfigMap
 metadata:
   name: prokrust-system-connector-github-settings
@@ -2924,7 +2890,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-527c8efc3c91
+          secretName: prokrust-release-evidence-bc127b321505
       - configMap:
           name: prokrust-connector-bigquery-registry
           optional: true
@@ -3096,7 +3062,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-527c8efc3c91
+          secretName: prokrust-release-evidence-bc127b321505
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -3360,7 +3326,7 @@ spec:
   template:
     metadata:
       annotations:
-        prokrust.ai/settings-digest: f2be510e9ca8c0d4e89e83192ab63b95ad60aef26225c86dd1d6cf7e333f9277
+        prokrust.ai/settings-digest: 7076c8c2e2973381730b11b54a1613ffd55607c25a838c67f2d84c07322f564f
       labels:
         app.kubernetes.io/name: prokrust-system-connector-github
     spec:
@@ -3372,7 +3338,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: ar.prokrust.io/prokrust/connector-github@sha256:9af7b7afd375dd81daa9df3a6cf326a851373f7e5e152c632b7373d2719096b3
+        image: ar.prokrust.io/prokrust/connector-github@sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c
         name: controller
         resources:
           limits:
