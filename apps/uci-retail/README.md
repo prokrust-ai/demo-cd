@@ -1,7 +1,8 @@
 # UCI Online Retail II
 
-This workspace reads four private, versioned Parquet objects through
-[uci-retail-s3](definitions/connections/uci-retail-s3.yaml). The
+This workspace reads [four public Parquet files](https://github.com/prokrust-ai/datasets/tree/e78434217f72860a6c3c2ba698de0693d5b42c9a/uci-retail/v1)
+without a GitHub token. The [GitHub connection](definitions/connections/uci-retail-github.yaml)
+pins the commit, byte count and SHA-256 of each file. The
 [graph](definitions/graphs/uci-retail.yaml) connects customers, invoices,
 invoice lines and products. The [90-day query](definitions/queries/next-products-90d.yaml)
 ranks ten products per customer. The [14-day query](definitions/queries/next-products-14d.yaml)
@@ -45,7 +46,7 @@ kubectl -n uci-retail get trainingstudy next-products-14d-experts next-products-
 D. Chen (2012), [Online Retail II](https://doi.org/10.24432/C5CG6D), UCI Machine
 Learning Repository. Data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The [manifest](manifest.json) records source hashes, transformations, schemas,
-row counts and checksums. The public repository contains no customer rows.
+row counts and checksums.
 
 | Alias | Rows | Availability |
 | --- | ---: | --- |
@@ -65,33 +66,48 @@ assumes complete invoices are available at the stated clock.
 
 ## Reproduce the source
 
-Use a private directory outside this repository. The script checks the
-download and workbook before processing. The upload uses AWS CLI v2, jq,
-OpenSSL and an authorized short-lived session. It refuses to replace existing
-objects and verifies the current version, checksum and encryption.
+The published files are ready to use. To rebuild them from the UCI workbook,
+run these commands from the repository root. The script verifies both the
+download and workbook before processing.
 
 ```sh
 work=$(mktemp -d)
 uv run scripts/prepare_uci.py "$work/data"
-bash scripts/upload_uci.sh "$work/data"
+cmp apps/uci-retail/manifest.json "$work/data/manifest.json"
 ```
 
-Keep data private. For changed inputs, use a new immutable prefix, connection
-and snapshot name and update the manifest and table selectors together.
-The connector resolves current object versions when planning a snapshot.
+For a new revision, pin a new connection to its commit. Update the file sizes,
+checksums, manifest and selectors together. Give the preparation a new name.
 
 ## Deploy
 
 Private Demo infrastructure supplies the namespace, registry access, Argo
-permissions, workload identities and rotating source Secret. Sync System
-before the workspace so S3 controller access and browser targets exist.
-The source reader, connector staging role, workspace writer and Ballista
-have separate permissions. No source keys are stored in this repository.
+permissions and workload identities. The GitHub runtime uses a dedicated
+ServiceAccount with access to S3 staging. The workspace writer and Ballista
+use separate roles. The [previous S3 connection](definitions/connections/uci-retail-s3.yaml)
+and its rotating Secret remain available for rollback.
 
-The workspace enrollment hook runs before the connection. Sync waves then
-create the tables, graph, queries, [snapshot](definitions/snapshot.yaml) and studies.
-The snapshot verifies all four source reads and materializes the graph.
-A full sync starts training and can incur CPU, GPU and storage costs. The CPU
+Sync CRDs first. When upgrading, sync the `prokrust-connector-provisioning`
+Role in both workspaces so the application controller can discover the new
+kind. Sync System, then the UCI workspace. The GitHub runtime runs only in
+`uci-retail`. Its [egress settings](../prokrust-system/connectors/github.yaml)
+include the addresses of `raw.githubusercontent.com`. Check its DNS records
+if the connector reports a timeout.
+
+The enrollment hook runs before the connection. Sync waves then create the
+tables, graph, queries, preparations and studies. Use
+[uci-retail-github-v1](definitions/snapshot-github.yaml) for a fresh graph
+snapshot from GitHub. The completed Demo studies stay bound to
+[uci-retail-v1](definitions/snapshot.yaml), which retains its original
+publication. The source change leaves those studies and their results intact.
+
+```sh
+kubectl -n uci-retail get githubconnection uci-retail-github
+kubectl -n uci-retail get tables,graphs,predictionqueries
+kubectl -n uci-retail get snapshotpreparation uci-retail-github-v1
+```
+
+A full sync on a fresh workspace starts training and can incur CPU, GPU and storage costs. The CPU
 study allows three parallel trials, each with four workers, a 1500m CPU request
 and a four-CPU limit. The GPU study runs one trial at a time on one NVIDIA GPU.
 The workspace shares three producer slots across studies.

@@ -3,6 +3,13 @@ installation:
 connectors:
   enabled: true
   artifactAccess:
+    github:
+      serviceAccount:
+        name: prokrust-connector-runtime-github
+        create: false
+      auth:
+        provider: IRSA
+        roleArn: arn:aws:iam::390992144652:role/prokrust-demo-uci-s3-staging
     s3:
       serviceAccount:
         name: prokrust-connector-runtime-s3
@@ -14,6 +21,7 @@ connectors:
     enabled: false
   connectionResources:
   - {apiGroup: aws.sources.prokrust.ai, resource: s3connections}
+  - {apiGroup: sources.prokrust.ai, resource: githubconnections}
 global:
   awsRegion: us-west-2
   networkFamily: IPv6

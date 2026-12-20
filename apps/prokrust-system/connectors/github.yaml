@@ -1,0 +1,48 @@
+workspaceRbacBindings:
+  - uci-retail
+runtimeServiceAccountManagers:
+  uci-retail:
+    - system:serviceaccount:argocd:argocd-application-controller
+imagePullSecrets:
+  - name: harbor-reader
+nodeSelector: &connectorNodes
+  kubernetes.io/arch: arm64
+tolerations: &connectorTolerations
+  - key: kubernetes.io/arch
+    operator: Equal
+    value: arm64
+    effect: NoSchedule
+runtimeNodeSelector: *connectorNodes
+runtimeTolerations: *connectorTolerations
+controllerApiServerEndpoints:
+  - cidr: fd8e:1cf8:6673::1/128
+    port: 443
+runtimeServiceAccountName: prokrust-connector-runtime-github
+runtimeTokenAudiences: [sts.amazonaws.com]
+egress:
+  - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    ports:
+      - {protocol: UDP, port: 53}
+      - {protocol: TCP, port: 53}
+  - to:
+      # raw.githubusercontent.com. Check the A and AAAA records on DNS changes.
+      - ipBlock: {cidr: '185.199.108.133/32'}
+      - ipBlock: {cidr: '185.199.109.133/32'}
+      - ipBlock: {cidr: '185.199.110.133/32'}
+      - ipBlock: {cidr: '185.199.111.133/32'}
+      - ipBlock: {cidr: '2606:50c0:8000::154/128'}
+      - ipBlock: {cidr: '2606:50c0:8001::154/128'}
+      - ipBlock: {cidr: '2606:50c0:8002::154/128'}
+      - ipBlock: {cidr: '2606:50c0:8003::154/128'}
+      # Regional STS and the two artifact store endpoints for staging.
+      - ipBlock: {cidr: '2600:1f70:4000::/56'}
+      - ipBlock: {cidr: '2600:1f13:db0:ae10::41fe/128'}
+      - ipBlock: {cidr: '2600:1f13:db0:ae20::beb5/128'}
+    ports:
+      - {protocol: TCP, port: 443}

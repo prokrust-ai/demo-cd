@@ -64,6 +64,14 @@ rules:
   - list
   - watch
 - apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - githubconnections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
   - platform.prokrust.ai
   resourceNames:
   - default
@@ -174,6 +182,14 @@ rules:
   - aws.sources.prokrust.ai
   resources:
   - s3connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - githubconnections
   verbs:
   - get
   - list

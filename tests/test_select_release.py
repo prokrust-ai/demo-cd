@@ -64,12 +64,26 @@ class SelectionTest(unittest.TestCase):
         self.s = selection()
 
     def use_product_charts(self):
-        path = release.source(self.apps, "prokrust-system")
+        for app in ("prokrust-system", "prokrust-crd"):
+            path = release.source(self.apps, app)
+            spec = yaml.safe_load(path.read_text())
+            for chart in spec["helmCharts"]:
+                if chart["name"] != release.APPS[app]:
+                    chart["version"] = "2.0.0-rc.1"
+            path.write_text(yaml.safe_dump(spec, sort_keys=False))
+
+    def test_github_crds_must_match_controller(self):
+        path = release.source(self.apps, "prokrust-crd")
         spec = yaml.safe_load(path.read_text())
-        for chart in spec["helmCharts"]:
-            if chart["name"].startswith("connector-"):
-                chart["version"] = "2.0.0-rc.1"
-        path.write_text(yaml.safe_dump(spec, sort_keys=False))
+        chart = release.named(spec["helmCharts"], "prokrust-github-crds")
+        chart["version"] = "9.9.9"
+        path.write_text(yaml.safe_dump(spec))
+        with self.assertRaisesRegex(ValueError, "CRD and controller versions differ"):
+            release.apply(self.root, self.s)
+        spec["helmCharts"].remove(chart)
+        path.write_text(yaml.safe_dump(spec))
+        with self.assertRaisesRegex(ValueError, "chart set does not match"):
+            release.apply(self.root, self.s)
 
     def test_apply_and_prepare_share_one_verified_archive_per_chart(self):
         self.use_product_charts()
@@ -79,6 +93,7 @@ class SelectionTest(unittest.TestCase):
             pins["archiveSha256"] = hashlib.sha256(archives[name]).hexdigest()
 
         versions = release.connector_versions(release.sources(self.apps, self.s, updating=True))
+        self.assertEqual(versions["prokrust-github-crds"], versions["connector-github"])
         for name, version in versions.items():
             archives[name] = package(name, version)
 
@@ -86,6 +101,10 @@ class SelectionTest(unittest.TestCase):
             if args[0] == "cosign":
                 self.assertIn("--certificate-identity-regexp", args)
                 self.assertTrue(args[-1].endswith("@" + DIGEST))
+                if "/prokrust-github-crds@" in args[-1]:
+                    self.assertIn("prokrust-ai/connector-github", args)
+                    self.assertIn("refs/tags/v2.0.0-rc.1", args)
+                    self.assertIn("imageDigest=" + DIGEST, args)
                 return subprocess.CompletedProcess(args, 0)
             name = args[2].split("/")[-1]
             self.assertEqual(args[:5], ["helm", "pull", f"{release.CHARTS}/{name}",
@@ -259,15 +278,19 @@ class RenderTest(unittest.TestCase):
         secret = proof.pop("evidenceSecret")
         producers = {role: {"images": [ref for key, ref in s["images"].items() if key.startswith(role)]}
                      for role in ("dataJob", "trainer", "batchPredictor")}
+        registry = {"name": "connector-0", "configMap": {"name": "prokrust-connector-s3-registry"}}
         for name in ("prokrust-application-controller", "prokrust-ballista-cluster-controller"):
             volumes = [{"name": "release-evidence", "secret": {"secretName": secret}}]
+            if name == "prokrust-application-controller":
+                volumes.append(registry)
             doc, target = deployment(name, "operator", image("operator"), volumes=volumes)
             target["env"] = [{"name": "PROKRUST_RELEASE_VERIFICATION", "value": json.dumps(proof)},
                              {"name": "RP_PRODUCER_PROVENANCE", "value": json.dumps(producers)}]
             target["volumeMounts"] = [{"name": "release-evidence", "mountPath": "/var/run/prokrust-release",
                                        "readOnly": True}]
             docs.append(doc)
-        docs.append(deployment("prokrust-web-api", "web-api", image("web-api"))[0])
+        web_volumes = [registry]
+        docs.append(deployment("prokrust-web-api", "web-api", image("web-api"), volumes=web_volumes)[0])
         docs.append(deployment("prokrust-system-connector-s3", "controller", image("connector-s3"))[0])
         descriptor = json.dumps({"runtimeImages": [{"role": role, "digest": DIGEST}
                                                    for role in ("runtime", "controller")]})
@@ -287,6 +310,10 @@ class RenderTest(unittest.TestCase):
         wrong["releaseVerification"]["trustRevision"] += 1
         with self.assertRaisesRegex(ValueError, "verification pins"):
             release.check_system(docs, wrong, versions)
+        web_volumes.clear()
+        with self.assertRaisesRegex(ValueError, "missing connector registry"):
+            release.check_system(docs, s, versions)
+        web_volumes.append(registry)
         volumes[0]["secret"]["secretName"] = "stale"
         with self.assertRaisesRegex(ValueError, "evidence mismatch"):
             release.check_system(docs, s, versions)

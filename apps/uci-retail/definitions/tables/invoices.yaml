@@ -8,14 +8,13 @@ metadata:
 spec:
   source:
     connectionRef:
-      apiVersion: aws.sources.prokrust.ai/v1beta1
-      kind: S3Connection
-      name: uci-retail-s3
+      apiVersion: sources.prokrust.ai/v1beta1
+      kind: GitHubConnection
+      name: uci-retail-github
     selector:
       schemaVersion: v1
       config:
-        kind: object
-        path: datasets/uci-retail/v1/invoices.parquet
+        path: uci-retail/v1/invoices.parquet
   primaryKey: id
   eventTime: created_at
   featureTimePolicy: RowEventTime

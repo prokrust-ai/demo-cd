@@ -28,6 +28,12 @@ helmCharts:
       - connectors/common.yaml
     valuesInline:
       runtimeServiceAccountName: prokrust-connector-runtime-gcs
+  - name: connector-github
+    repo: oci://ar.prokrust.io/charts
+    version: 1.0.0
+    releaseName: connector-github
+    namespace: prokrust-system
+    valuesFile: connectors/github.yaml
   - name: connector-iceberg
     repo: oci://ar.prokrust.io/charts
     version: 1.6.0

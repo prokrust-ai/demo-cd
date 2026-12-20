@@ -4,6 +4,7 @@ resources:
 - browser-access.yaml
 - ballista-accounts.yaml
 - s3-runtime.yaml
+- github-runtime.yaml
 - definitions
 helmCharts:
 - name: prokrust-workspace

@@ -54,3 +54,4 @@ spec:
   - {group: rbac.authorization.k8s.io, kind: Role}
   - {group: rbac.authorization.k8s.io, kind: RoleBinding}
   - {group: serving.kserve.io, kind: ServingRuntime}
+  - {group: sources.prokrust.ai, kind: GitHubConnection}

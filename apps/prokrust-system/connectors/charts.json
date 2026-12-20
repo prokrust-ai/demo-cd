@@ -9,6 +9,11 @@
     "ociDigest": "sha256:8fd624842cd7ce84d39d7ee74de55b2df5bd8e4d8faa30e530c6e42ee029f017",
     "version": "1.6.0"
   },
+  "connector-github": {
+    "archiveSha256": "5e04f90a3abc179838968756c79ad057b324397837d1832dd025e667ca0241b7",
+    "ociDigest": "sha256:c76ccd4c8d4dbe8f1d06bb7d2c00fc094aaee0fbd7b2a5dc770f89b2980f7d61",
+    "version": "1.0.0"
+  },
   "connector-iceberg": {
     "archiveSha256": "f503c58841251d454949cc80e1ccf7e3a5b82247d110be60014d88d817471997",
     "ociDigest": "sha256:ac2e79a378710b5f6081a93cf0df0af187f30cc024a391e81d8d28214b7352c0",
@@ -28,5 +33,10 @@
     "archiveSha256": "810efbaa57ed30709e55341dfeb42870865e5c2e0caa74c9d362b169828e7c08",
     "ociDigest": "sha256:5908b313ba1eda8aaae15aa05e632ebe0fdc3bc0b58dec1068c6918d75391f3e",
     "version": "1.6.0"
+  },
+  "prokrust-github-crds": {
+    "archiveSha256": "3c36099c147d8682285f12e893797489338d60938c38e73f0a96fb957c9acb80",
+    "ociDigest": "sha256:3b6b104c4008095cf87a037dccaab8cdb74647214895364a1006e7b42e3d4ed2",
+    "version": "1.0.0"
   }
 }
