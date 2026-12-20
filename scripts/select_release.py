@@ -379,11 +379,28 @@ def check_crds(docs):
                 and named(crd["versions"], "v1beta1")["served"], f"{kind} CRD mismatch")
 
 
+def rendered(generated, app):
+    content = (generated / app / "manifests.yaml").read_text()
+    return [doc for doc in yaml.safe_load_all(content) if doc]
+
+
+def ballista_changes(before, after, app):
+    """Compare Git renders. Only capacity settings can change in place."""
+    def spec(docs, kind):
+        return resource(docs, kind, "default")["spec"]
+
+    require(spec(before, "ArtifactStore") == spec(after, "ArtifactStore"),
+            f"{app} immutable ArtifactStore changed. Stop and review storage separately.")
+    old = spec(before, "BallistaCluster")
+    new = spec(after, "BallistaCluster")
+    return sorted(key for key in old.keys() | new.keys()
+                  if key != "capacity" and (key not in old or key not in new or old[key] != new[key]))
+
+
 def check(apps, generated, s):
     sources(apps, s)
     for app, name in APPS.items():
-        content = (generated / app / "manifests.yaml").read_text()
-        docs = [doc for doc in yaml.safe_load_all(content) if doc]
+        docs = rendered(generated, app)
         if name == "prokrust-crds":
             check_crds(docs)
         elif name == "prokrust-system":
@@ -394,10 +411,19 @@ def check(apps, generated, s):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("derive", "apply", "prepare", "check"))
+    parser.add_argument("command", choices=("derive", "apply", "prepare", "check", "cutover"))
     parser.add_argument("path", type=Path, help="Verified archives, selection file, scratch apps or rendered apps")
     parser.add_argument("--version", help="Version of the independently verified core charts for derive")
     args = parser.parse_args()
+    if args.command == "cutover":
+        for app, name in APPS.items():
+            if name == "prokrust-workspace":
+                fields = ballista_changes(rendered(args.path, app), rendered(Path("generated"), app), app)
+                if fields:
+                    print(f"{app} requires idle BallistaCluster replacement for {', '.join(fields)}")
+                else:
+                    print(f"{app} has no immutable BallistaCluster changes")
+        return
     if args.command == "derive":
         print(json.dumps(derive(args.path, args.version), indent=2, sort_keys=True))
         return

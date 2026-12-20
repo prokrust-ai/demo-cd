@@ -111,9 +111,10 @@ A full sync on a fresh workspace starts training and can incur CPU, GPU and stor
 study allows three parallel trials, each with four workers, a 1500m CPU request
 and a four-CPU limit. The GPU study runs one trial at a time on one NVIDIA GPU.
 The workspace shares three producer slots across studies.
-When upgrading a workspace with a different producer limit,
-drain producers and replace the idle `BallistaCluster/default` once. Verify
-its limit matches the policy and producer semaphore before syncing the studies.
+An image digest or producer limit change requires
+[replacing the idle Ballista cluster](../../README.md#replace-an-idle-ballista-cluster)
+before workspace sync. Verify its limit matches the policy and producer
+semaphore before syncing the studies.
 
 The workspace creates no batch prediction or inference endpoint.
 Demo validates a pinned ServingRuntime

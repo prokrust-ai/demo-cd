@@ -241,6 +241,21 @@ class RenderTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must remain unbound"):
             release.check_system(docs, self.selection)
 
+    def test_cutover_requires_idle_replacement_even_when_ballista_version_matches(self):
+        app = "uci-retail"
+        before = documents(app)
+        after = deepcopy(before)
+        cluster = release.resource(after, "BallistaCluster", "default")["spec"]
+        cluster["capacity"] = {"mode": "AlwaysOn"}
+        self.assertEqual(release.ballista_changes(before, after, app), [])
+        cluster["executorImage"] = "changed"
+        cluster["schedulerImage"] = "changed"
+        self.assertEqual(release.ballista_changes(before, after, app), ["executorImage", "schedulerImage"])
+        self.assertEqual(release.ballista_changes(after, before, app), ["executorImage", "schedulerImage"])
+        release.resource(after, "ArtifactStore", "default")["spec"].clear()
+        with self.assertRaisesRegex(ValueError, "immutable ArtifactStore"):
+            release.ballista_changes(before, after, app)
+
     def test_workspace_locks_runtime_retention_and_discovery(self):
         for app in ("uci-retail", "thelook-ecommerce"):
             docs = documents(app)
