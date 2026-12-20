@@ -89,6 +89,12 @@ metadata:
 apiVersion: v1
 kind: ServiceAccount
 metadata:
+  name: prokrust-system-connector-github
+  namespace: prokrust-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
   name: prokrust-system-connector-iceberg
   namespace: prokrust-system
 ---
@@ -265,6 +271,7 @@ rules:
   resourceNames:
   - prokrust-connector-bigquery-registry
   - prokrust-connector-gcs-registry
+  - prokrust-connector-github-registry
   - prokrust-connector-iceberg-registry
   - prokrust-connector-paimon-registry
   - prokrust-connector-s3-registry
@@ -650,6 +657,78 @@ rules:
   - google.sources.prokrust.ai
   resources:
   - gcsconnections/status
+  verbs:
+  - get
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - list
+- apiGroups:
+  - ""
+  resources:
+  - services
+  verbs:
+  - get
+  - create
+  - delete
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - get
+  - create
+  - patch
+  - delete
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - networkpolicies
+  verbs:
+  - get
+  - create
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prokrust-system-connector-github-discovery
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prokrust-system-connector-github-workspace
+rules:
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - githubconnections
+  verbs:
+  - get
+  - list
+  - patch
+- apiGroups:
+  - sources.prokrust.ai
+  resources:
+  - githubconnections/status
   verbs:
   - get
   - patch
@@ -1358,6 +1437,20 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
+  name: prokrust-system-connector-github-workspace
+  namespace: uci-retail
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prokrust-system-connector-github-workspace
+subjects:
+- kind: ServiceAccount
+  name: prokrust-system-connector-github
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
   name: prokrust-system-connector-s3-workspace
   namespace: uci-retail
 roleRef:
@@ -1408,6 +1501,19 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: prokrust-system-connector-gcs
+  namespace: prokrust-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: prokrust-system-connector-github-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prokrust-system-connector-github-discovery
+subjects:
+- kind: ServiceAccount
+  name: prokrust-system-connector-github
   namespace: prokrust-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -1830,6 +1936,101 @@ data:
 kind: ConfigMap
 metadata:
   name: prokrust-connector-gcs-registry
+  namespace: prokrust-system
+---
+apiVersion: v1
+data:
+  connection-v1.json: |
+    {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$"
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 40,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 512,
+                "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*[.](csv|parquet)$"
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 104857600
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "placementTemplateRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 63,
+              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          }
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  descriptor.json: |
+    {"capabilities":["atomic-source-snapshot","browse","inspect","original-files","probe","source-byte-budget","source-request-budget","staged-byte-budget"],"connectionKinds":[{"apiVersion":"sources.prokrust.ai/v1beta1","kind":"GitHubConnection","plural":"githubconnections","schema":{"file":"connection-v1.json","sha256":"sha256:b22d9fb8439b3bdf92f1c5f4d150df255b902123622de656cb0de8a28a37cf56"},"scope":"Namespaced"}],"connectorProtocolMajor":1,"formatVersion":1,"providerId":"prokrust.ai/github","providerMajor":1,"release":"1.0.0","runtimeImages":[{"digest":"sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","role":"runtime"},{"digest":"sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","role":"controller"}],"selectorSchemas":[{"defaultForNew":true,"file":"selector-v1.json","schemaVersion":"v1","sha256":"sha256:8b93ec2bdff3d8418291ba21771678fa6881b1346294ce2e33c8e9bc1f2619ec"}],"ui":{"displayName":"GitHub Files"}}
+  registration.json: '{"controllerNamespace":"prokrust-system","descriptor":{"file":"descriptor.json","sha256":"sha256:b7ca1080bc64eef1f9f231e1eb55bd4e5f976bc1f3d1923561f899cba6552c0e"},"enabled":true,"id":"prokrust.ai/github","release":"1.0.0","tlsProfile":"installation-ca"}'
+  selector-v1.json: |
+    {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*[.](csv|parquet)$"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+kind: ConfigMap
+metadata:
+  name: prokrust-connector-github-registry
   namespace: prokrust-system
 ---
 apiVersion: v1
@@ -2299,6 +2500,14 @@ metadata:
 ---
 apiVersion: v1
 data:
+  settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:b7ca1080bc64eef1f9f231e1eb55bd4e5f976bc1f3d1923561f899cba6552c0e","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"185.199.108.133/32"}},{"ipBlock":{"cidr":"185.199.109.133/32"}},{"ipBlock":{"cidr":"185.199.110.133/32"}},{"ipBlock":{"cidr":"185.199.111.133/32"}},{"ipBlock":{"cidr":"2606:50c0:8000::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8001::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8002::154/128"}},{"ipBlock":{"cidr":"2606:50c0:8003::154/128"}},{"ipBlock":{"cidr":"2600:1f70:4000::/56"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae10::41fe/128"}},{"ipBlock":{"cidr":"2600:1f13:db0:ae20::beb5/128"}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"release":"1.0.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-github@sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-github","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["uci-retail"]}'
+kind: ConfigMap
+metadata:
+  name: prokrust-system-connector-github-settings
+  namespace: prokrust-system
+---
+apiVersion: v1
+data:
   settings.json: '{"cleanupGraceSeconds":30,"controlConcurrency":2,"descriptorDigest":"sha256:6028f268241990d77d4c4d62d75a0af3bbdd53eed1c69f31aeed431bae54329a","egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"maxAttemptSeconds":900,"partitionConcurrency":4,"providerConfig":{"catalogEndpointPolicies":{}},"release":"1.6.0","replicas":2,"resources":{"limits":{"cpu":"2","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"runtimeImage":"ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856","runtimeNodeSelector":{"kubernetes.io/arch":"arm64"},"runtimeServiceAccountName":"prokrust-connector-runtime-iceberg","runtimeTolerations":[{"effect":"NoSchedule","key":"kubernetes.io/arch","operator":"Equal","value":"arm64"}],"workspaceRbacBindings":["thelook-ecommerce"]}'
 kind: ConfigMap
 metadata:
@@ -2634,17 +2843,20 @@ spec:
         - mountPath: /etc/prokrust/connectors/gcs
           name: connector-registry-1
           readOnly: true
-        - mountPath: /etc/prokrust/connectors/iceberg
+        - mountPath: /etc/prokrust/connectors/github
           name: connector-registry-2
           readOnly: true
-        - mountPath: /etc/prokrust/connectors/paimon
+        - mountPath: /etc/prokrust/connectors/iceberg
           name: connector-registry-3
           readOnly: true
-        - mountPath: /etc/prokrust/connectors/s3
+        - mountPath: /etc/prokrust/connectors/paimon
           name: connector-registry-4
           readOnly: true
-        - mountPath: /etc/prokrust/connectors/synthetic
+        - mountPath: /etc/prokrust/connectors/s3
           name: connector-registry-5
+          readOnly: true
+        - mountPath: /etc/prokrust/connectors/synthetic
+          name: connector-registry-6
           readOnly: true
         - mountPath: /tmp
           name: tmp
@@ -2678,7 +2890,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-f663cfb57f63
+          secretName: prokrust-release-evidence-bc127b321505
       - configMap:
           name: prokrust-connector-bigquery-registry
           optional: true
@@ -2688,21 +2900,25 @@ spec:
           optional: true
         name: connector-registry-1
       - configMap:
-          name: prokrust-connector-iceberg-registry
+          name: prokrust-connector-github-registry
           optional: true
         name: connector-registry-2
       - configMap:
-          name: prokrust-connector-paimon-registry
+          name: prokrust-connector-iceberg-registry
           optional: true
         name: connector-registry-3
       - configMap:
-          name: prokrust-connector-s3-registry
+          name: prokrust-connector-paimon-registry
           optional: true
         name: connector-registry-4
       - configMap:
-          name: prokrust-connector-synthetic-registry
+          name: prokrust-connector-s3-registry
           optional: true
         name: connector-registry-5
+      - configMap:
+          name: prokrust-connector-synthetic-registry
+          optional: true
+        name: connector-registry-6
       - name: startup-tls
         secret:
           defaultMode: 288
@@ -2846,7 +3062,7 @@ spec:
           - key: evidence.json
             path: evidence.json
           optional: true
-          secretName: prokrust-release-evidence-f663cfb57f63
+          secretName: prokrust-release-evidence-bc127b321505
       - emptyDir:
           sizeLimit: 64Mi
         name: tmp
@@ -3093,6 +3309,73 @@ spec:
       volumes:
       - configMap:
           name: prokrust-system-connector-gcs-settings
+        name: settings
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prokrust-system-connector-github
+  namespace: prokrust-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: prokrust-system-connector-github
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        prokrust.ai/settings-digest: 7076c8c2e2973381730b11b54a1613ffd55607c25a838c67f2d84c07322f564f
+      labels:
+        app.kubernetes.io/name: prokrust-system-connector-github
+    spec:
+      containers:
+      - args:
+        - controller
+        env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        image: ar.prokrust.io/prokrust/connector-github@sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c
+        name: controller
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/prokrust/controller
+          name: settings
+          readOnly: true
+      imagePullSecrets:
+      - name: harbor-reader
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: prokrust-system-connector-github
+      tolerations:
+      - effect: NoSchedule
+        key: kubernetes.io/arch
+        operator: Equal
+        value: arm64
+      volumes:
+      - configMap:
+          name: prokrust-system-connector-github-settings
         name: settings
 ---
 apiVersion: apps/v1
@@ -3465,17 +3748,20 @@ spec:
         - mountPath: /var/run/prokrust-connectors/gcs
           name: connector-1
           readOnly: true
-        - mountPath: /var/run/prokrust-connectors/iceberg
+        - mountPath: /var/run/prokrust-connectors/github
           name: connector-2
           readOnly: true
-        - mountPath: /var/run/prokrust-connectors/paimon
+        - mountPath: /var/run/prokrust-connectors/iceberg
           name: connector-3
           readOnly: true
-        - mountPath: /var/run/prokrust-connectors/s3
+        - mountPath: /var/run/prokrust-connectors/paimon
           name: connector-4
           readOnly: true
-        - mountPath: /var/run/prokrust-connectors/synthetic
+        - mountPath: /var/run/prokrust-connectors/s3
           name: connector-5
+          readOnly: true
+        - mountPath: /var/run/prokrust-connectors/synthetic
+          name: connector-6
           readOnly: true
         - mountPath: /etc/prokrust
           name: oidc-config
@@ -3515,21 +3801,25 @@ spec:
           optional: true
         name: connector-1
       - configMap:
-          name: prokrust-connector-iceberg-registry
+          name: prokrust-connector-github-registry
           optional: true
         name: connector-2
       - configMap:
-          name: prokrust-connector-paimon-registry
+          name: prokrust-connector-iceberg-registry
           optional: true
         name: connector-3
       - configMap:
-          name: prokrust-connector-s3-registry
+          name: prokrust-connector-paimon-registry
           optional: true
         name: connector-4
       - configMap:
-          name: prokrust-connector-synthetic-registry
+          name: prokrust-connector-s3-registry
           optional: true
         name: connector-5
+      - configMap:
+          name: prokrust-connector-synthetic-registry
+          optional: true
+        name: connector-6
       - configMap:
           name: prokrust-oidc-7
         name: oidc-config
@@ -4137,6 +4427,263 @@ spec:
 
         (!has(variables.podSpec.serviceAccountName) || variables.podSpec.serviceAccountName != "prokrust-connector-runtime-gcs") &&
         (!has(variables.podSpec.serviceAccount) || variables.podSpec.serviceAccount != "prokrust-connector-runtime-gcs") &&
+        (!has(variables.templateLabels.labels) || !variables.templateLabels.labels.exists(label, label.startsWith('prokrust.ai/connector-'))) &&
+        (!has(variables.podSpec.volumes) || !variables.podSpec.volumes.exists(v,
+          (has(v.secret) && has(v.secret.secretName) && (v.secret.secretName.startsWith('connector-') || v.secret.secretName.startsWith('prokrust-connector-runtime-artifact-'))) ||
+          (has(v.configMap) && has(v.configMap.name) && v.configMap.name.startsWith('connector-')) ||
+          (has(v.projected) && v.projected.sources.exists(source,
+            (has(source.secret) && has(source.secret.name) && (source.secret.name.startsWith('connector-') || source.secret.name.startsWith('prokrust-connector-runtime-artifact-'))) ||
+            (has(source.configMap) && has(source.configMap.name) && source.configMap.name.startsWith('connector-'))))
+        )) &&
+        !(
+          variables.podSpec.containers +
+          (has(variables.podSpec.initContainers) ? variables.podSpec.initContainers : []) +
+          (has(variables.podSpec.ephemeralContainers) ? variables.podSpec.ephemeralContainers : [])
+        ).exists(container,
+          (has(container.envFrom) && container.envFrom.exists(e,
+            (has(e.secretRef) && has(e.secretRef.name) && (e.secretRef.name.startsWith('connector-') || e.secretRef.name.startsWith('prokrust-connector-runtime-artifact-'))) ||
+            (has(e.configMapRef) && has(e.configMapRef.name) && e.configMapRef.name.startsWith('connector-')))) ||
+          (has(container.env) && container.env.exists(e,
+            has(e.valueFrom) && (
+              (has(e.valueFrom.secretKeyRef) && has(e.valueFrom.secretKeyRef.name) && (e.valueFrom.secretKeyRef.name.startsWith('connector-') || e.valueFrom.secretKeyRef.name.startsWith('prokrust-connector-runtime-artifact-'))) ||
+              (has(e.valueFrom.configMapKeyRef) && has(e.valueFrom.configMapKeyRef.name) && e.valueFrom.configMapKeyRef.name.startsWith('connector-'))
+            )))
+        )
+      )
+    message: Connector workload identities and bindings are reserved for the installation
+  variables:
+  - expression: 'request.resource.resource == ''pods'' ? dyn(dyn(object).spec) : request.resource.resource
+      == ''cronjobs'' ? dyn(dyn(object).spec.jobTemplate.spec.template.spec) : dyn(dyn(object).spec.template.spec)'
+    name: podSpec
+  - expression: 'request.resource.resource == ''pods'' ? dyn(dyn(object).metadata)
+      : request.resource.resource == ''cronjobs'' ? dyn(dyn(object).spec.jobTemplate.spec.template.metadata)
+      : dyn(dyn(object).spec.template.metadata)'
+    name: templateLabels
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: prokrust-system-connector-github-roots
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      - CONNECT
+      resources:
+      - services
+      - secrets
+      - configmaps
+      - pods
+      - pods/exec
+      - pods/attach
+      - pods/ephemeralcontainers
+      - serviceaccounts
+      - serviceaccounts/token
+      scope: Namespaced
+    - apiGroups:
+      - apps
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - deployments
+      - replicasets
+      scope: Namespaced
+    - apiGroups:
+      - discovery.k8s.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - endpointslices
+      scope: Namespaced
+    - apiGroups:
+      - networking.k8s.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - networkpolicies
+      scope: Namespaced
+    - apiGroups:
+      - cert-manager.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - certificates
+      scope: Namespaced
+  validations:
+  - expression: |-
+      (has(request.userInfo.groups) && 'system:serviceaccounts:prokrust-system' in request.userInfo.groups) || (has(request.userInfo.username) && request.userInfo.username in ["system:serviceaccount:cert-manager:cert-manager"]) || (has(request.userInfo.username) && request.userInfo.username in ["system:kube-controller-manager","system:serviceaccount:kube-system:deployment-controller","system:serviceaccount:kube-system:replicaset-controller","system:serviceaccount:kube-system:endpoint-controller","system:serviceaccount:kube-system:endpointslice-controller","system:serviceaccount:kube-system:endpointslicemirroring-controller","system:serviceaccount:kube-system:generic-garbage-collector","system:serviceaccount:kube-system:namespace-controller"]) || (
+
+        request.operation in ['CREATE', 'UPDATE', 'DELETE'] &&
+        request.resource.group == '' && request.resource.resource == 'serviceaccounts' &&
+        (!has(request.subResource) || request.subResource == '') &&
+        has(request.name) && request.name == "prokrust-connector-runtime-github" &&
+        has(request.namespace) && request.namespace in variables.runtimeServiceAccountManagers &&
+        has(request.userInfo.username) &&
+        request.userInfo.username in variables.runtimeServiceAccountManagers[request.namespace]
+      ) || (
+
+        request.operation == 'CREATE' &&
+        request.resource.resource == 'serviceaccounts' &&
+        has(request.subResource) && request.subResource == 'token' &&
+        has(request.name) && request.name == "prokrust-connector-runtime-github" &&
+        has(request.userInfo.groups) && 'system:nodes' in request.userInfo.groups &&
+        has(request.userInfo.username) && request.userInfo.username.startsWith('system:node:') &&
+        request.userInfo.username != 'system:node:' &&
+        object != null && has(object.spec) && has(object.spec.audiences) &&
+        size(object.spec.audiences) > 0 &&
+        object.spec.audiences.all(audience, audience in ["sts.amazonaws.com"])
+      ) || (
+
+        request.operation == 'DELETE' &&
+        request.resource.group == '' && request.resource.version == 'v1' &&
+        request.resource.resource == 'pods' &&
+        (!has(request.subResource) || request.subResource == '') &&
+        has(request.userInfo.groups) &&
+        'system:nodes' in request.userInfo.groups && 'system:authenticated' in request.userInfo.groups &&
+        has(request.userInfo.username) &&
+        oldObject != null && has(oldObject.apiVersion) && oldObject.apiVersion == 'v1' &&
+        has(oldObject.kind) && oldObject.kind == 'Pod' &&
+        has(oldObject.spec) && has(oldObject.spec.nodeName) && size(oldObject.spec.nodeName) > 0 &&
+        request.userInfo.username == 'system:node:' + oldObject.spec.nodeName &&
+        has(oldObject.status) && has(oldObject.status.phase) &&
+        oldObject.status.phase in ['Succeeded', 'Failed'] &&
+        has(oldObject.metadata) && has(oldObject.metadata.deletionTimestamp) &&
+        oldObject.metadata.deletionTimestamp != null &&
+        has(oldObject.metadata.name) && has(request.name) && request.name == oldObject.metadata.name &&
+        has(oldObject.metadata.labels) &&
+        ['prokrust.ai/connector-uid', 'prokrust.ai/connector-installation-uid', 'prokrust.ai/connector-workspace-uid'].all(label,
+          label in oldObject.metadata.labels &&
+          oldObject.metadata.labels[label].matches('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$')) &&
+        oldObject.metadata.name.startsWith('connector-' + oldObject.metadata.labels['prokrust.ai/connector-uid'] + '-') &&
+        has(oldObject.metadata.ownerReferences) && size(oldObject.metadata.ownerReferences) == 1 &&
+        oldObject.metadata.ownerReferences.all(owner,
+          owner.apiVersion == 'apps/v1' && owner.kind == 'ReplicaSet' &&
+          has(owner.controller) && owner.controller &&
+          has(owner.blockOwnerDeletion) && owner.blockOwnerDeletion &&
+          owner.uid.matches('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') &&
+          owner.name.startsWith('connector-' + oldObject.metadata.labels['prokrust.ai/connector-uid'] + '-') &&
+          oldObject.metadata.name.startsWith(owner.name + '-'))
+      ) || (
+
+        (!has(request.name) || !request.name.startsWith('connector-')) &&
+        !(request.resource.resource == 'serviceaccounts' && has(request.name) && request.name == "prokrust-connector-runtime-github") &&
+        (object == null || !has(dyn(object).metadata) ||
+          ((!has(object.metadata.name) || !object.metadata.name.startsWith('connector-')) &&
+           (!has(object.metadata.generateName) || !object.metadata.generateName.startsWith('connector-')) &&
+           (!has(object.metadata.labels) ||
+             !object.metadata.labels.exists(label, label.startsWith('prokrust.ai/connector-') ||
+                (label == 'kubernetes.io/service-name' && object.metadata.labels[label].startsWith('connector-')))))) &&
+        (oldObject == null || !has(dyn(oldObject).metadata) ||
+          (!has(oldObject.metadata.labels) || !oldObject.metadata.labels.exists(label,
+            label.startsWith('prokrust.ai/connector-') ||
+            (label == 'kubernetes.io/service-name' && oldObject.metadata.labels[label].startsWith('connector-')))))
+      )
+    message: Connector runtime infrastructure is managed by the installation
+  variables:
+  - expression: '{"uci-retail":["system:serviceaccount:argocd:argocd-application-controller"]}'
+    name: runtimeServiceAccountManagers
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: prokrust-system-connector-github-status
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - sources.prokrust.ai
+      apiVersions:
+      - v1beta1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - githubconnections
+      - githubconnections/status
+      scope: Namespaced
+  validations:
+  - expression: |-
+      (has(request.userInfo.groups) && 'system:serviceaccounts:prokrust-system' in request.userInfo.groups) || (has(request.userInfo.username) && request.userInfo.username in ["system:serviceaccount:cert-manager:cert-manager"]) || (has(request.userInfo.username) && request.userInfo.username in ["system:kube-controller-manager","system:serviceaccount:kube-system:deployment-controller","system:serviceaccount:kube-system:replicaset-controller","system:serviceaccount:kube-system:endpoint-controller","system:serviceaccount:kube-system:endpointslice-controller","system:serviceaccount:kube-system:endpointslicemirroring-controller","system:serviceaccount:kube-system:generic-garbage-collector","system:serviceaccount:kube-system:namespace-controller"]) || ((!has(request.subResource) || request.subResource != 'status') &&
+
+        (has(object.metadata.finalizers) && 'prokrust.ai/connector-runtime' in object.metadata.finalizers) ==
+        (oldObject != null && has(oldObject.metadata.finalizers) && 'prokrust.ai/connector-runtime' in oldObject.metadata.finalizers))
+    message: Connection status and runtime finalization are managed by the installation
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: prokrust-system-connector-github-workloads
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+      - pods/ephemeralcontainers
+      - replicationcontrollers
+      scope: Namespaced
+    - apiGroups:
+      - apps
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - deployments
+      - replicasets
+      - daemonsets
+      - statefulsets
+      scope: Namespaced
+    - apiGroups:
+      - batch
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - jobs
+      - cronjobs
+      scope: Namespaced
+  validations:
+  - expression: |-
+      (has(request.userInfo.groups) && 'system:serviceaccounts:prokrust-system' in request.userInfo.groups) || (has(request.userInfo.username) && request.userInfo.username in ["system:serviceaccount:cert-manager:cert-manager"]) || (has(request.userInfo.username) && request.userInfo.username in ["system:kube-controller-manager","system:serviceaccount:kube-system:deployment-controller","system:serviceaccount:kube-system:replicaset-controller","system:serviceaccount:kube-system:endpoint-controller","system:serviceaccount:kube-system:endpointslice-controller","system:serviceaccount:kube-system:endpointslicemirroring-controller","system:serviceaccount:kube-system:generic-garbage-collector","system:serviceaccount:kube-system:namespace-controller"]) || (
+
+        (!has(variables.podSpec.serviceAccountName) || variables.podSpec.serviceAccountName != "prokrust-connector-runtime-github") &&
+        (!has(variables.podSpec.serviceAccount) || variables.podSpec.serviceAccount != "prokrust-connector-runtime-github") &&
         (!has(variables.templateLabels.labels) || !variables.templateLabels.labels.exists(label, label.startsWith('prokrust.ai/connector-'))) &&
         (!has(variables.podSpec.volumes) || !variables.podSpec.volumes.exists(v,
           (has(v.secret) && has(v.secret.secretName) && (v.secret.secretName.startsWith('connector-') || v.secret.secretName.startsWith('prokrust-connector-runtime-artifact-'))) ||
@@ -4918,7 +5465,7 @@ spec:
       scope: Namespaced
   validations:
   - expression: |-
-      !(variables.registryName in ["prokrust-connector-bigquery-registry","prokrust-connector-gcs-registry","prokrust-connector-iceberg-registry","prokrust-connector-paimon-registry","prokrust-connector-s3-registry","prokrust-connector-synthetic-registry"]) || authorizer.group('').resource('configmaps').namespace(request.namespace).name(variables.registryName).check('register').allowed() || (request.operation == 'DELETE' && has(namespaceObject.metadata.deletionTimestamp) &&
+      !(variables.registryName in ["prokrust-connector-bigquery-registry","prokrust-connector-gcs-registry","prokrust-connector-github-registry","prokrust-connector-iceberg-registry","prokrust-connector-paimon-registry","prokrust-connector-s3-registry","prokrust-connector-synthetic-registry"]) || authorizer.group('').resource('configmaps').namespace(request.namespace).name(variables.registryName).check('register').allowed() || (request.operation == 'DELETE' && has(namespaceObject.metadata.deletionTimestamp) &&
 
         request.userInfo.username in ['system:kube-controller-manager', 'system:serviceaccount:kube-system:namespace-controller'])
     message: Connector registry updates require the register permission on this ConfigMap
@@ -5906,6 +6453,45 @@ spec:
       matchLabels:
         prokrust.ai/installation: prokrust-system
   policyName: prokrust-system-connector-gcs-workloads
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: prokrust-system-connector-github-roots
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        prokrust.ai/installation: prokrust-system
+  policyName: prokrust-system-connector-github-roots
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: prokrust-system-connector-github-status
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        prokrust.ai/installation: prokrust-system
+  policyName: prokrust-system-connector-github-status
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: prokrust-system-connector-github-workloads
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        prokrust.ai/installation: prokrust-system
+  policyName: prokrust-system-connector-github-workloads
   validationActions:
   - Deny
 ---
@@ -6909,6 +7495,25 @@ spec:
   podSelector:
     matchLabels:
       app.kubernetes.io/name: prokrust-system-connector-gcs
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prokrust-system-connector-github-api
+  namespace: prokrust-system
+spec:
+  egress:
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: fd8e:1cf8:6673::1/128
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prokrust-system-connector-github
   policyTypes:
   - Egress
 ---

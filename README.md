@@ -21,10 +21,13 @@ python3 scripts/select_release.py apply /path/to/selection.json
 ```
 
 Review `release.json`, the four Kustomizations and the System values together.
-The CRDs, System and both workspaces use one version. Update any connector chart
-versions separately in the System Kustomization. Include the corresponding
-verified connector images in the same selection. After changing connector
-versions, run the following command with Helm and Cosign available.
+The core CRDs, System and both workspaces use one version. Pin connector charts
+separately in the System Kustomization. GitHub also ships a standalone
+`prokrust-github-crds` chart. Pin it in the CRD Kustomization at the same
+version as `connector-github`. Both charts must verify against that provider's
+repository, tag and selected image. Include all verified connector images in
+the selection. After changing connector versions, run the following command
+with Helm and Cosign available.
 
 ```sh
 python3 scripts/select_release.py pin-connectors apps
@@ -67,4 +70,4 @@ kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
 
 Start chart sync only after the check passes.
 
-[UCI Online Retail II](apps/uci-retail/) shows how to use versioned Parquet objects through an S3Connection.
+[UCI Online Retail II](apps/uci-retail/) reads public Parquet files through a GitHubConnection pinned to a commit.

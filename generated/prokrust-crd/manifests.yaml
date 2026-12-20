@@ -2094,6 +2094,253 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
+  name: githubconnections.sources.prokrust.ai
+spec:
+  group: sources.prokrust.ai
+  names:
+    kind: GitHubConnection
+    plural: githubconnections
+    singular: githubconnection
+  scope: Namespaced
+  versions:
+  - name: v1beta1
+    schema:
+      openAPIV3Schema:
+        description: Reads public files at one GitHub commit and verifies their sizes
+          and SHA-256 digests.
+        properties:
+          spec:
+            description: Choose these settings when you create the connection. To
+              change them, create a new connection in the workspace.
+            properties:
+              commit:
+                description: Pins the repository to one full lowercase Git commit
+                  SHA. Branch names and tags are not accepted.
+                maxLength: 40
+                minLength: 40
+                pattern: ^[0-9a-f]{40}$
+                type: string
+              files:
+                description: Lists the public files the workspace can select. Each
+                  path must be unique. Use the same commit for every file.
+                items:
+                  properties:
+                    bytes:
+                      description: Sets the expected original file size in bytes.
+                        Each file can be up to 100 MiB.
+                      maximum: 104857600
+                      minimum: 1
+                      type: integer
+                    path:
+                      description: Selects one CSV or Parquet file by its exact repository-relative
+                        path. Use this same path in the table selector.
+                      maxLength: 512
+                      pattern: ^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*[.](csv|parquet)$
+                      type: string
+                    sha256:
+                      description: Pins the expected file contents. Supply 64 lowercase
+                        hexadecimal digits without a prefix.
+                      maxLength: 64
+                      minLength: 64
+                      pattern: ^[0-9a-f]{64}$
+                      type: string
+                  required:
+                  - path
+                  - sha256
+                  - bytes
+                  type: object
+                maxItems: 64
+                minItems: 1
+                type: array
+                x-kubernetes-list-map-keys:
+                - path
+                x-kubernetes-list-type: map
+              placementTemplateRef:
+                description: Selects the workspace placement template for the connector
+                  runtime when it needs specific node resources.
+                properties:
+                  name:
+                    description: Name of the placement template in the workspace policy.
+                    maxLength: 63
+                    minLength: 1
+                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                    type: string
+                required:
+                - name
+                type: object
+              repository:
+                description: Names the public repository as owner/repository. The
+                  connector reads raw.githubusercontent.com without credentials.
+                maxLength: 140
+                pattern: ^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$
+                type: string
+            required:
+            - repository
+            - commit
+            - files
+            type: object
+            x-kubernetes-validations:
+            - message: Connection spec is immutable
+              rule: self == oldSelf
+          status:
+            description: Reports the configuration and runtime last observed by the
+              provider controller. Read it when a table cannot start a scan.
+            properties:
+              conditions:
+                description: Controller observations about configuration, credential
+                  binding, runtime readiness, and admission. Read the entry for the
+                  question you need to answer.
+                items:
+                  properties:
+                    lastTransitionTime:
+                      description: Time when the boolean status last changed. This
+                        can stay the same across reconciliations.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Additional human-readable detail. The shared controller
+                        writes an empty message and supplies its explanation through
+                        reason.
+                      type: string
+                    observedGeneration:
+                      description: Connection generation evaluated for this condition.
+                        Compare it with metadata.generation before acting on the result.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: Machine-readable explanation for the current state.
+                        Use the reason to choose the next check.
+                      type: string
+                    status:
+                      description: Reports the boolean result. The shared controller
+                        writes True or False when it completes the check.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: Names the observation. Use the type to find one
+                        condition regardless of list order.
+                      type: string
+                  required:
+                  - type
+                  - status
+                  - reason
+                  - message
+                  - lastTransitionTime
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              configDigest:
+                description: Identifies the resolved connection configuration. Compare
+                  the digest when checking which source configuration a runtime serves.
+                type: string
+              observedGeneration:
+                description: The connection generation observed on the last full reconciliation.
+                  Compare it with metadata.generation. After a validation failure,
+                  also check each condition’s generation.
+                format: int64
+                type: integer
+              releasedEpoch:
+                description: Admission epoch acknowledged after the controller removes
+                  the managed runtime resources. Inspect it when a disabled connection
+                  is being released.
+                format: int64
+                type: integer
+              resolvedConfigRefs:
+                description: Lists resolved configuration references. These controller
+                  versions publish an empty list. Check CredentialsValid for the outcome
+                  of credential reference validation.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              rootUIDs:
+                additionalProperties:
+                  type: string
+                description: Records the Kubernetes UIDs of the connection’s NetworkPolicy,
+                  Service, and Deployment. The controller uses these identities to
+                  verify ownership before changing or deleting resources.
+                type: object
+              runtime:
+                description: Identifies the runtime endpoint and reports admission
+                  and readiness. Use it to distinguish a missing runtime from a pool
+                  closed to new scans.
+                properties:
+                  acceptsNewScans:
+                    description: Whether new scans may enter the runtime pool. Inspect
+                      this flag when pods are ready but new requests are blocked.
+                    type: boolean
+                  admissionEpoch:
+                    description: Current control epoch reported by the runtime pool.
+                      Compare epochs when investigating stale scan admission during
+                      a drain.
+                    format: int64
+                    type: integer
+                  deploymentUID:
+                    description: UID of the runtime Deployment. Compare it with the
+                      Deployment in the workspace when checking a rollout.
+                    type: string
+                  port:
+                    description: Service port for requests to the connector runtime.
+                      Use it with the Service name when checking endpoint routing.
+                    maximum: 65535
+                    minimum: 1
+                    type: integer
+                  protocolMajor:
+                    description: Connector protocol major version spoken by the runtime.
+                      Check it when diagnosing an incompatible client.
+                    minimum: 1
+                    type: integer
+                  providerId:
+                    description: Identifier of the provider serving this connection.
+                      Use it to confirm the controller selected the expected connector.
+                    type: string
+                  providerMajor:
+                    description: Major version of the deployed provider. Admission
+                      checks it against the requested release before accepting new
+                      scans.
+                    minimum: 0
+                    type: integer
+                  readyReplicas:
+                    description: Count of ready runtime pods with a release label
+                      that are not terminating. Check this when RuntimeReady is false.
+                    minimum: 0
+                    type: integer
+                  releaseVersions:
+                    description: Distinct release versions found on ready runtime
+                      pods. Inspect this list when a rollout still serves multiple
+                      versions.
+                    items:
+                      type: string
+                    type: array
+                  serviceName:
+                    description: Kubernetes Service name in the workspace that routes
+                      requests to the runtime pods.
+                    type: string
+                  serviceUID:
+                    description: UID of the runtime Service observed by the controller.
+                      Compare it when checking whether the Service was replaced.
+                    type: string
+                type: object
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
+    helm.sh/resource-policy: keep
     prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen

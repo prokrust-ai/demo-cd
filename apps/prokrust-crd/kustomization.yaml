@@ -8,6 +8,12 @@ helmCharts:
     releaseName: prokrust-crd
     includeCRDs: true
     valuesFile: values.yaml
+  - name: prokrust-github-crds
+    repo: oci://ar.prokrust.io/charts
+    version: 1.0.0
+    releaseName: prokrust-github-crds
+    valuesFile: github-values.yaml
+    includeCRDs: true
 
 # The API server omits the obsolete false value on readback.
 patches:

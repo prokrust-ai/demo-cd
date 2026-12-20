@@ -43,7 +43,7 @@ class UciWorkspaceTest(unittest.TestCase):
         objects = [yaml.safe_load((DEFINITIONS / path).read_text()) for path in paths]
         by_kind = {(obj["kind"], obj["metadata"]["name"]): obj["spec"] for obj in objects}
         self.assertEqual(len(by_kind), len(paths))
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), 13)
         self.assertTrue(all(o["metadata"]["namespace"] == "uci-retail" for o in objects))
         return by_kind
 
@@ -109,12 +109,33 @@ class UciWorkspaceTest(unittest.TestCase):
         for key in ("requests", "limits"):
             self.assertEqual(template["resources"][key]["nvidia.com/gpu"], "1")
 
+    def test_github_runtime_is_limited_to_uci_staging(self):
+        provider = yaml.safe_load(Path("apps/prokrust-system/connectors/github.yaml").read_text())
+        account = yaml.safe_load((ROOT / "github-runtime.yaml").read_text())["metadata"]
+        access = yaml.safe_load((ROOT / "values.yaml").read_text())["connectors"]["artifactAccess"]
+        self.assertEqual(provider["workspaceRbacBindings"], ["uci-retail"])
+        self.assertEqual(set(provider["runtimeServiceAccountManagers"]), {"uci-retail"})
+        self.assertEqual(provider["runtimeServiceAccountName"], account["name"])
+        self.assertEqual(account["namespace"], "uci-retail")
+        self.assertEqual(access["github"]["serviceAccount"], {"name": account["name"], "create": False})
+        self.assertNotEqual(access["s3"]["serviceAccount"]["name"], account["name"])
+        self.assertEqual(access["github"]["auth"], access["s3"]["auth"])
+        self.assertEqual(account["annotations"]["eks.amazonaws.com/role-arn"], access["github"]["auth"]["roleArn"])
+
     def test_temporal_graph_and_sources(self):
         by_kind = self.definitions()
         manifest = json.loads((ROOT / "manifest.json").read_text())["tables"]
-        connection = by_kind["S3Connection", "uci-retail-s3"]
+        connection = by_kind["GitHubConnection", "uci-retail-github"]
+        legacy = by_kind["S3Connection", "uci-retail-s3"]
+        self.assertEqual(connection["repository"], "prokrust-ai/datasets")
+        self.assertRegex(connection["commit"], r"^[a-f0-9]{40}$")
+        self.assertCountEqual(connection["files"], [
+            {"path": "uci-retail/v1/" + table["path"], "sha256": table["sha256"], "bytes": table["bytes"]}
+            for table in manifest.values()
+        ])
         graph = by_kind["Graph", "uci-retail"]
-        preparation = by_kind["SnapshotPreparation", "uci-retail-v1"]
+        preparation = by_kind["SnapshotPreparation", "uci-retail-github-v1"]
+        self.assertEqual(preparation, by_kind["SnapshotPreparation", "uci-retail-v1"])
         query = by_kind["PredictionQuery", "next-products-90d"]
         self.assertEqual(query["graphRef"], {"name": "uci-retail"})
         self.assertEqual(query["graphRef"], preparation["graphRef"])
@@ -123,11 +144,11 @@ class UciWorkspaceTest(unittest.TestCase):
         self.assertEqual(" ".join(query["pql"].split()),
                          "PREDICT LIST_DISTINCT(invoice_lines.product_id, 0, 90, days) "
                          "RANK TOP 10 FOR EACH customers.id")
-        self.assertEqual(connection["prefix"], "datasets/uci-retail/v1/")
+        self.assertEqual(legacy["prefix"], "datasets/uci-retail/v1/")
         values = yaml.safe_load((ROOT / "values.yaml").read_text())
         storage = values["workspace"]["storage"]
         self.assertEqual(storage["prefix"], "artifacts/uci-retail/")
-        self.assertEqual(len({connection["expectedPrincipalArn"], storage["auth"]["roleArn"],
+        self.assertEqual(len({legacy["expectedPrincipalArn"], storage["auth"]["roleArn"],
                               storage["ballistaAuth"]["roleArn"],
                               values["connectors"]["artifactAccess"]["s3"]["auth"]["roleArn"]}), 4)
         edges = set()
@@ -137,12 +158,12 @@ class UciWorkspaceTest(unittest.TestCase):
             self.assertEqual((table["featureTimePolicy"], table["eventTime"]),
                              ("RowEventTime", "created_at"))
             self.assertEqual(table["source"]["connectionRef"], {
-                "apiVersion": "aws.sources.prokrust.ai/v1beta1", "kind": "S3Connection",
-                "name": "uci-retail-s3",
+                "apiVersion": "sources.prokrust.ai/v1beta1", "kind": "GitHubConnection",
+                "name": "uci-retail-github",
             })
             self.assertEqual(table["source"]["selector"], {
                 "schemaVersion": "v1",
-                "config": {"kind": "object", "path": connection["prefix"] + manifest[alias]["path"]},
+                "config": {"path": "uci-retail/v1/" + manifest[alias]["path"]},
             })
             columns = manifest[alias]["columns"]
             self.assertEqual([c["name"] for c in table["columns"]], list(columns))

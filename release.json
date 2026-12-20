@@ -16,6 +16,7 @@
   "connectors": {
     "connector-bigquery": "ar.prokrust.io/prokrust/connector-bigquery@sha256:992daaf637b7f12ece125b3d50074c542d11941d7f9f10edbd532f484670aed5",
     "connector-gcs": "ar.prokrust.io/prokrust/connector-gcs@sha256:3c4beafb1dc8df13d73adebe5cd4079465b2b19b0f5b831af291ed3bc41db03c",
+    "connector-github": "ar.prokrust.io/prokrust/connector-github@sha256:3a79faffcad344302483052b819a4692dd457fb55f10420a6f1e0ff2500bcc5c",
     "connector-iceberg": "ar.prokrust.io/prokrust/connector-iceberg@sha256:19dd978e9d3612401fbddaee527bb66d262d9c54a5b284beb665eae97ceed856",
     "connector-paimon": "ar.prokrust.io/prokrust/connector-paimon@sha256:382a1e8ddd2d94b002f7ea85787d458ebb5b3f265bbd685cf8eb70083eb79fe7",
     "connector-s3": "ar.prokrust.io/prokrust/connector-s3@sha256:17929e808d0292cd681cd6132eaca565d2ce785c5f28004ab3f9518e5f8b1b8d",
@@ -39,7 +40,7 @@
     "uri": "oci://ar.prokrust.io/prokrust/workspace-runtime-lock@sha256:dbdf78a14a0fd5f03a5246480c9e7fc98670bac99b018ee3d4720e0882d5414c"
   },
   "releaseVerification": {
-    "evidenceSecret": "prokrust-release-evidence-f663cfb57f63",
+    "evidenceSecret": "prokrust-release-evidence-bc127b321505",
     "manifestDigest": "sha256:071139403b23aa91e72f808c8f4fe39bb7b5c689d33fdccb80b727696dbfba72",
     "mode": "enforce",
     "trustDigest": "sha256:a195ee073dbdeee6052d3c5a1e82f288196c11aa12be55b1f0b50c7a0f24ccac",

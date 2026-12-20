@@ -17,6 +17,8 @@ APPS = {"prokrust-crd": "prokrust-crds", "prokrust-system": "prokrust-system",
         "thelook-ecommerce": "prokrust-workspace", "uci-retail": "prokrust-workspace"}
 ROLES = ("operator", "ballistaScheduler", "ballistaExecutor", "dataJob",
          "batchPredictor", "batchPredictorCuda", "trainer", "trainerCuda", "modelServer", "webApi")
+# Only GitHub uses a standalone provider CRD chart in this core release.
+CRD_PROVIDERS = {"prokrust-github-crds": "connector-github"}
 CHARTS = "oci://ar.prokrust.io/charts"
 REGISTRY = "ar.prokrust.io/prokrust/"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-rc\.[1-9][0-9]*)?"
@@ -107,6 +109,8 @@ def sources(apps, s, *, updating=False):
         names = {name}
         if app == "prokrust-system":
             names.update(s["connectors"])
+        if app == "prokrust-crd":
+            names.update(chart for chart, provider in CRD_PROVIDERS.items() if provider in s["connectors"])
         require(len(charts) == len(names) and {c["name"] for c in charts} == names,
                 f"{app} chart set does not match selection")
         for chart in charts:
@@ -115,6 +119,10 @@ def sources(apps, s, *, updating=False):
             if chart["name"] == name and not updating:
                 require(chart["version"] == s["version"], f"{app} core version mismatch")
         specs[app] = spec
+    versions = connector_versions(specs)
+    for chart, provider in CRD_PROVIDERS.items():
+        if provider in versions:
+            require(versions[chart] == versions[provider], f"{provider} CRD and controller versions differ")
     if not updating:
         require(yaml.safe_load(system_values(apps).read_text())["releaseVerification"]
                 == s["releaseVerification"], "System verification values mismatch")
@@ -162,7 +170,7 @@ def pull(directory, name, version, pins):
         package.extractall(directory, filter="data")
     metadata = yaml.safe_load((directory / name / "Chart.yaml").read_text())
     require(metadata["name"] == name and metadata["version"] == version, f"{name} metadata mismatch")
-    if name.startswith("connector-"):
+    if name.startswith("connector-") or name in CRD_PROVIDERS:
         require(metadata.get("appVersion") == version, f"{name} appVersion mismatch")
 
 
@@ -171,8 +179,8 @@ def connector_lock(apps):
 
 
 def connector_versions(specs):
-    return {chart["name"]: chart["version"] for chart in specs["prokrust-system"]["helmCharts"]
-            if chart["name"].startswith("connector-")}
+    return {c["name"]: c["version"] for app in ("prokrust-system", "prokrust-crd")
+            for c in specs[app]["helmCharts"] if c["name"] != APPS[app]}
 
 
 def legacy_chart(name, version, digest):
@@ -191,7 +199,8 @@ def verify_connector_chart(name, version, digest, image):
                          f"https://github.com/prokrust-ai/connector-releases/.github/workflows/publish.yml@refs/tags/{tag}"]
         else:
             publisher = ["--certificate-identity-regexp", PRODUCT_SIGNER_PATTERN]
-        identity = [*publisher, "--certificate-github-workflow-repository", f"prokrust-ai/{name}",
+        provider = CRD_PROVIDERS.get(name, name)
+        identity = [*publisher, "--certificate-github-workflow-repository", f"prokrust-ai/{provider}",
                     "--certificate-github-workflow-ref", f"refs/tags/v{version}",
                     "-a", f"version={version}", "-a", f"imageDigest={image.split('@')[1]}"]
     subprocess.run(["cosign", "verify", "--certificate-oidc-issuer", ISSUER, *identity, ref],
@@ -210,7 +219,7 @@ def pin_connectors(apps, s):
             digests = re.findall(r"^Digest: (\S+)$", result.stdout + "\n" + result.stderr, re.M)
             require(len(digests) == 1 and re.fullmatch(DIGEST, digests[0]), "Missing OCI digest")
             digest = digests[0]
-            verify_connector_chart(name, version, digest, s["connectors"][name])
+            verify_connector_chart(name, version, digest, s["connectors"][CRD_PROVIDERS.get(name, name)])
             archive = directory / f"{name}-{version}.tgz"
             verified[name] = {"version": version, "ociDigest": digest,
                               "archiveSha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
@@ -285,6 +294,11 @@ def check_system(docs, s, versions):
             require({role: sorted(p["images"]) for role, p in producers.items()}
                     == {role: sorted(refs) for role, refs in expected.items()}, "Producer images mismatch")
     check_image("prokrust-web-api", "web-api", images["webApi"])
+    registries = {f"prokrust-{name}-registry" for name in s["connectors"]}
+    for deployment in ("prokrust-application-controller", "prokrust-web-api"):
+        pod = resource(docs, "Deployment", deployment)["spec"]["template"]["spec"]
+        mounted = {volume["configMap"]["name"] for volume in pod["volumes"] if "configMap" in volume}
+        require(registries <= mounted, f"{deployment} missing connector registry")
     for name, image in s["connectors"].items():
         check_image("prokrust-system-" + name, "controller", image)
         data = resource(docs, "ConfigMap", f"prokrust-{name}-registry")["data"]
@@ -320,11 +334,15 @@ def check(apps, generated, s):
     specs = sources(apps, s)
     versions = {c["name"]: c["version"] for c in specs["prokrust-system"]["helmCharts"]}
     for app, name in APPS.items():
-        if name == "prokrust-crds":
-            continue
         content = (generated / app / "manifests.yaml").read_text()
         docs = [doc for doc in yaml.safe_load_all(content) if doc]
-        if name == "prokrust-system":
+        if name == "prokrust-crds":
+            if "connector-github" in versions:
+                crd = resource(docs, "CustomResourceDefinition", "githubconnections.sources.prokrust.ai")["spec"]
+                require(crd["group"] == "sources.prokrust.ai" and crd["scope"] == "Namespaced"
+                        and crd["names"]["kind"] == "GitHubConnection"
+                        and named(crd["versions"], "v1beta1")["served"], "GitHubConnection CRD mismatch")
+        elif name == "prokrust-system":
             check_system(docs, s, versions)
         else:
             check_workspace(docs, s, app)

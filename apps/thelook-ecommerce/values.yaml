@@ -18,6 +18,7 @@ connectors:
   - {apiGroup: apache.sources.prokrust.ai, resource: icebergconnections}
   - {apiGroup: apache.sources.prokrust.ai, resource: paimonconnections}
   - {apiGroup: aws.sources.prokrust.ai, resource: s3connections}
+  - {apiGroup: sources.prokrust.ai, resource: githubconnections}
   - {apiGroup: sources.prokrust.ai, resource: syntheticconnections}
 global:
   awsRegion: us-west-2
