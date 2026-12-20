@@ -74,6 +74,9 @@ their link to the current definitions.
   the connector, definitions, preparation, study, training runs and batch prediction.
   Run the [live AppProject preflight](../../README.md) before syncing.
 - Sync `prokrust-system` before this workspace when changing connector identities or token admission.
+- If scheduler or executor image digests change, follow the
+  [idle Ballista replacement procedure](../../README.md#replace-an-idle-ballista-cluster)
+  before syncing the workspace. Keep the existing Ballista service accounts.
 - Sync the private registry application and wait for the workspace's
   `harbor-reader` ExternalSecret to report Ready.
 
