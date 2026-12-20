@@ -82,18 +82,24 @@ against the cluster separately.
    and cleanup finish in both workspaces. The `prokrust-crd` Application
    automatically syncs and prunes on merge. Confirm all twelve connection CRDs
    are Established. The GitHub CRD stays under its existing Application.
-2. Selectively sync the `prokrust-connector-provisioning` Role in each workspace
-   at the rollout revision. Existing RoleBindings remain in place. This enables
-   discovery of the new kinds before the controller starts listing them.
-3. Sync `prokrust-system` at the same revision and wait for the controllers and
+2. If immutable fields change, [retire the idle Ballista cluster](#replace-an-idle-ballista-cluster)
+   in each affected workspace before the first workspace sync. Argo's server-side
+   comparison rejects even a dry run of an immutable update. Keep service accounts,
+   artifact stores, connections, models, snapshots, studies and prediction runs.
+3. Hard-refresh each workspace Application. Check that Argo can compare the
+   selected revision without errors. Selectively sync the
+   `prokrust-connector-provisioning` Role in each workspace and compare its live
+   rules with the render. Existing RoleBindings remain in place.
+4. Sync `prokrust-system` at the same revision and wait for the controllers and
    Web API to become Ready. Check the component version and all twelve provider
    registrations. The workspace enrollment hook requires this exact System version.
-4. For each workspace requiring replacement, follow the
-   [idle replacement procedure](#replace-an-idle-ballista-cluster) below
-   immediately before its workspace sync. Preserve the existing service accounts,
-   artifact store, connections, models, snapshots, studies and prediction runs.
-5. Verify enrollment, policy readiness, model and source UIDs, and Argo health
-   in both workspaces before resuming submissions.
+5. Sync the workspaces with pruning and force disabled. A selective sync of
+   infrastructure can recreate cluster defaults, but it skips enrollment.
+   Confirm the workload resources are present and unchanged before the full
+   workspace sync that runs the enrollment hook.
+6. Verify namespace enrollment, artifact identity bindings, policy readiness,
+   Ballista ownership, model and source UIDs, and Argo health in both workspaces
+   before resuming submissions.
 
 ### Replace an idle Ballista cluster
 
@@ -104,15 +110,14 @@ against the cluster separately.
    `reservations`. Verify no scheduler or executor Pods remain. Check for active
    Workflows, producer jobs and pending cleanup. Stop if any state is unknown
    or work is still running.
-3. Recheck the cluster UID. Use a normal delete of that single
-   `BallistaCluster/default` with the verified UID as a precondition.
+3. Recheck the cluster UID and resource version. Use a normal delete of that
+   single `BallistaCluster/default` with both values as preconditions.
    If it fails, repeat the checks. Wait for the old cluster and its owned
    Deployments, ReplicaSets, Pods, Services and `prokrust-ballista-capacity`
    ConfigMap to disappear. Never force deletion, remove finalizers, or patch
    worker images or ownership.
-4. Sync the workspace from the selected revision with pruning and force
-   disabled. Its enrollment hook runs before Argo recreates the chart-owned
-   default. Verify a new cluster UID, the selected scheduler and executor
+4. Resume the [upgrade sequence](#upgrade-an-existing-demo-installation) at step 3.
+   After workspace sync, verify a new cluster UID, the selected scheduler and executor
    digests, `Configured=True`, and idle capacity. Verify the new capacity
    ledger belongs to this UID.
 
