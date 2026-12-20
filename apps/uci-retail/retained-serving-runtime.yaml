@@ -1,0 +1,81 @@
+# Preserve the previous immutable template during the 0.46.0 upgrade.
+# See the repository README before retiring this resource.
+apiVersion: serving.kserve.io/v1alpha1
+kind: ServingRuntime
+metadata:
+  annotations:
+    prokrust.ai/content-digest: sha256:ffed9123b0904b9cb8ca5edf2cac56d73bdccfa32939200bf6a63a6ce08d518c
+    prokrust.ai/immutable: "true"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: prokrust
+    app.kubernetes.io/part-of: prokrust
+    helm.sh/chart: prokrust-workspace-0.42.0-rc.1
+    prokrust.ai/contract: kserve-v2-v1
+  name: prokrust-serving-v1-ffed9123b090
+  namespace: uci-retail
+spec:
+  containers:
+  - image: ar.prokrust.io/prokrust/model-server@sha256:63664969003c0a512ba3d5c3788eeff04f4c4ec5166df2b6a0f7bc56db9da8b6
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /v2/health/live
+        port: 8080
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+    name: kserve-container
+    ports:
+    - containerPort: 8080
+      name: h2c
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /v2/health/ready
+        port: 8080
+        scheme: HTTP
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 2
+    resources:
+      limits:
+        cpu: "2"
+        ephemeral-storage: 20Gi
+        memory: 4Gi
+      requests:
+        cpu: "1"
+        ephemeral-storage: 10Gi
+        memory: 2Gi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 65532
+      runAsNonRoot: true
+      runAsUser: 65532
+      seccompProfile:
+        type: RuntimeDefault
+    startupProbe:
+      failureThreshold: 120
+      httpGet:
+        path: /v2/health/ready
+        port: 8080
+        scheme: HTTP
+      periodSeconds: 5
+      timeoutSeconds: 2
+  disabled: false
+  multiModel: false
+  protocolVersions:
+  - v2
+  storageHelper:
+    disabled: true
+  supportedModelFormats:
+  - autoSelect: false
+    name: prokrust
+    version: "1"

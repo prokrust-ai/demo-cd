@@ -1,19 +1,37 @@
-workspaceRbacBindings:
-  - thelook-ecommerce
-runtimeServiceAccountManagers:
-  thelook-ecommerce:
-    - system:serviceaccount:argocd:argocd-application-controller
-imagePullSecrets:
-  - name: harbor-reader
-nodeSelector: &connectorNodes
-  kubernetes.io/arch: arm64
-tolerations: &connectorTolerations
-  - key: kubernetes.io/arch
-    operator: Equal
-    value: arm64
-    effect: NoSchedule
-runtimeNodeSelector: *connectorNodes
-runtimeTolerations: *connectorTolerations
-controllerApiServerEndpoints:
-  - cidr: fd8e:1cf8:6673::1/128
-    port: 443
+# New providers register their schemas without enrolling a workspace.
+# System supplies a distinct runtime ServiceAccount name under each alias.
+adls: &controller
+  workspaceRbacBindings: []
+  imagePullSecrets:
+    - name: harbor-reader
+  nodeSelector: &connectorNodes
+    kubernetes.io/arch: arm64
+  tolerations: &connectorTolerations
+    - key: kubernetes.io/arch
+      operator: Equal
+      value: arm64
+      effect: NoSchedule
+  runtimeNodeSelector: *connectorNodes
+  runtimeTolerations: *connectorTolerations
+  controllerApiServerEndpoints:
+    - cidr: fd8e:1cf8:6673::1/128
+      port: 443
+databricks: *controller
+postgres: *controller
+redshift: *controller
+snowflake: *controller
+
+# Preserve the existing six providers' workspace grants. S3 adds UCI in
+# s3.yaml. GitHub has its own UCI-only values in github.yaml.
+gcs: &thelook
+  <<: *controller
+  workspaceRbacBindings:
+    - thelook-ecommerce
+  runtimeServiceAccountManagers:
+    thelook-ecommerce:
+      - system:serviceaccount:argocd:argocd-application-controller
+bigquery: *thelook
+iceberg: *thelook
+paimon: *thelook
+s3: *thelook
+synthetic: *thelook

@@ -5,11 +5,12 @@ resources:
 - ballista-accounts.yaml
 - s3-runtime.yaml
 - github-runtime.yaml
+- retained-serving-runtime.yaml
 - definitions
 helmCharts:
 - name: prokrust-workspace
   repo: oci://ar.prokrust.io/charts
-  version: 0.42.0-rc.1
+  version: 0.46.0
   releaseName: uci-retail
   namespace: uci-retail
   valuesFile: values.yaml

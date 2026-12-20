@@ -8,12 +8,19 @@ Argo Workflows controller identity. Artifact access uses IRSA; registry and lice
 use the existing `harbor-reader` and `prokrust-license-credential` Secrets.
 Adapt these settings when using another cluster.
 
-The Kustomization pins each connector chart independently in Harbor. Change the
-provider’s `version` to upgrade it. Keep its connection CRDs enabled in the CRD
-Application. Shared controller and runtime settings live in
-`connectors/common.yaml`. BigQuery’s identity and egress settings live in
-`connectors/bigquery.yaml`. System discovers the registration ConfigMaps that the
-connector charts install in its namespace.
+The System and CRD Applications enable the same twelve providers through
+`features.connectors`. Their chart versions come from the [core release](../../README.md).
+System mounts each registration in the application controller and Web API.
+It verifies both the bundled connector images and the core runtime images
+using the signed evidence delivered in the System chart.
+
+`connectors/common.yaml` configures shared scheduling and network settings.
+The `bigquery`, `github` and `s3` overrides preserve the existing workspace
+identities, token audiences and egress rules. GitHub remains scoped to UCI.
+ADLS, Databricks, PostgreSQL, Redshift and Snowflake register for discovery
+without workspace bindings, credentials, source endpoints or connections.
+Connecting a real account requires explicit workspace access and provider
+configuration in a separate change.
 
 The license deactivation Job runs before a cascading deletion of this System
 Application. Ordinary syncs, individual resource pruning and orphaning the

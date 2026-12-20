@@ -7,65 +7,12 @@ resources:
 helmCharts:
   - name: prokrust-system
     repo: oci://ar.prokrust.io/charts
-    version: 0.42.0-rc.1
+    version: 0.46.0
     releaseName: prokrust-system
     namespace: prokrust-system
     valuesFile: values.yaml
-  - name: connector-bigquery
-    repo: oci://ar.prokrust.io/charts
-    version: 1.7.0
-    releaseName: connector-bigquery
-    namespace: prokrust-system
     additionalValuesFiles:
       - connectors/common.yaml
       - connectors/bigquery.yaml
-  - name: connector-gcs
-    repo: oci://ar.prokrust.io/charts
-    version: 1.6.0
-    releaseName: connector-gcs
-    namespace: prokrust-system
-    additionalValuesFiles:
-      - connectors/common.yaml
-    valuesInline:
-      runtimeServiceAccountName: prokrust-connector-runtime-gcs
-  - name: connector-github
-    repo: oci://ar.prokrust.io/charts
-    version: 1.1.1
-    releaseName: connector-github
-    namespace: prokrust-system
-    valuesFile: connectors/github.yaml
-  - name: connector-iceberg
-    repo: oci://ar.prokrust.io/charts
-    version: 1.6.0
-    releaseName: connector-iceberg
-    namespace: prokrust-system
-    additionalValuesFiles:
-      - connectors/common.yaml
-    valuesInline:
-      runtimeServiceAccountName: prokrust-connector-runtime-iceberg
-  - name: connector-paimon
-    repo: oci://ar.prokrust.io/charts
-    version: 1.6.0
-    releaseName: connector-paimon
-    namespace: prokrust-system
-    additionalValuesFiles:
-      - connectors/common.yaml
-    valuesInline:
-      runtimeServiceAccountName: prokrust-connector-runtime-paimon
-  - name: connector-s3
-    repo: oci://ar.prokrust.io/charts
-    version: 1.6.0
-    releaseName: connector-s3
-    namespace: prokrust-system
-    additionalValuesFiles:
-      - connectors/common.yaml
+      - connectors/github.yaml
       - connectors/s3.yaml
-  - name: connector-synthetic
-    repo: oci://ar.prokrust.io/charts
-    version: 1.6.0
-    releaseName: connector-synthetic
-    namespace: prokrust-system
-    additionalValuesFiles:
-      - connectors/common.yaml
-    valuesInline:
-      runtimeServiceAccountName: prokrust-connector-runtime-synthetic

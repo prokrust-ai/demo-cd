@@ -87,9 +87,9 @@ ServiceAccount with access to S3 staging. The workspace writer and Ballista
 use separate roles. The [previous S3 connection](definitions/connections/uci-retail-s3.yaml)
 and its rotating Secret remain available for rollback.
 
-Sync CRDs first. When upgrading, sync the `prokrust-connector-provisioning`
-Role in both workspaces so the application controller can discover the new
-kind. Sync System, then the UCI workspace. The GitHub runtime runs only in
+Follow the [upgrade order](../../README.md#upgrade-an-existing-demo-installation).
+The application controller can discover all twelve connection kinds.
+Only GitHub and S3 have runtime access in this workspace. The GitHub runtime runs only in
 `uci-retail`. Its [egress settings](../prokrust-system/connectors/github.yaml)
 include the addresses of `raw.githubusercontent.com`. Check its DNS records
 if the connector reports a timeout.

@@ -6,3 +6,9 @@ features:
     bigquery: true
     iceberg: true
     paimon: true
+    github: true
+    databricks: true
+    snowflake: true
+    postgres: true
+    adls: true
+    redshift: true

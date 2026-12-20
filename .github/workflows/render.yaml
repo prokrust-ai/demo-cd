@@ -51,7 +51,7 @@ jobs:
               > "$scratch/generated/$app/manifests.yaml"
           done
 
-          "$scratch/preflight/bin/python" -m unittest discover -s tests
+          RENDERED_APPS="$scratch/generated" "$scratch/preflight/bin/python" -m unittest discover -s tests
           "$scratch/preflight/bin/python" scripts/select_release.py check "$scratch/generated"
           "$scratch/preflight/bin/python" scripts/check_app_project.py --generated "$scratch/generated"
 
