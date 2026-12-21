@@ -16,7 +16,7 @@ helmCharts:
   valuesFile: values.yaml
 patches:
 # The installation requires a ServingRuntime and watches InferenceServices.
-# Keep the watch read-only. The pinned chart emits that rule at index 22.
+# Keep workspace-wide access read-only. Allow apply only for the named endpoint.
 # The controller also discovers all installed connector kinds.
 - target:
     group: rbac.authorization.k8s.io
@@ -47,3 +47,10 @@ patches:
         apiGroups: [sources.prokrust.ai]
         resources: [syntheticconnections]
         verbs: [get, list]
+    - op: add
+      path: /rules/-
+      value:
+        apiGroups: [serving.kserve.io]
+        resources: [inferenceservices]
+        resourceNames: [uci-post-purchase-14d]
+        verbs: [create, patch]

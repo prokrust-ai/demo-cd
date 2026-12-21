@@ -116,7 +116,7 @@ An image digest or producer limit change requires
 before workspace sync. Verify its limit matches the policy and producer
 semaphore before syncing the studies.
 
-The workspace creates no batch prediction or inference endpoint.
-Demo validates a pinned ServingRuntime
-for every workspace. The controller can read this template and watch
-InferenceServices here, with no permission to create or patch them.
+The workspace sync creates no batch prediction or inference endpoint.
+The controller can read the pinned ServingRuntime and watch InferenceServices.
+It can create and patch only `uci-post-purchase-14d` for the cluster-local
+post-purchase test. Manage that InferenceEndpoint through the workspace API.
