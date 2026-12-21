@@ -608,6 +608,15 @@ rules:
   verbs:
   - get
   - list
+- apiGroups:
+  - serving.kserve.io
+  resourceNames:
+  - uci-post-purchase-14d
+  resources:
+  - inferenceservices
+  verbs:
+  - create
+  - patch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role

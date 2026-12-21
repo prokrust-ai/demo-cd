@@ -13,7 +13,7 @@ DEFINITIONS = ROOT / "definitions"
 
 
 class UciWorkspaceTest(unittest.TestCase):
-    def test_controller_can_discover_installed_resources_without_serving_writes(self):
+    def test_controller_can_write_only_the_post_purchase_service(self):
         manifests = Path(os.getenv("RENDERED_APPS", "generated")) / "uci-retail/manifests.yaml"
         role = next(o for o in yaml.safe_load_all(manifests.read_text())
                     if o and o["kind"] == "Role" and
@@ -28,8 +28,14 @@ class UciWorkspaceTest(unittest.TestCase):
             ("apache.sources.prokrust.ai", "paimonconnections"): {"get", "list"},
             ("sources.prokrust.ai", "syntheticconnections"): {"get", "list"},
         }
+        writes = [r for r in role["rules"] if "serving.kserve.io" in r["apiGroups"]
+                  and set(r["verbs"]) - {"get", "list", "watch"}]
+        self.assertEqual(writes, [{
+            "apiGroups": ["serving.kserve.io"], "resources": ["inferenceservices"],
+            "resourceNames": ["uci-post-purchase-14d"], "verbs": ["create", "patch"],
+        }])
         for (group, resource), verbs in expected.items():
-            actual = {verb for r in role["rules"] if group in r["apiGroups"]
+            actual = {verb for r in role["rules"] if r not in writes and group in r["apiGroups"]
                       and resource in r["resources"] for verb in r["verbs"]}
             self.assertEqual(actual, verbs, resource)
         rendered = [o for o in yaml.safe_load_all(manifests.read_text()) if o]
