@@ -13,7 +13,7 @@ DEFINITIONS = ROOT / "definitions"
 
 
 class UciWorkspaceTest(unittest.TestCase):
-    def test_controller_can_write_only_the_post_purchase_service(self):
+    def test_controller_can_write_only_the_post_purchase_services(self):
         manifests = Path(os.getenv("RENDERED_APPS", "generated")) / "uci-retail/manifests.yaml"
         role = next(o for o in yaml.safe_load_all(manifests.read_text())
                     if o and o["kind"] == "Role" and
@@ -32,7 +32,8 @@ class UciWorkspaceTest(unittest.TestCase):
                   and set(r["verbs"]) - {"get", "list", "watch"}]
         self.assertEqual(writes, [{
             "apiGroups": ["serving.kserve.io"], "resources": ["inferenceservices"],
-            "resourceNames": ["uci-post-purchase-14d"], "verbs": ["create", "patch"],
+            "resourceNames": ["uci-post-purchase-14d", "uci-post-purchase-v2-14d"],
+            "verbs": ["create", "patch"],
         }])
         for (group, resource), verbs in expected.items():
             actual = {verb for r in role["rules"] if r not in writes and group in r["apiGroups"]

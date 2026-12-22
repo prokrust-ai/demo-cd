@@ -101,6 +101,12 @@ class SelectionTest(unittest.TestCase):
             release.apply(self.root, s)
             release.apply(self.root, s)
             self.assertEqual(json.loads((self.root / "release.json").read_text()), s)
+            if "modelServerCuda" in s["images"]:
+                missing = deepcopy(s)
+                del missing["images"]["modelServerCuda"]
+                with self.assertRaisesRegex(ValueError, "Core release selection mismatch"):
+                    release.prepare(self.apps, missing)
+                run.reset_mock()
             release.prepare(self.apps, s)
             self.assertEqual(run.call_count, 3)
         for app, name in release.APPS.items():
@@ -171,6 +177,25 @@ class SelectionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 release.apply(self.root, invalid)
         self.assertFalse((self.root / "release.json").exists())
+
+    def test_optional_cuda_server_must_use_its_own_image(self):
+        images = self.s["images"]
+        images.pop("modelServerCuda", None)
+        release.validate(self.s)
+        images["modelServerCuda"] = images["modelServer"]
+        with self.assertRaisesRegex(ValueError, "Invalid image for modelServerCuda"):
+            release.validate(self.s)
+        images["modelServerCuda"] = images["modelServer"].replace("model-server@", "model-server-cuda@")
+        with self.assertRaisesRegex(ValueError, "digests must differ"):
+            release.validate(self.s)
+        del images["modelServer"]
+        with self.assertRaisesRegex(ValueError, "runtime image roles"):
+            release.validate(self.s)
+
+    def test_reject_private_connector_outside_the_rollback_set(self):
+        self.s["connectors"]["connector-s3"] = release.REGISTRY + "connector-s3@sha256:" + "0" * 64
+        with self.assertRaisesRegex(ValueError, "Invalid image for connector-"):
+            release.validate(self.s)
 
     def test_reject_retagged_modified_and_unsafe_archives(self):
         name, version = "prokrust-system", self.s["version"]
@@ -289,15 +314,24 @@ class RenderTest(unittest.TestCase):
         for app in ("uci-retail", "thelook-ecommerce"):
             docs = documents(app)
             release.check_workspace(docs, self.selection, app)
-            previous = yaml.safe_load((Path("apps") / app / "retained-serving-runtime.yaml").read_text())
-            self.assertIn(previous, docs)
-            projection = {k: previous[k] for k in ("apiVersion", "kind", "spec")}
-            projection["namespace"] = app
-            digest = release.sha(json.dumps(projection, sort_keys=True, separators=(",", ":")).encode())
-            self.assertEqual(previous["metadata"]["name"], "prokrust-serving-v1-" + digest[:12])
-            self.assertEqual(previous["metadata"]["annotations"]["prokrust.ai/content-digest"], "sha256:" + digest)
+            path = Path("apps") / app / "retained-serving-runtime.yaml"
+            retained = list(yaml.safe_load_all(path.read_text()))
+            self.assertTrue(retained)
             execution = release.resource(docs, "ProkrustPolicy", "default")["spec"]["execution"]
-            self.assertNotEqual(previous["metadata"]["name"], execution["serving"]["runtime"]["name"])
+            for previous in retained:
+                self.assertIn(previous, docs)
+                projection = {k: previous[k] for k in ("apiVersion", "kind", "spec")}
+                projection["namespace"] = app
+                digest = release.sha(json.dumps(projection, sort_keys=True, separators=(",", ":")).encode())
+                self.assertEqual(previous["metadata"]["name"], "prokrust-serving-v1-" + digest[:12])
+                self.assertEqual(previous["metadata"]["annotations"]["prokrust.ai/content-digest"], "sha256:" + digest)
+                self.assertNotEqual(previous["metadata"]["name"], execution["serving"]["runtime"]["name"])
+            if "modelServerCuda" in self.selection["images"]:
+                changed = deepcopy(docs)
+                spec = release.resource(changed, "ProkrustPolicy", "default")["spec"]
+                del spec["execution"]["images"]["modelServerCuda"]
+                with self.assertRaisesRegex(ValueError, "images or lock"):
+                    release.check_workspace(changed, self.selection, app)
             wrong = deepcopy(self.selection)
             wrong["lock"]["digest"] = "sha256:" + "3" * 64
             with self.assertRaisesRegex(ValueError, "images or lock"):

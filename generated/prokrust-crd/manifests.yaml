@@ -262,7 +262,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -1130,7 +1130,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -2884,7 +2884,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -3298,7 +3298,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -4396,7 +4396,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5406,7 +5406,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -5608,7 +5608,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -6428,7 +6428,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7089,7 +7089,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -7535,7 +7535,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -9176,7 +9176,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -9268,7 +9268,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -10625,6 +10625,13 @@ spec:
                           Select the release image for the inference model server. Update the image reference when
                           adopting a compatible build for that workload.
                         maxLength: 16384
+                        type: string
+                      modelServerCuda:
+                        description: |-
+                          Pin the CUDA model server by digest for single-GPU IndependentTemporalV2
+                          endpoints. Omit this setting to disable GPU serving in this workspace.
+                        maxLength: 16384
+                        nullable: true
                         type: string
                       operator:
                         description: |-
@@ -13115,7 +13122,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -14106,7 +14113,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15718,7 +15725,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -15883,7 +15890,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -16898,7 +16905,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -17707,7 +17714,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -17986,16 +17993,18 @@ spec:
                   family:
                     default: HeteroCountTimeV2
                     description: |-
-                      Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
-                      to fit separate experts for temporal links. Set HistoricalOnly, at least
-                      one expert strength, and NdcgAtK. Omit validationIntervalSteps, pairwise
-                      loss and hard-negative mining. Validation runs after the full fit. To
-                      accelerate discovery with CUDA, set nvidia.com/gpu to "1" in both requests
-                      and limits. Keep discovery positive or omit it to use its default of one.
-                      Use CPU training when discovery is disabled.
+                      Omit to use HeteroCountTimeV2. For independent temporal ranking, select
+                      IndependentTemporalV2, the default in the independent training form.
+                      Select IndependentTemporalV1 to train a legacy dense model.
+                      Both default to CPU. For CUDA, request and limit nvidia.com/gpu to "1", use one
+                      CPU worker and keep discovery positive (default one).
+                      Both independent families require temporal anchors, HistoricalOnly,
+                      at least one expert strength and NdcgAtK. Omit validationIntervalSteps,
+                      BprWithBce and hard-negative mining. Validation runs after the full fit.
                     enum:
                     - HeteroCountTimeV2
                     - IndependentTemporalV1
+                    - IndependentTemporalV2
                     maxLength: 16384
                     type: string
                   fanout:
@@ -18298,9 +18307,9 @@ spec:
                 - rule: '!has(self.linkTraining) || !has(self.linkTraining.experts)
                     || (has(self.relationVisibility) && self.relationVisibility.targetRelation
                     == ''HistoricalOnly'')'
-                - rule: '!has(self.family) || self.family != ''IndependentTemporalV1''
-                    || (has(self.linkTraining) && has(self.linkTraining.experts) &&
-                    (has(self.linkTraining.experts.repeat) || has(self.linkTraining.experts.discovery)
+                - rule: '!has(self.family) || !(self.family in [''IndependentTemporalV1'',
+                    ''IndependentTemporalV2'']) || (has(self.linkTraining) && has(self.linkTraining.experts)
+                    && (has(self.linkTraining.experts.repeat) || has(self.linkTraining.experts.discovery)
                     || has(self.linkTraining.experts.seasonality)) && (!has(self.linkTraining.loss)
                     || self.linkTraining.loss != ''BprWithBce'') && has(self.validationMetric)
                     && self.validationMetric == ''NdcgAtK'' && !has(self.validationIntervalSteps))'
@@ -18443,14 +18452,14 @@ spec:
             - rule: '!has(self.model.linkTraining) || !has(self.model.linkTraining.loss)
                 || self.model.linkTraining.loss != ''BprWithBce'' || (has(self.model.validationMetric)
                 && self.model.validationMetric in [''NdcgAtK'', ''RecallAtK''])'
-            - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
-                || (!(''nvidia.com/gpu'' in self.resources.requests) ? (!has(self.resources.limits)
-                || !(''nvidia.com/gpu'' in self.resources.limits)) : (self.resources.requests[''nvidia.com/gpu'']
-                == ''1'' && has(self.resources.limits) && ''nvidia.com/gpu'' in self.resources.limits
-                && self.resources.limits[''nvidia.com/gpu''] == ''1'' && (!has(self.cpuWorkers)
-                || self.cpuWorkers == 1) && has(self.model.linkTraining) && has(self.model.linkTraining.experts)
-                && (!has(self.model.linkTraining.experts.discovery) || self.model.linkTraining.experts.discovery
-                > 0.0)))'
+            - rule: '!has(self.model.family) || !(self.model.family in [''IndependentTemporalV1'',
+                ''IndependentTemporalV2'']) || (!(''nvidia.com/gpu'' in self.resources.requests)
+                ? (!has(self.resources.limits) || !(''nvidia.com/gpu'' in self.resources.limits))
+                : (self.resources.requests[''nvidia.com/gpu''] == ''1'' && has(self.resources.limits)
+                && ''nvidia.com/gpu'' in self.resources.limits && self.resources.limits[''nvidia.com/gpu'']
+                == ''1'' && (!has(self.cpuWorkers) || self.cpuWorkers == 1) && has(self.model.linkTraining)
+                && has(self.model.linkTraining.experts) && (!has(self.model.linkTraining.experts.discovery)
+                || self.model.linkTraining.experts.discovery > 0.0)))'
           status:
             maxProperties: 1024
             nullable: true
@@ -19569,7 +19578,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     helm.sh/resource-policy: keep
-    prokrust.ai/crd-bundle-sha256: 26bb51aadfe56c5418dac5786c1dddcdaf28f0cf92b33db76981bb3bc600a7d8
+    prokrust.ai/crd-bundle-sha256: 276b019c7458bdc819eb50cc22d69b2c7f43d24264b5b889fb48cb3fd0d3bf38
   labels:
     app.kubernetes.io/managed-by: prokrust-crdgen
     app.kubernetes.io/name: prokrust
@@ -20256,16 +20265,18 @@ spec:
                       family:
                         default: HeteroCountTimeV2
                         description: |-
-                          Omit to use HeteroCountTimeV2 on CPU or CUDA. Choose IndependentTemporalV1
-                          to fit separate experts for temporal links. Set HistoricalOnly, at least
-                          one expert strength, and NdcgAtK. Omit validationIntervalSteps, pairwise
-                          loss and hard-negative mining. Validation runs after the full fit. To
-                          accelerate discovery with CUDA, set nvidia.com/gpu to "1" in both requests
-                          and limits. Keep discovery positive or omit it to use its default of one.
-                          Use CPU training when discovery is disabled.
+                          Omit to use HeteroCountTimeV2. For independent temporal ranking, select
+                          IndependentTemporalV2, the default in the independent training form.
+                          Select IndependentTemporalV1 to train a legacy dense model.
+                          Both default to CPU. For CUDA, request and limit nvidia.com/gpu to "1", use one
+                          CPU worker and keep discovery positive (default one).
+                          Both independent families require temporal anchors, HistoricalOnly,
+                          at least one expert strength and NdcgAtK. Omit validationIntervalSteps,
+                          BprWithBce and hard-negative mining. Validation runs after the full fit.
                         enum:
                         - HeteroCountTimeV2
                         - IndependentTemporalV1
+                        - IndependentTemporalV2
                         maxLength: 16384
                         type: string
                       fanout:
@@ -20571,12 +20582,13 @@ spec:
                     - rule: '!has(self.linkTraining) || !has(self.linkTraining.experts)
                         || (has(self.relationVisibility) && self.relationVisibility.targetRelation
                         == ''HistoricalOnly'')'
-                    - rule: '!has(self.family) || self.family != ''IndependentTemporalV1''
-                        || (has(self.linkTraining) && has(self.linkTraining.experts)
-                        && (has(self.linkTraining.experts.repeat) || has(self.linkTraining.experts.discovery)
-                        || has(self.linkTraining.experts.seasonality)) && (!has(self.linkTraining.loss)
-                        || self.linkTraining.loss != ''BprWithBce'') && has(self.validationMetric)
-                        && self.validationMetric == ''NdcgAtK'' && !has(self.validationIntervalSteps))'
+                    - rule: '!has(self.family) || !(self.family in [''IndependentTemporalV1'',
+                        ''IndependentTemporalV2'']) || (has(self.linkTraining) &&
+                        has(self.linkTraining.experts) && (has(self.linkTraining.experts.repeat)
+                        || has(self.linkTraining.experts.discovery) || has(self.linkTraining.experts.seasonality))
+                        && (!has(self.linkTraining.loss) || self.linkTraining.loss
+                        != ''BprWithBce'') && has(self.validationMetric) && self.validationMetric
+                        == ''NdcgAtK'' && !has(self.validationIntervalSteps))'
                   placementTemplateRef:
                     description: |-
                       Selects an approved trainer template for the TrainingRuns created by this study. Set
@@ -20701,11 +20713,11 @@ spec:
                 - rule: '!has(self.model.linkTraining) || has(self.anchors)'
                 - rule: (has(self.anchors) && self.split.type == 'TemporalRatio')
                     || (!has(self.anchors) && self.split.type == 'HashRatio')
-                - rule: '!has(self.model.family) || self.model.family != ''IndependentTemporalV1''
-                    || (!(''nvidia.com/gpu'' in self.resources.requests) ? (!has(self.resources.limits)
-                    || !(''nvidia.com/gpu'' in self.resources.limits)) : (self.resources.requests[''nvidia.com/gpu'']
-                    == ''1'' && has(self.resources.limits) && ''nvidia.com/gpu'' in
-                    self.resources.limits && self.resources.limits[''nvidia.com/gpu'']
+                - rule: '!has(self.model.family) || !(self.model.family in [''IndependentTemporalV1'',
+                    ''IndependentTemporalV2'']) || (!(''nvidia.com/gpu'' in self.resources.requests)
+                    ? (!has(self.resources.limits) || !(''nvidia.com/gpu'' in self.resources.limits))
+                    : (self.resources.requests[''nvidia.com/gpu''] == ''1'' && has(self.resources.limits)
+                    && ''nvidia.com/gpu'' in self.resources.limits && self.resources.limits[''nvidia.com/gpu'']
                     == ''1'' && (!has(self.cpuWorkers) || self.cpuWorkers == 1) &&
                     has(self.model.linkTraining) && has(self.model.linkTraining.experts)
                     && (!has(self.model.linkTraining.experts.discovery) || self.model.linkTraining.experts.discovery
@@ -20734,15 +20746,16 @@ spec:
             - rule: '!has(self.grid.expertPlans) || self.grid.expertPlans.size() ==
                 0 || (has(self.template.anchors) && has(self.template.model.relationVisibility)
                 && self.template.model.relationVisibility.targetRelation == ''HistoricalOnly'')'
-            - rule: '!has(self.template.model.family) || self.template.model.family
-                != ''IndependentTemporalV1'' || ((!has(self.grid.validationMetrics)
+            - rule: '!has(self.template.model.family) || !(self.template.model.family
+                in [''IndependentTemporalV1'', ''IndependentTemporalV2'']) || ((!has(self.grid.validationMetrics)
                 || self.grid.validationMetrics.all(m, m == ''NdcgAtK'')) && (!has(self.grid.expertPlans)
                 || self.grid.expertPlans.all(p, has(p.repeat) || has(p.discovery)
                 || has(p.seasonality))))'
-            - rule: '!has(self.template.model.family) || self.template.model.family
-                != ''IndependentTemporalV1'' || !(''nvidia.com/gpu'' in self.template.resources.requests)
-                || !has(self.grid.expertPlans) || self.grid.expertPlans.all(p, !has(p.discovery)
-                || p.discovery > 0.0)'
+            - rule: '!has(self.template.model.family) || !(self.template.model.family
+                in [''IndependentTemporalV1'', ''IndependentTemporalV2'']) || !(''nvidia.com/gpu''
+                in self.template.resources.requests) || !has(self.grid.expertPlans)
+                || self.grid.expertPlans.all(p, !has(p.discovery) || p.discovery >
+                0.0)'
             - rule: ((!has(self.constraints) || self.constraints.size() == 0) && self.objective
                 in ['ValidationMae', 'ValidationMse', 'ValidationLoss', 'ValidationAccuracy',
                 'ValidationNdcgAtK', 'ValidationRecallAtK']) || (has(self.template.anchors)
