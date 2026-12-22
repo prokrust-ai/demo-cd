@@ -118,5 +118,9 @@ semaphore before syncing the studies.
 
 The workspace sync creates no batch prediction or inference endpoint.
 The controller can read the pinned ServingRuntime and watch InferenceServices.
-It can create and patch only `uci-post-purchase-14d` for the cluster-local
-post-purchase test. Manage that InferenceEndpoint through the workspace API.
+For the cluster-local purchase replay, the controller can create and patch
+the InferenceServices named `uci-post-purchase-14d` and
+`uci-post-purchase-v2-14d`. Manage the endpoints through the workspace API.
+For IndependentTemporalV2, use the exact training snapshot and allow
+request context only on `invoice_lines`. See the
+[event example](https://docs.prokrust.ai/user/how-to/predict-after-an-event/#rank-links-from-one-event-table).

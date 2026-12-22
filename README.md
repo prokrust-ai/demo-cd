@@ -26,7 +26,7 @@ Save the verified `<name>-<version>.tgz` archives in one directory. With Helm
 
 ```sh
 scratch=$(mktemp -d)
-python3 scripts/select_release.py derive /path/to/verified-charts --version 0.46.0 > "$scratch/selection.json"
+python3 scripts/select_release.py derive /path/to/verified-charts --version 0.49.0 > "$scratch/selection.json"
 python3 scripts/select_release.py apply "$scratch/selection.json"
 git diff -- release.json apps
 ```
@@ -62,17 +62,16 @@ kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
 
 ## Upgrade an existing Demo installation
 
-**Both workspaces require an idle Ballista replacement for 0.46.0.**
-The Ballista version stays at 54.1.0, but the scheduler and executor image
-digests change. Kubernetes rejects updates to these immutable fields.
-Only `spec.capacity` can change in place.
+The upgrade from 0.46.0 to 0.49.0 keeps the Ballista scheduler and executor
+digests unchanged. Leave both clusters in place when the cutover check reports
+no immutable changes. Only `spec.capacity` can change in place.
 
 Compare the deployed Git revision with the candidate render before merging.
 Use the actual deployed revision in place of the example below.
 
 ```sh
 previous=$(mktemp -d)
-git archive 6f7c2a2 generated | tar -x -C "$previous"
+git archive 6269a6f generated | tar -x -C "$previous"
 python3 scripts/select_release.py cutover "$previous/generated"
 ```
 
@@ -125,18 +124,18 @@ against the cluster separately.
    digests, `Configured=True`, and idle capacity. Verify the new capacity
    ledger belongs to this UID.
 
-Each workspace keeps its previous immutable template in
+Each workspace keeps its previous immutable templates in
 `retained-serving-runtime.yaml`. New policies select the release's own runtime.
-Retire the previous template in a separate change once the rollback window
-closes and no policy, service or retained execution plan needs it.
+Retire a template in a separate change once its rollback window closes and
+no policy, service or retained execution plan needs it.
 
 ### Roll back safely
 
 Changing `spec.capacity.mode` to `AlwaysOn` restores fixed capacity in place.
 It leaves the selected images and artifact formats unchanged.
 
-For a release rollback, retain the previous evidence Secret and reviewed
-manifests at `6f7c2a2`. First confirm that the previous release can consume
+For a release rollback, keep the previous evidence ConfigMap and the reviewed
+0.46.0 manifests at `6269a6f`. First confirm that 0.46.0 can consume
 the current artifacts and support any retained execution plans. Pause
 submissions and drain work again. Restore the previous System, then each
 matching workspace. Reversing an image change requires the same idle replacement

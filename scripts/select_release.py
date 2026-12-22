@@ -36,6 +36,9 @@ PROVIDERS = {
 DISCOVERY_ONLY = {"adls", "databricks", "postgres", "redshift", "snowflake"}
 CHARTS = "oci://ar.prokrust.io/charts"
 REGISTRY = "ar.prokrust.io/prokrust/"
+CONNECTOR_REGISTRY = "ar.prokrust.io/connectors/"
+# Only the exact 0.46.0 connector set may use the former private path on rollback.
+LEGACY_CONNECTORS_SHA256 = "bbc8c7dd3578809bbfc64b6077a8cf63691aa3853dc7a56fc0f6a4277c90330e"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-rc\.[1-9][0-9]*)?"
 HASH = r"[a-f0-9]{64}"
 DIGEST = "sha256:" + HASH
@@ -68,14 +71,23 @@ def validate(s):
             and type(proof["trustRevision"]) is int and proof["trustRevision"] >= 2
             and re.fullmatch(DIGEST, proof["trustDigest"]) and re.fullmatch(DIGEST, proof["manifestDigest"]),
             "Invalid release verification pins")
-    require(set(s["images"]) == set(ROLES), "Expected all runtime images")
+    # The signed lock selects whether this release includes a CUDA server.
+    images = s["images"]
+    require(set(images) in (set(ROLES), set(ROLES) | {"modelServerCuda"}), "Unexpected runtime image roles")
     expected = {"connector-" + slug for slug in PROVIDERS}
     require(set(s["connectors"]) == set(s["connectorVersions"]) == expected
             and all(re.fullmatch(VERSION, version) for version in s["connectorVersions"].values()),
             "Expected matching bundled connector versions and images")
-    for role, image in {**s["images"], **s["connectors"]}.items():
+    for role, image in images.items():
         repo = re.sub("[A-Z]", lambda m: "-" + m[0].lower(), role)
         require(re.fullmatch(re.escape(f"{REGISTRY}{repo}@") + DIGEST, image), f"Invalid image for {role}")
+    if "modelServerCuda" in images:
+        require(images["modelServerCuda"].split("@")[1] != images["modelServer"].split("@")[1],
+                "CPU and CUDA model server digests must differ")
+    pins = json.dumps(s["connectors"], sort_keys=True, separators=(",", ":")).encode()
+    registry = REGISTRY if sha(pins) == LEGACY_CONNECTORS_SHA256 else CONNECTOR_REGISTRY
+    for name, image in s["connectors"].items():
+        require(re.fullmatch(re.escape(f"{registry}{name}@") + DIGEST, image), f"Invalid image for {name}")
 
 
 def source(apps, app):
