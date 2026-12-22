@@ -41,16 +41,41 @@ class UciWorkspaceTest(unittest.TestCase):
             self.assertEqual(actual, verbs, resource)
         rendered = [o for o in yaml.safe_load_all(manifests.read_text()) if o]
         policy = next(o for o in rendered if o["kind"] == "ProkrustPolicy")
+        self.assertIs(policy["spec"]["execution"]["serving"]["clusterLocal"], True)
         names = {o["metadata"]["name"] for o in rendered if o["kind"] == "ServingRuntime"}
         self.assertIn(policy["spec"]["execution"]["serving"]["runtime"]["name"], names)
-        self.assertFalse(any(o["kind"] == "InferenceService" for o in rendered))
+        self.assertFalse(any(o["kind"] in ("InferenceService", "HorizontalPodAutoscaler")
+                             for o in rendered))
+
+    def test_cluster_local_post_purchase_endpoints(self):
+        manifests = Path(os.getenv("RENDERED_APPS", "generated")) / "uci-retail/manifests.yaml"
+        endpoints = [o for o in yaml.safe_load_all(manifests.read_text())
+                     if o and o["kind"] == "InferenceEndpoint"]
+        names = {
+            "uci-post-purchase-14d": {"invoices": 1, "invoice_lines": 32},
+            "uci-post-purchase-v2-14d": {"invoice_lines": 32},
+        }
+        self.assertCountEqual([o["metadata"]["name"] for o in endpoints], names)
+        for endpoint in endpoints:
+            meta = endpoint["metadata"]
+            self.assertEqual(meta["namespace"], "uci-retail")
+            self.assertEqual(meta["annotations"], {
+                "argocd.argoproj.io/sync-wave": "6",
+                "argocd.argoproj.io/sync-options": "Prune=false,Delete=false",
+            })
+            spec = endpoint["spec"]
+            self.assertEqual(spec["modelSource"]["kind"], "Model")
+            self.assertEqual(spec["graphSnapshotSource"]["kind"], "GraphSnapshot")
+            self.assertEqual(spec["replicas"], {"min": 1, "max": 1})
+            self.assertEqual({t["alias"]: t["maxRows"] for t in spec["requestContext"]["tables"]},
+                             names[meta["name"]])
 
     def definitions(self):
         paths = yaml.safe_load((DEFINITIONS / "kustomization.yaml").read_text())["resources"]
         objects = [yaml.safe_load((DEFINITIONS / path).read_text()) for path in paths]
         by_kind = {(obj["kind"], obj["metadata"]["name"]): obj["spec"] for obj in objects}
         self.assertEqual(len(by_kind), len(paths))
-        self.assertEqual(len(paths), 13)
+        self.assertEqual(len(paths), 15)
         self.assertTrue(all(o["metadata"]["namespace"] == "uci-retail" for o in objects))
         return by_kind
 

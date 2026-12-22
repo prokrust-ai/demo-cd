@@ -33,6 +33,7 @@ spec:
   - {group: apps, kind: Deployment}
   - {group: apps, kind: ReplicaSet}
   - {group: apps, kind: StatefulSet}
+  - {group: autoscaling, kind: HorizontalPodAutoscaler}
   - {group: batch, kind: Job}
   - {group: cert-manager.io, kind: Certificate}
   - {group: cert-manager.io, kind: Issuer}
@@ -41,6 +42,7 @@ spec:
   - {group: data.prokrust.ai, kind: Table}
   - {group: aws.sources.prokrust.ai, kind: S3Connection}
   - {group: google.sources.prokrust.ai, kind: BigQueryConnection}
+  - {group: ml.prokrust.ai, kind: InferenceEndpoint}
   - {group: ml.prokrust.ai, kind: PredictionQuery}
   - {group: ml.prokrust.ai, kind: PredictionRun}
   - {group: ml.prokrust.ai, kind: TrainingRun}
@@ -53,5 +55,6 @@ spec:
   - {group: platform.prokrust.ai, kind: ProkrustPolicy}
   - {group: rbac.authorization.k8s.io, kind: Role}
   - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+  - {group: serving.kserve.io, kind: InferenceService}
   - {group: serving.kserve.io, kind: ServingRuntime}
   - {group: sources.prokrust.ai, kind: GitHubConnection}

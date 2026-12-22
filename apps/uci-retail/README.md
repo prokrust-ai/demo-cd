@@ -116,11 +116,44 @@ An image digest or producer limit change requires
 before workspace sync. Verify its limit matches the policy and producer
 semaphore before syncing the studies.
 
-The workspace sync creates no batch prediction or inference endpoint.
-The controller can read the pinned ServingRuntime and watch InferenceServices.
-For the cluster-local purchase replay, the controller can create and patch
-the InferenceServices named `uci-post-purchase-14d` and
-`uci-post-purchase-v2-14d`. Manage the endpoints through the workspace API.
-For IndependentTemporalV2, use the exact training snapshot and allow
-request context only on `invoice_lines`. See the
-[event example](https://docs.prokrust.ai/user/how-to/predict-after-an-event/#rank-links-from-one-event-table).
+## Online predictions
+
+Argo CD manages two cluster-local endpoints for the 14-day query. The
+[original endpoint](definitions/workloads/14d/endpoint.yaml) accepts invoices
+and invoice lines. The [IndependentTemporalV2 endpoint](definitions/workloads/14d/endpoint-v2.yaml)
+accepts only invoice lines. Each runs one CPU replica. Both reference existing
+Demo models and their training snapshots. On a fresh installation, omit the two
+endpoint files from [the resource list](definitions/kustomization.yaml) until
+you can substitute matching model and snapshot names from your workspace.
+
+Edit endpoint specifications in Git. Sync wave 6 applies them after the study
+definitions. Argo CD skips pruning these endpoints and retains them on
+Application deletion. The Prokrust controller owns the two InferenceServices.
+KServe creates the predictor workloads and Services. Argo CD follows owner
+references to display those children. Keep the generated children out of Git.
+
+### Replay a purchase
+
+Run this example from a client with network access to the predictor inside
+the cluster. It uses UCI graph IDs and a UTC cutoff one second before invoice
+35219. The request adds one private event at the cutoff. Omit the `context`
+input to score the same customer at the same time without the event.
+
+```sh
+url=http://uci-post-purchase-v2-14d-predictor.uci-retail.svc.cluster.local/v2/models/uci-post-purchase-v2-14d/infer
+body=$(jq -nc '
+  "1322060519000000000" as $at |
+  {invoice_lines: [{
+    id: 900000002, invoice_id: null, customer_id: 702, created_at: $at,
+    product_id: 229, quantity: 72, unit_price: 3.75
+  }]} as $event |
+  {id: "uci-v2-replay", inputs: [
+    {name: "entity_id", datatype: "INT64", shape: [1], data: ["702"]},
+    {name: "timestamp_ns", datatype: "INT64", shape: [1], data: [$at]},
+    {name: "context", datatype: "BYTES", shape: [1], data: [($event | tojson)]}
+  ]}')
+curl -fsS --retry 5 --json "$body" "$url" | jq -e '.outputs[0].data[0] | fromjson'
+```
+
+The first request at a new cutoff can return HTTP 503 while the index warms.
+The example retries automatically. See the [event guide](https://docs.prokrust.ai/user/how-to/predict-after-an-event/#rank-links-from-one-event-table).

@@ -2025,6 +2025,84 @@ spec:
       schemaVersion: v1
 ---
 apiVersion: ml.prokrust.ai/v1beta1
+kind: InferenceEndpoint
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    argocd.argoproj.io/sync-wave: "6"
+  name: uci-post-purchase-14d
+  namespace: uci-retail
+spec:
+  deploymentMode: Standard
+  graphSnapshotSource:
+    kind: GraphSnapshot
+    name: snapshot-ade14b8c590dc2ab3fa78ded
+  maxBatchSize: 1
+  modelSource:
+    kind: Model
+    name: model-4hjva3wsgwnikrxpwhzm
+  replicas:
+    max: 1
+    min: 1
+  requestContext:
+    excludeContextCandidates: false
+    maxBytes: 65536
+    maxStalenessSeconds: 0
+    tables:
+    - alias: invoices
+      maxRows: 1
+    - alias: invoice_lines
+      maxRows: 32
+  resources:
+    limits:
+      cpu: "2"
+      ephemeral-storage: 4Gi
+      memory: 8Gi
+    requests:
+      cpu: "1"
+      ephemeral-storage: 4Gi
+      memory: 3Gi
+  timeoutSeconds: 30
+---
+apiVersion: ml.prokrust.ai/v1beta1
+kind: InferenceEndpoint
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    argocd.argoproj.io/sync-wave: "6"
+  name: uci-post-purchase-v2-14d
+  namespace: uci-retail
+spec:
+  deploymentMode: Standard
+  graphSnapshotSource:
+    kind: GraphSnapshot
+    name: snapshot-767d87f151812fc15c089c55
+  maxBatchSize: 1
+  modelSource:
+    kind: Model
+    name: model-pqt34hcele5ngqvngq6k
+  replicas:
+    max: 1
+    min: 1
+  requestContext:
+    excludeContextCandidates: false
+    maxBytes: 65536
+    maxStalenessSeconds: 0
+    tables:
+    - alias: invoice_lines
+      maxRows: 32
+  resources:
+    limits:
+      cpu: "2"
+      ephemeral-storage: 4Gi
+      memory: 8Gi
+    requests:
+      cpu: "1"
+      ephemeral-storage: 4Gi
+      memory: 3Gi
+  timeoutSeconds: 30
+---
+apiVersion: ml.prokrust.ai/v1beta1
 kind: PredictionQuery
 metadata:
   annotations:

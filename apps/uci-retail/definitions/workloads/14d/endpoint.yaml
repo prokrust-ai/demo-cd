@@ -1,0 +1,25 @@
+apiVersion: ml.prokrust.ai/v1beta1
+kind: InferenceEndpoint
+metadata:
+  name: uci-post-purchase-14d
+  namespace: uci-retail
+  annotations:
+    argocd.argoproj.io/sync-wave: '6'
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  modelSource: {kind: Model, name: model-4hjva3wsgwnikrxpwhzm}
+  graphSnapshotSource: {kind: GraphSnapshot, name: snapshot-ade14b8c590dc2ab3fa78ded}
+  deploymentMode: Standard
+  replicas: {min: 1, max: 1}
+  timeoutSeconds: 30
+  maxBatchSize: 1
+  resources:
+    requests: {cpu: '1', memory: 3Gi, ephemeral-storage: 4Gi}
+    limits: {cpu: '2', memory: 8Gi, ephemeral-storage: 4Gi}
+  requestContext:
+    tables:
+    - {alias: invoices, maxRows: 1}
+    - {alias: invoice_lines, maxRows: 32}
+    maxBytes: 65536
+    maxStalenessSeconds: 0
+    excludeContextCandidates: false
