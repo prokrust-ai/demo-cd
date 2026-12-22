@@ -31,6 +31,27 @@ class ProjectPreflightTest(unittest.TestCase):
     def test_permitted_serving_runtime(self):
         self.assertEqual(self.errors(self.runtime), [])
 
+    def test_endpoint_children_must_be_visible_in_the_tree(self):
+        endpoint = {
+            "apiVersion": "ml.prokrust.ai/v1beta1",
+            "kind": "InferenceEndpoint",
+            "metadata": {"name": "replay"},
+        }
+        self.assertEqual(self.errors(endpoint), [])
+        policy = self.project["spec"]
+        policy["namespaceResourceWhitelist"].remove(
+            {"group": "serving.kserve.io", "kind": "InferenceService"}
+        )
+        policy["namespaceResourceBlacklist"] = [
+            {"group": "autoscaling", "kind": "HorizontalPodAutoscaler"}
+        ]
+        self.assertEqual(self.errors(endpoint), [
+            "thelook-ecommerce: ml.prokrust.ai/InferenceEndpoint replay: "
+            "AppProject prokrust hides serving.kserve.io/InferenceService",
+            "thelook-ecommerce: ml.prokrust.ai/InferenceEndpoint replay: "
+            "AppProject prokrust hides autoscaling/HorizontalPodAutoscaler",
+        ])
+
     def test_missing_serving_runtime_permission_reproduces_failed_sync(self):
         self.project["spec"]["namespaceResourceWhitelist"].remove(
             {"group": "serving.kserve.io", "kind": "ServingRuntime"}

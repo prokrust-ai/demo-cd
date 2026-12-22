@@ -14,3 +14,5 @@ resources:
 - snapshot-github.yaml
 - workloads/14d/training-study.yaml
 - workloads/14d/training-study-gpu.yaml
+- workloads/14d/endpoint.yaml
+- workloads/14d/endpoint-v2.yaml

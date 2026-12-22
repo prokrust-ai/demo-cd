@@ -8,6 +8,18 @@ import sys
 import yaml
 
 
+# Argo CD also filters the resource tree by project permissions. These
+# descendants belong to the controllers and must stay out of the render.
+ENDPOINT_CHILDREN = (
+    ("serving.kserve.io", "InferenceService"),
+    ("apps", "Deployment"),
+    ("apps", "ReplicaSet"),
+    ("", "Pod"),
+    ("", "Service"),
+    ("autoscaling", "HorizontalPodAutoscaler"),
+)
+
+
 def documents(path):
     return [doc for doc in yaml.safe_load_all(path.read_text()) if doc is not None]
 
@@ -72,6 +84,12 @@ def check(project, applications, rendered):
             denied = matches_rule(cluster_denied, group, kind, name)
         if not permitted or denied:
             errors.append(f"{location} is forbidden by AppProject {project_name}")
+        if (group, kind) == ("ml.prokrust.ai", "InferenceEndpoint"):
+            for child_group, child_kind in ENDPOINT_CHILDREN:
+                if (not matches_rule(namespaced, child_group, child_kind, None)
+                        or matches_rule(namespace_denied, child_group, child_kind, None)):
+                    errors.append(f"{location}: AppProject {project_name} hides "
+                                  f"{child_group or 'core'}/{child_kind}")
 
     checked_paths = set()
     for app in applications:
