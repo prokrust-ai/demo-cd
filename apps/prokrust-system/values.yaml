@@ -123,6 +123,8 @@ web-api:
       provider: IRSA
       roleArn: arn:aws:iam::390992144652:role/prokrust-demo-prokrust-working-store
     enabled: true
+    inferencePlayground:
+      enabled: true
     replicas: 2
     browserOrigin: https://demo.prokrust.ai
     argoUiBaseUrl: https://demo.prokrust.ai/argo

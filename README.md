@@ -26,7 +26,7 @@ Save the verified `<name>-<version>.tgz` archives in one directory. With Helm
 
 ```sh
 scratch=$(mktemp -d)
-python3 scripts/select_release.py derive /path/to/verified-charts --version 0.49.1 > "$scratch/selection.json"
+python3 scripts/select_release.py derive /path/to/verified-charts --version 0.50.0 > "$scratch/selection.json"
 python3 scripts/select_release.py apply "$scratch/selection.json"
 git diff -- release.json apps
 ```
@@ -62,7 +62,7 @@ kubectl --context "$DEMO_CONTEXT" -n argocd get appproject prokrust -o yaml \
 
 ## Upgrade an existing Demo installation
 
-The upgrade from 0.49.0 to 0.49.1 keeps the Ballista scheduler and executor
+The upgrade from 0.49.1 to 0.50.0 keeps the Ballista scheduler and executor
 digests unchanged. Leave both clusters in place when the cutover check reports
 no immutable changes. Only `spec.capacity` can change in place.
 
@@ -71,7 +71,7 @@ Use the actual deployed revision in place of the example below.
 
 ```sh
 previous=$(mktemp -d)
-git archive c167ab5 generated | tar -x -C "$previous"
+git archive 5df5de6 generated | tar -x -C "$previous"
 python3 scripts/select_release.py cutover "$previous/generated"
 ```
 
@@ -135,7 +135,7 @@ Changing `spec.capacity.mode` to `AlwaysOn` restores fixed capacity in place.
 It leaves the selected images and artifact formats unchanged.
 
 For a release rollback, keep the previous evidence ConfigMap and the reviewed
-0.49.0 manifests at `c167ab5`. First confirm that 0.49.0 can consume
+0.49.1 manifests at `5df5de6`. First confirm that 0.49.1 can consume
 the current artifacts and support any retained execution plans. Pause
 submissions and drain work again. Restore the previous System, then each
 matching workspace. Reversing an image change requires the same idle replacement
