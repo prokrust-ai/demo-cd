@@ -119,3 +119,5 @@ policy:
 
 serving:
   enabled: true
+  inferencePlayground:
+    enabled: true

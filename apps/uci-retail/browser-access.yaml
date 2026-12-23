@@ -43,6 +43,10 @@ rules:
   - predictionruns
   - inferenceendpoints
   verbs: *id001
+- apiGroups: [ml.prokrust.ai]
+  resources: [inferenceendpoints]
+  resourceNames: [uci-post-purchase-v2-14d]
+  verbs: [predict]
 - apiGroups:
   - data.prokrust.ai
   resources:
@@ -194,6 +198,10 @@ rules:
   - trainingruns
   - trainingstudies
   verbs: *id001
+- apiGroups: [ml.prokrust.ai]
+  resources: [inferenceendpoints]
+  resourceNames: [uci-post-purchase-v2-14d]
+  verbs: [predict]
 # The browser lists every installed kind, including empty collections.
 - apiGroups: [azure.sources.prokrust.ai]
   resources: [adlsconnections]

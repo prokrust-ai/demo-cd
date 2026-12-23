@@ -17,6 +17,10 @@ from scripts import select_release as release
 
 
 GENERATED = Path(os.getenv("RENDERED_APPS", "generated"))
+UCI_PREDICT = {
+    "apiGroups": ["ml.prokrust.ai"], "resources": ["inferenceendpoints"],
+    "resourceNames": ["uci-post-purchase-v2-14d"], "verbs": ["predict"],
+}
 
 
 def documents(app):
@@ -303,12 +307,52 @@ class RenderTest(unittest.TestCase):
                     self.assertEqual(role["metadata"]["namespace"], app)
                     listed = set()
                     for rule in role["rules"]:
-                        if identity == "demo-guest":
+                        if identity == "demo-guest" and not (app == "uci-retail" and rule == UCI_PREDICT):
                             self.assertLessEqual(set(rule["verbs"]), {"get", "list", "watch"})
                         if "list" in rule["verbs"] and not rule.get("resourceNames"):
                             listed.update((group, name) for group in rule["apiGroups"]
                                           for name in rule["resources"])
                     self.assertFalse(expected - listed, f"Missing browser list grants: {sorted(expected - listed)}")
+
+    def test_predict_is_limited_to_the_two_uci_browser_accounts_and_one_endpoint(self):
+        grants, subjects = [], []
+        accounts = {"prokrust-ui-admin", "prokrust-demo-reviewer"}
+        for app in release.APPS:
+            for obj in documents(app):
+                namespace = obj["metadata"].get("namespace")
+                name = obj["metadata"]["name"]
+                if obj["kind"] in ("Role", "ClusterRole"):
+                    for rule in obj.get("rules", []):
+                        if ({"ml.prokrust.ai", "*"}.intersection(rule.get("apiGroups", []))
+                                and {"inferenceendpoints", "*"}.intersection(rule.get("resources", []))
+                                and {"predict", "*"}.intersection(rule["verbs"])):
+                            self.assertEqual(rule, UCI_PREDICT)
+                            grants.append((obj["kind"], namespace, name))
+                elif obj["kind"] == "RoleBinding" and namespace == "uci-retail":
+                    ref = obj["roleRef"]
+                    if ref["kind"] == "Role" and ref["name"] in accounts:
+                        subjects.extend((ref["name"], subject) for subject in obj["subjects"])
+        self.assertCountEqual(grants, [("Role", "uci-retail", a) for a in accounts])
+        self.assertCountEqual(subjects, [
+            (a, {"kind": "ServiceAccount", "namespace": "uci-retail", "name": a}) for a in accounts
+        ])
+
+    def test_playground_connects_the_web_api_to_uci_only(self):
+        capabilities = release.resource(self.system, "ConfigMap", "prokrust-ui-capabilities")
+        self.assertEqual(json.loads(capabilities["data"]["playground.json"]), {"enabled": True})
+        web = release.resource(self.system, "Deployment", "prokrust-web-api")["spec"]["template"]
+        self.assertEqual(web["metadata"]["labels"]["prokrust.ai/inference-playground"], "true")
+        api = next(c for c in web["spec"]["containers"] if c["name"] == "web-api")
+        self.assertIn({"name": "PROKRUST_INFERENCE_PLAYGROUND", "value": "true"}, api["env"])
+        policies = [
+            (obj["metadata"]["namespace"], obj["metadata"]["name"])
+            for docs in (self.system, documents("uci-retail"), documents("thelook-ecommerce"))
+            for obj in docs if obj["kind"] == "NetworkPolicy" and "playground" in obj["metadata"]["name"]
+        ]
+        self.assertCountEqual(policies, [
+            ("prokrust-system", "prokrust-web-api-playground-egress"),
+            ("uci-retail", "prokrust-serving-playground-ingress"),
+        ])
 
     def test_workspace_locks_runtime_retention_and_discovery(self):
         for app in ("uci-retail", "thelook-ecommerce"):

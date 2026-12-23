@@ -132,6 +132,34 @@ Application deletion. The Prokrust controller owns the two InferenceServices.
 KServe creates the predictor workloads and Services. Argo CD follows owner
 references to display those children. Keep the generated children out of Git.
 
+### Compare recommendations in the browser
+
+Demo guests and admins can run predictions on `uci-post-purchase-v2-14d` in
+`uci-retail`. The Web API checks the caller's `predict` permission for that
+endpoint and contacts the cluster-local predictor.
+
+1. Open `uci-post-purchase-v2-14d` and expand **Playground**.
+2. Set **Entity ID** to `702` and **Observation time (UTC)** to
+   `2011-11-23T15:01:59Z`, one second before invoice 35219.
+3. Select **Compare with an event**, choose `invoice_lines` and paste this
+   object into **Event row (JSON)**.
+
+   ```json
+   {
+     "id": 900000002,
+     "invoice_id": null,
+     "customer_id": 702,
+     "created_at": "1322060519000000000",
+     "product_id": 229,
+     "quantity": 72,
+     "unit_price": 3.75
+   }
+   ```
+
+4. Select **Compare predictions**. Both rankings use the same customer,
+   snapshot and observation time. The extra row applies only to the second
+   prediction and leaves the snapshot unchanged.
+
 ### Replay a purchase
 
 Run this example from a client with network access to the predictor inside
