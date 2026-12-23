@@ -17,3 +17,24 @@ helmCharts:
       - connectors/bigquery.yaml
       - connectors/github.yaml
       - connectors/s3.yaml
+
+patches:
+  # On Demo EKS, the policy controller needs the KServe Service's exact pod
+  # selector to allow its ClusterIP. Limit the chart's egress to the UCI V2 Service.
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: NetworkPolicy
+      namespace: prokrust-system
+      name: prokrust-web-api-playground-egress
+    patch: |-
+      - op: replace
+        path: /spec/egress/0/to/0
+        value:
+          namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: uci-retail
+              prokrust.ai/installation: prokrust-system
+          podSelector:
+            matchLabels:
+              app: isvc.uci-post-purchase-v2-14d-predictor

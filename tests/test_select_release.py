@@ -354,6 +354,26 @@ class RenderTest(unittest.TestCase):
             ("uci-retail", "prokrust-serving-playground-ingress"),
         ])
 
+    def test_playground_egress_matches_only_the_uci_v2_predictor_service(self):
+        policy = release.resource(self.system, "NetworkPolicy", "prokrust-web-api-playground-egress")
+        self.assertEqual(policy["spec"], {
+            "podSelector": {"matchLabels": {
+                "app.kubernetes.io/name": "prokrust-web-api",
+                "prokrust.ai/inference-playground": "true",
+            }},
+            "policyTypes": ["Egress"],
+            "egress": [{
+                "ports": [{"protocol": "TCP", "port": 8080}],
+                "to": [{
+                    "namespaceSelector": {"matchLabels": {
+                        "kubernetes.io/metadata.name": "uci-retail",
+                        "prokrust.ai/installation": "prokrust-system",
+                    }},
+                    "podSelector": {"matchLabels": {"app": "isvc.uci-post-purchase-v2-14d-predictor"}},
+                }],
+            }],
+        })
+
     def test_workspace_locks_runtime_retention_and_discovery(self):
         for app in ("uci-retail", "thelook-ecommerce"):
             docs = documents(app)

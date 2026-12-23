@@ -11005,12 +11005,11 @@ spec:
     to:
     - namespaceSelector:
         matchLabels:
+          kubernetes.io/metadata.name: uci-retail
           prokrust.ai/installation: prokrust-system
       podSelector:
         matchLabels:
-          app.kubernetes.io/component: model-serving
-          app.kubernetes.io/managed-by: prokrust-controller
-          component: predictor
+          app: isvc.uci-post-purchase-v2-14d-predictor
   podSelector:
     matchLabels:
       app.kubernetes.io/name: prokrust-web-api
