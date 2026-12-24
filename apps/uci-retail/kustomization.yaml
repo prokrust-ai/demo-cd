@@ -10,7 +10,7 @@ resources:
 helmCharts:
 - name: prokrust-workspace
   repo: oci://ar.prokrust.io/charts
-  version: 0.50.0
+  version: 0.51.0
   releaseName: uci-retail
   namespace: uci-retail
   valuesFile: values.yaml

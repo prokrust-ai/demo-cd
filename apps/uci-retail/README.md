@@ -141,24 +141,39 @@ endpoint and contacts the cluster-local predictor.
 1. Open `uci-post-purchase-v2-14d` and expand **Playground**.
 2. Set **Entity ID** to `702` and **Observation time (UTC)** to
    `2011-11-23T15:01:59Z`, one second before invoice 35219.
-3. Select **Compare with an event**, choose `invoice_lines` and paste this
-   object into **Event row (JSON)**.
+3. Select **Compare with events**, choose `invoice_lines` and paste this
+   two-product basket into **Event rows (JSON)**.
 
    ```json
-   {
-     "id": 900000002,
-     "invoice_id": null,
-     "customer_id": 702,
-     "created_at": "1322060519000000000",
-     "product_id": 229,
-     "quantity": 72,
-     "unit_price": 3.75
-   }
+   [
+     {
+       "id": 900000002,
+       "invoice_id": null,
+       "customer_id": 702,
+       "created_at": "1322060519000000000",
+       "product_id": 229,
+       "quantity": 72,
+       "unit_price": 3.75
+     },
+     {
+       "id": 900000003,
+       "invoice_id": null,
+       "customer_id": 702,
+       "created_at": "1322060519000000000",
+       "product_id": 228,
+       "quantity": 12,
+       "unit_price": 3.75
+     }
+   ]
    ```
 
-4. Select **Compare predictions**. Both rankings use the same customer,
-   snapshot and observation time. The extra row applies only to the second
-   prediction and leaves the snapshot unchanged.
+4. Select **Compare predictions**. **Baseline** uses the snapshot alone.
+   **With 2 events** includes both purchases at the same observation time.
+   The comparison leaves the snapshot unchanged.
+
+For one purchase, paste just one object. To build a longer list, use
+**Add row** and give each row a unique `id`. This endpoint accepts up to
+32 rows per request.
 
 ### Replay a purchase
 
