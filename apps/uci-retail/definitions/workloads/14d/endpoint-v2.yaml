@@ -14,7 +14,7 @@ spec:
   timeoutSeconds: 30
   maxBatchSize: 1
   resources:
-    requests: {cpu: '1', memory: 3Gi, ephemeral-storage: 4Gi}
+    requests: {cpu: 250m, memory: 1Gi, ephemeral-storage: 4Gi}
     limits: {cpu: '2', memory: 8Gi, ephemeral-storage: 4Gi}
   requestContext:
     tables:
